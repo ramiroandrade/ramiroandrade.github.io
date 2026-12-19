@@ -7,3 +7,8 @@ assets/fonts/.DS_Store
 assets/img/siicex/.DS_Store
 assets/js/.DS_Store
 proyectos/.DS_Store
+_site/
+.jekyll-cache/
+.sass-cache/
+.bundle/
+vendor/

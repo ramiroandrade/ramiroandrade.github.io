@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+
+{% include head.html %}
+
+<body{% if page.body_id %} id="{{ page.body_id }}"{% endif %}{% if page.dark_mode %} class="dark-mode"{% endif %}>
+{{ content }}
+{% include footer.html %}
+{% unless page.hide_menu %}{% include menu.html %}{% endunless %}
+{% include scripts.html %}
+</body>
+
+</html>

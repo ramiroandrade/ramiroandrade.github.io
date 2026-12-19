@@ -1,0 +1,91 @@
+# CLAUDE.md
+
+Personal portfolio of Ramiro Andrade (product designer), served by GitHub Pages at **ramiroandrade.com** (see `CNAME`).
+
+## Stack
+
+- Static site built with **Jekyll**, which GitHub Pages runs on every push to `master`. No other build step or JS framework.
+- jQuery, AOS (scroll animations) and Owl Carousel come from CDNs; `tilt.js` and `glide.js` are vendored in `assets/js/`.
+- Fonts: Open Sans (Google Fonts) plus self-hosted Product Sans in `assets/fonts/`.
+- Google Analytics (`UA-47955547-1`) is loaded from `_includes/scripts.html`.
+
+## Layout
+
+```
+_config.yml           Jekyll config (defaults, excluded files)
+_layouts/default.html Page shell: <head>, body, footer, menu, scripts
+_includes/            head.html, menu.html, footer.html, scripts.html
+_includes/scripts/    Optional per-page script bundles (case-study, owl-carousel)
+index.html            Home: hero, UI Shots grid, featured projects
+about/                About page
+work/                 Project index + one folder per case study (work/<project>/index.html)
+uishots/              UI shot pages (banking, board, restaurant-booking)
+blog/                 Blog (old design, not on the layout; link commented out in the menu)
+design-match/         Compiled Vite/React game — DO NOT TOUCH (see below)
+assets/css/styles.css The single main stylesheet (styles-min.css is empty/unused)
+assets/js/scripts.js  Menu toggle, dark-mode toggle, smooth scroll, tilt plugin
+assets/img/<project>/ Images and .mov videos per project
+```
+
+## Shared layout
+
+- **The head, menu, footer and common scripts live only in `_includes/`.** Edit them there once; never paste them back into pages.
+- Pages contain front matter plus their own content (usually starting at `<main>`), nothing else:
+
+  ```yaml
+  ---
+  layout: default
+  title: "Emochi"            # becomes "Emochi | Ramiro Andrade · Senior Product Designer"; omit for the home title
+  description: "..."         # meta + link-preview description; defaults to the standard bio line
+  image: /assets/img/emochi/img-emochi.png   # link-preview image; defaults to /assets/img/og-image.png
+  case_study: true           # adds the hero fade + reading progress bar scripts and the case-study menu style
+  body_id: home              # optional <body id>
+  dark_mode: false           # optional, dark mode is on by default
+  hide_menu: true            # optional, omits the hamburger menu (uishots detail pages)
+  extra_css: [/assets/css/carousel.css]
+  extra_js: [/assets/js/tilt.js]
+  scripts: [owl-carousel]    # includes _includes/scripts/<name>.html after jQuery
+  ---
+  ```
+
+- Paths in the includes are root-absolute (`/assets/...`, `/about/`). Paths inside page content are still relative to the page's folder.
+- Analytics: set `ga4_id` in `_config.yml` (GA4 measurement ID, `G-...`). Empty = no analytics tag.
+- Pages still on the old self-contained design (no front matter): `work/dni/`, `work/siicex/`, `blog/`. They keep their own copies of head/menu/footer.
+- Don't write `{{` or `{%` in page content: Jekyll treats it as Liquid. Wrap it in `{% raw %}...{% endraw %}` if it's ever needed.
+
+## Conventions
+
+- New case study: copy an existing `work/<project>/index.html` (keep its front matter; change `title`, `description` and `image`), put media in `assets/img/<project>/`, and add a card to `work/index.html` (and to the home page if featured).
+- Animations use AOS `data-aos="fade-in|fade-up"` attributes; tilt cards use `class="card" data-tilt`.
+- Hidden/draft pages are kept out of navigation (e.g. `work/immfly/indexHIDDEN.html`); don't link them unless asked.
+- Disabled content is commented out in HTML rather than deleted — leave those comments alone unless asked.
+- Images: prefer `.webp`; add `loading="lazy" decoding="async"` except for the hero/cover at the top of a page; videos use `preload="metadata"`.
+- Alt text: describe content images (the caption is usually a good alt). Use `alt=""` only for decorative images next to their own title text, like project-card thumbnails and case-study hero covers.
+
+## Focus & off-limits
+
+- Current work is on the **home page (`index.html`)** and the **work case studies (`work/`)**.
+- **Never modify anything in `design-match/`** — no edits, renames, moves or deletions, even for site-wide changes like nav, footer or path fixes. It's a compiled build of a separate project and is managed outside this repo's workflow. (Its files have no front matter, so Jekyll copies them unchanged.)
+
+## Local preview & deploy
+
+Needs Homebrew Ruby (macOS system Ruby is too old). One-time setup:
+
+```bash
+bundle install
+```
+
+Then:
+
+```bash
+bundle exec jekyll serve --livereload
+```
+
+Open http://localhost:4000. A plain `python3 -m http.server` no longer works: pages need Jekyll to get their layout.
+
+Deploys happen automatically when `master` is pushed to GitHub. There are no tests or linters — check changes visually in the browser, on both desktop and mobile widths.
+
+## Git
+
+- Work on `master`; commit messages are short and informal (Spanish or English).
+- `.DS_Store` and Jekyll build output (`_site/`, `.jekyll-cache/`, `vendor/`) are ignored; don't commit them.

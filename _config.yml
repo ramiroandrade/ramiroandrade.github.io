@@ -1,0 +1,21 @@
+# Jekyll config. GitHub Pages builds the site from this on every push to master.
+title: Ramiro Andrade · Senior Product Designer
+url: https://ramiroandrade.com
+
+# Google Analytics 4 measurement ID (looks like G-XXXXXXXXXX). Leave empty to disable analytics.
+# The old UA-47955547-1 tag was removed: Google stopped collecting Universal Analytics data in 2023.
+ga4_id: G-YWTXQYL4MS
+
+# Shared defaults for pages using the default layout (override in a page's front matter)
+defaults:
+  - scope:
+      path: ""
+    values:
+      dark_mode: true
+
+exclude:
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle
