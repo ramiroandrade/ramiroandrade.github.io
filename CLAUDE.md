@@ -20,6 +20,7 @@ index.html            Home: hero, UI Shots grid, featured projects
 about/                About page
 work/                 Project index + one folder per case study (work/<project>/index.html)
 uishots/              UI shot pages (banking, board, restaurant-booking)
+playground/           Side projects; playground/design-match/ shows the game from /design-match/ in an iframe
 blog/                 Blog (old design, not on the layout; link commented out in the menu)
 design-match/         Compiled Vite/React game — DO NOT TOUCH (see below)
 assets/css/styles.css The single main stylesheet (styles-min.css is empty/unused)
@@ -58,6 +59,7 @@ assets/img/<project>/ Images and .mov videos per project
 
 - New case study: copy an existing `work/<project>/index.html` (keep its front matter; change `title`, `description` and `image`), put media in `assets/img/<project>/`, and add a card to `work/index.html` (and to the home page if featured).
 - Animations use AOS `data-aos="fade-in|fade-up"` attributes; tilt cards use `class="card" data-tilt`.
+- Playground holds everything that isn't client work: side projects plus the UI shots grid (the home `#playground` section replaced `#uishots`). A new entry gets a card in `playground/index.html` and on the home page, and a page in `playground/<name>/` built like the UI shots pages (`#shot-post` hero, cover below, then `#shot-page`). Embedded builds like `design-match/` are only linked or framed, never edited; `robots.txt` keeps `/design-match/` out of search results.
 - Hidden/draft pages are kept out of navigation (e.g. `work/immfly/indexHIDDEN.html`); don't link them unless asked.
 - Draft case studies: add `noindex: true` to the front matter and mark missing content with `<div class="todo-note">...</div>` (dashed orange box). Before publishing, remove every `.todo-note` and the `noindex` line, then uncomment the page's card in `work/index.html`. Current drafts: `work/immfly-onboard/` and `work/immfly-ground/`.
 - Disabled content is commented out in HTML rather than deleted — leave those comments alone unless asked.

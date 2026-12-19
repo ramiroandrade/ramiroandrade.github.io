@@ -1,11 +1,58 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
-    <script src="/assets/js/scripts.js"></script>
+    <script src="/assets/js/scripts.js?v={{ site.time | date: '%s' }}"></script>
 {%- for js in page.extra_js %}
     <script src="{{ js }}"></script>
 {%- endfor %}
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        AOS.init();
+        // Home page: header items are anchors. The active item is the last section whose top
+        // has passed 40% of the screen; the last item wins at the bottom of the page.
+        (function () {
+            var links = [].slice.call(document.querySelectorAll('.site-header__nav a[data-section]'));
+            if (!links.length) return;
+            var sections = links.map(function (a) { return document.getElementById(a.dataset.section); });
+            var lockUntil = 0;
+            function activate(link) {
+                if (link.hasAttribute('aria-current')) return;
+                links.forEach(function (a) { a.toggleAttribute('aria-current', a === link); });
+                window.siteNavPlace(true);
+            }
+            function update() {
+                if (Date.now() < lockUntil) return;
+                var i = 0;
+                if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+                    i = links.length - 1;
+                } else {
+                    sections.forEach(function (sec, n) {
+                        if (sec && sec.getBoundingClientRect().top <= window.innerHeight * 0.4) i = n;
+                    });
+                }
+                activate(links[i]);
+            }
+            links.forEach(function (a) {
+                // Clicked item highlights right away; ignore scroll updates while smooth-scrolling
+                a.addEventListener('click', function () { lockUntil = Date.now() + 900; activate(a); });
+            });
+            window.addEventListener('scroll', update, { passive: true });
+            update();
+        })();
+    </script>
+    <script>
+        // Scroll reveal: replaces AOS. Content already on screen shows immediately;
+        // anything below the fold fades in quickly once it scrolls into view.
+        (function () {
+            var els = document.querySelectorAll('[data-aos]');
+            if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+                });
+            }, { rootMargin: '0px 0px -8% 0px' });
+            els.forEach(function (el) {
+                if (el.getBoundingClientRect().top < window.innerHeight) return;
+                el.classList.add('reveal');
+                io.observe(el);
+            });
+        })();
     </script>
 {%- if page.case_study %}
 {% include scripts/case-study.html %}
@@ -13,16 +60,6 @@
 {%- for s in page.scripts %}
 {% include scripts/{{ s }}.html %}
 {%- endfor %}
-    <script>
-        $(".card").tilt({
-            perspective: 1000,
-            easing: "cubic-bezier(.03,.98,.52,.99)",
-            speed: 1200,
-            glare: true,
-            maxGlare: 0.2,
-            scale: 1.1
-        });
-    </script>
 {%- if site.ga4_id %}
     <!-- Google Analytics 4 -->
     <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.ga4_id }}"></script>

@@ -1,0 +1,42 @@
+{%- assign is_home = false -%}
+{%- if page.url == '/' or page.url == '/index.html' -%}{%- assign is_home = true -%}{%- endif -%}
+    <header class="site-header{% if page.case_study %} site-header--case{% endif %}">
+        <nav class="site-header__nav" aria-label="Main">
+{%- if is_home %}
+            <a href="#hero" data-section="hero" aria-current="true"><span data-label="Intro">Intro</span></a>
+            <a href="#last-projects" data-section="last-projects"><span data-label="Work">Work</span></a>
+            <a href="#playground" data-section="playground"><span data-label="Playground">Playground</span></a>
+            <a href="#about-me" data-section="about-me"><span data-label="About">About</span></a>
+{%- else %}
+            <a href="/"><span data-label="Home">Home</span></a>
+            <a href="/work/"{% if page.url contains '/work/' %} aria-current="page"{% endif %}><span data-label="Work">Work</span></a>
+            <a href="/playground/"{% if page.url contains '/playground/' or page.url contains '/uishots/' %} aria-current="page"{% endif %}><span data-label="Playground">Playground</span></a>
+            <a href="/about/"{% if page.url contains '/about/' %} aria-current="page"{% endif %}><span data-label="About">About</span></a>
+{%- endif %}
+            <span class="site-header__indicator" aria-hidden="true"></span>
+        </nav>
+{%- if page.case_study %}
+        <button class="site-header__mode" type="button" onclick="myFunction()" aria-label="Toggle light and dark mode"></button>
+{%- endif %}
+    </header>
+    <script>
+        // Active-item underline: sits at the bottom of the header, as wide as the active label.
+        // Positioned before first paint so page transitions can move it from page to page.
+        (function () {
+            var nav = document.querySelector('.site-header__nav');
+            var line = nav.querySelector('.site-header__indicator');
+            function place(animate) {
+                var active = nav.querySelector('a[aria-current]');
+                line.classList.toggle('is-static', !animate);
+                if (!active || !active.offsetWidth) { line.style.opacity = '0'; return; }
+                var label = active.querySelector('span');
+                line.style.opacity = '1';
+                line.style.width = label.offsetWidth + 'px';
+                line.style.transform = 'translateX(' + (active.offsetLeft + label.offsetLeft) + 'px)';
+            }
+            window.siteNavPlace = place;
+            place(false);
+            if (document.fonts) document.fonts.ready.then(function () { place(false); });
+            window.addEventListener('resize', function () { place(false); });
+        })();
+    </script>

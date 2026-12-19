@@ -1,0 +1,75 @@
+---
+layout: default
+title: "Design Match"
+noindex: true
+description: "A two-player game to find out how well you know each other's taste in art and design, made to be played at a museum or gallery."
+image: /assets/img/playground/design-match-start.png
+---
+    <main>
+        <section id="shot-post" class="design-match">
+            <div class="wrapper">
+                <form class="back-button">
+                    <input type="button" value="Back" onclick="history.back()">
+                </form>
+                <h1>Design Match</h1>
+                <p>A two-player game to find out how well you know each other's taste in art and design. Made to be played at a museum or gallery.</p>
+                <p class="shot-post__note">You need two players: open it on two phones and join the same room with its 4-letter code.</p>
+                <div class="shot-post__actions">
+                    <a class="btn-play" id="dm-play" href="/design-match/" data-embed="/design-match/">Play the game</a>
+                    <a class="btn-play btn-play--secondary" href="/design-match/" target="_blank" rel="noopener">Open in a new tab</a>
+                </div>
+            </div>
+        </section>
+        <div class="phone phone--cover" id="dm-phone">
+            <img class="phone__poster" src="../../assets/img/playground/design-match-start.png" alt="Design Match start screen: enter your name to create a room, or join one with a 4-letter code">
+        </div>
+        <section id="shot-page">
+            <div class="wrapper">
+                <p class="case-study__chapter">The idea</p>
+                <h2 class="case-study__h2">Who knows the other person's taste better?</h2>
+                <p class="case-study__paragraph">I imagined Design Match as a date game: two people walking through a museum or a gallery, competing to see who knows the other's taste in art and design better.</p>
+                <p class="case-study__paragraph">Dates were my original audience, but it works for any two people (friends, partners, family) who want to put their eye and their knowledge of each other to the test.</p>
+
+                <p class="case-study__chapter">How to play</p>
+                <ol class="case-study__steps">
+                    <li><strong>Create a room.</strong> One player creates it and shares the 4-letter code (or an invite link) with the other.</li>
+                    <li><strong>Pick your favourites.</strong> Each player takes photos of their 3 favourite pieces.</li>
+                    <li><strong>Guess theirs.</strong> Each player takes photos of the 5 pieces they think the other person picked.</li>
+                    <li><strong>Add decoys.</strong> Extra photos meant to throw the other player off.</li>
+                    <li><strong>Compare.</strong> See who knows the other person's taste better.</li>
+                </ol>
+
+                <p class="case-study__chapter">Look and feel</p>
+                <p class="case-study__paragraph">Since it started as a dating game, and Hinge is the dating app I use, I gave it a Hinge-like look and feel.</p>
+
+                <p class="case-study__chapter">How I built it</p>
+                <p class="case-study__paragraph">Design Match was my first project built with AI. I took a very homemade approach: I described what I wanted to Gemini and copied and pasted its code into the project by hand, version after version.</p>
+
+                <div class="todo-note">TODO: add screenshots of the game (choosing favourites, guessing, decoys, results), and a few lines on what you learned or would do next. Then remove <code>noindex</code> from this page's front matter.</div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Desktop: "Play the game" runs the game inside the phone mockup. Mobile: the link opens it full screen.
+        (function () {
+            var play = document.getElementById('dm-play');
+            var phone = document.getElementById('dm-phone');
+            function start(e) {
+                if (!window.matchMedia('(min-width: 768px)').matches) return;
+                e.preventDefault();
+                if (!phone.classList.contains('is-playing')) {
+                    var frame = document.createElement('iframe');
+                    frame.src = play.dataset.embed;
+                    frame.title = 'Design Match, playable';
+                    frame.allow = 'clipboard-write';
+                    frame.className = 'phone__screen';
+                    phone.replaceChildren(frame);
+                    phone.classList.add('is-playing');
+                }
+                phone.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            play.addEventListener('click', start);
+            phone.addEventListener('click', function (e) { if (!phone.classList.contains('is-playing')) start(e); });
+        })();
+    </script>

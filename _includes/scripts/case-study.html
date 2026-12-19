@@ -1,10 +1,10 @@
     <script>
         // Fade out the hero as the page scrolls
         const checkpoint = 700;
-        window.addEventListener("scroll", () => {
+        const caseHero = document.querySelector("#hero-case-study");
+        if (caseHero) window.addEventListener("scroll", () => {
             const currentScroll = window.pageYOffset;
-            const opacity = currentScroll <= checkpoint ? 1 - currentScroll / checkpoint : 0;
-            document.querySelector("#hero-case-study").style.opacity = opacity;
+            caseHero.style.opacity = currentScroll <= checkpoint ? 1 - currentScroll / checkpoint : 0;
         });
     </script>
     <script>

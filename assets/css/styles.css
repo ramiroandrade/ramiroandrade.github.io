@@ -1,27 +1,6 @@
 /* Portfolio v2.0 */
-@font-face {
-    font-family: 'Product Sans Black';
-    src: url('../fonts/productsans-black-webfont.woff2') format('woff2'),
-         url('../fonts/productsans-black-webfont.woff') format('woff');
-    font-weight: 900;
-    font-style: normal;
-    font-display: swap;
-}
-@font-face {
-    font-family: 'Product Sans Bold';
-    src: url('../fonts/productsans-bold-webfont.woff2') format('woff2'),
-         url('../fonts/productsans-bold-webfont.woff') format('woff');
-    font-weight: 700;
-    font-style: normal;
-    font-display: swap;
-}
-@font-face {
-    font-family: 'Product Sans Light';
-    src: url('../fonts/productsans-light-webfont.woff2') format('woff2'),
-         url('../fonts/productsans-light-webfont.woff') format('woff');
-    font-weight: 300;
-    font-style: normal;
-    font-display: swap;
+:root {
+    --font: 'Satoshi', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 /* Normalize */
 * {
@@ -38,7 +17,7 @@ body {
     background-color: #Fff;
     transition: .6s all;
 }
-body #home, {
+body #home {
     background-color: #f2f2f2;
 }
 img {
@@ -73,7 +52,7 @@ h1 {
     margin-top: 0;
 }
 h2 {
-    font-family: 'Product Sans Light', sans-serif;
+    font-family: var(--font); font-weight: 300;
     font-weight: 300;
     font-size: 1.7rem;
     margin-bottom: 1rem;
@@ -106,13 +85,13 @@ a {
 .button--link {
     text-transform: uppercase;
     font-size: 1.125rem;
-    font-family: 'Product Sans Bold';
+    font-family: var(--font); font-weight: 700;
     text-decoration: none;
     color: #FFF;
     display: block;
 }
 .button--primary {
-    font-family: 'Product Sans Bold';
+    font-family: var(--font); font-weight: 700;
     text-decoration: none;
     background: #002DCA;
     color: #FFF;
@@ -144,7 +123,7 @@ a {
     transition: all .3s;
 }
 .button--secondary {
-    font-family: 'Product Sans Bold';
+    font-family: var(--font); font-weight: 700;
     text-decoration: none;
     color: #FFF;
     display: inline-block;
@@ -182,7 +161,7 @@ a {
     background-size: cover;
 }
 #hero h1 {
-    font-family: 'Product Sans Light', sans-serif;
+    font-family: var(--font); font-weight: 300;
     font-weight: 300;
     font-size: 2.1rem;
     line-height: 2.5rem;
@@ -192,7 +171,7 @@ a {
 #hero p.name {
     font-size: 1.2rem;
     line-height: 1.6rem;
-    font-family: 'Product Sans Light', sans-serif;
+    font-family: var(--font); font-weight: 300;
     text-transform: uppercase;
     margin-bottom: 10px;
 }
@@ -258,7 +237,7 @@ opacity: .8;
     margin-bottom: 80px;
 }
 #subhero h1 {
-    font-family: 'Product Sans Light';
+    font-family: var(--font); font-weight: 300;
     font-weight: 300;
     text-transform: uppercase;
     font-size: 2rem;
@@ -266,7 +245,7 @@ opacity: .8;
     color: #7f7f7f;
 }
 #subhero p {
-    font-family: 'Product Sans Light';
+    font-family: var(--font); font-weight: 300;
     font-weight: 300;
     font-size: 1.875rem;
     line-height: 2.25rem;
@@ -357,7 +336,7 @@ opacity: .8;
     margin: 1rem 1rem 1rem 0;
 }
 .project__title {
-    font-family: 'Product Sans Light';
+    font-family: var(--font); font-weight: 300;
     margin-top: 0;
     margin-bottom: 10px;
     font-size: 2rem;
@@ -498,7 +477,7 @@ opacity: .8;
 }
 #contact h3 {
     margin-bottom: 1rem;
-    font-family: 'Product Sans Light';
+    font-family: var(--font); font-weight: 300;
     font-weight: 300;
     text-transform: uppercase;
 }
@@ -612,7 +591,7 @@ opacity: .8;
     margin: 0 auto;
 }
 #hero-post h1 {    
-    font-family: 'Product Sans Bold', sans-serif;
+    font-family: var(--font); font-weight: 700;
     font-size: 2.2rem;
     line-height: 2.2rem;
     margin-bottom: 1rem;
@@ -685,7 +664,7 @@ opacity: .8;
     margin: 0 auto 32px auto;
 }
 #hero-case-study h1 {
-    font-family: 'Product Sans Light';
+    font-family: var(--font); font-weight: 300;
     font-weight: 300;
     font-size: 2.2rem;
     line-height: 2.2rem;
@@ -702,7 +681,7 @@ opacity: .8;
     display: block;
     margin-bottom: 8px;
     text-transform: uppercase;
-    font-family: 'Product Sans Light';
+    font-family: var(--font); font-weight: 300;
     font-weight: 300;
     color: #FFF;
 }
@@ -823,7 +802,7 @@ opacity: .8;
     font-size: 1.2rem;
     line-height: 1.8rem;
     font-weight: 300;
-    font-family: 'Product Sans Light';
+    font-family: var(--font); font-weight: 300;
     letter-spacing: 1px;
 }
 .img-wrapper {
@@ -959,7 +938,7 @@ opacity: .8;
 }
 .case-study__ol li {
     color: #FFF;
-    font-family: 'Product Sans Bold', sans-serif;
+    font-family: var(--font); font-weight: 700;
     counter-increment: li 1;
     padding-left: 45px;
     position: relative;
@@ -1025,7 +1004,7 @@ opacity: .8;
     margin: 140px auto 3rem auto;
     text-align: center;
     max-width: 650px;
-    font-family: 'Product Sans Light';
+    font-family: var(--font); font-weight: 300;
 }
 .case-study__navigator a {
     padding: 20px;
@@ -1084,7 +1063,7 @@ opacity: .8;
     padding: 0 20px;
 }
 #shot-post h1 {    
-    font-family: 'Product Sans Bold', sans-serif;
+    font-family: var(--font); font-weight: 700;
     font-size: 2.2rem;
     line-height: 2.2rem;
     margin-bottom: 1rem;
@@ -1110,9 +1089,9 @@ opacity: .8;
 .back-button input {
     display: block;
     width: 70px;
-    height: 16px;
+    height: 20px;
     cursor: pointer;
-    font-family: 'Product Sans Light', sans-serif;
+    font-family: var(--font); font-weight: 300;
     color: #333;
     border: none;
     font-size: 1rem;
@@ -1268,7 +1247,7 @@ body.no-scroll main {
         color: #FFF;
 }
 .menu__item {
-    font-family: 'Product Sans Bold';
+    font-family: var(--font); font-weight: 700;
     font-size: 3rem;
     line-height: 3.4rem;
     margin-bottom: 2.5rem;
@@ -1754,7 +1733,7 @@ body.no-scroll main {
         font-size: 3em;
         color: #fff;
         letter-spacing: -2px;
-        font-family: 'Product Sans Black', sans-serif;
+        font-family: var(--font); font-weight: 900;
     }
     .card:hover img{
         transform: scale(1.1);
@@ -1848,17 +1827,7 @@ body.no-scroll main {
         cursor: pointer;
     }
 }
-/* animaciones */
-[data-aos="fade-in"] {
-    opacity: 0;
-    -webkit-transform: translate3d(0, -10px, 0);
-            transform: translate3d(0, -10px, 0);
-}
-[data-aos="fade-in"].aos-animate {
-    opacity: 1;
-    -webkit-transform: translate3d(0, 0, 0);
-            transform: translate3d(0, 0, 0);
-}
+/* animaciones: AOS fade-in rules removed; scroll reveal now lives in refresh.css */
 
 /* Dark mode */
 body.dark-mode {

@@ -4,6 +4,7 @@
 {% include head.html %}
 
 <body{% if page.body_id %} id="{{ page.body_id }}"{% endif %}{% if page.dark_mode %} class="dark-mode"{% endif %}>
+{% include header.html %}
 {{ content }}
 {% include footer.html %}
 {% unless page.hide_menu %}{% include menu.html %}{% endunless %}

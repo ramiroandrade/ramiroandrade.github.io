@@ -1,0 +1,877 @@
+/* ==========================================================================
+   Refresh prototype (branch: refresh-prototype)
+   Loaded after styles.css. Covers: typography, motion, header navigation,
+   page transitions and reduced motion. Delete this file and its <link> in
+   _includes/head.html to go back to the previous look.
+   ========================================================================== */
+
+:root {
+    --header-h: 60px;
+    --ease-out: cubic-bezier(.2, .7, .2, 1);
+    --fast: .2s;
+    --medium: .4s;
+}
+
+/* --------------------------------------------------------------------------
+   1. Typography: Satoshi (set as --font in styles.css), original sizes and weights
+   -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   2. Motion: fast, subtle, purposeful
+   -------------------------------------------------------------------------- */
+
+/* Scroll reveal (replaces AOS; see _includes/scripts.html) */
+.reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity var(--medium) var(--ease-out), transform var(--medium) var(--ease-out);
+}
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Project cards: a gentle lift and image zoom instead of the 3D tilt + glare */
+.card {
+    transition: transform var(--medium) var(--ease-out), border-color var(--fast) ease, box-shadow var(--medium) var(--ease-out);
+    will-change: transform;
+}
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .45);
+}
+.dark-mode .card:hover {
+    border-color: #5a5e6e;
+}
+.card .project__img {
+    overflow: hidden;
+}
+.card img,
+.project__img img {
+    transition: transform .6s var(--ease-out);
+}
+.card:hover img {
+    transform: scale(1.03);
+}
+/* Project cards on desktop use a background image on .project__img instead of <img>:
+   zoom that box instead, clipped by the card's rounded corners */
+@media screen and (min-width: 768px) {
+    .card.gubuy, .card.dgi, .card.devoto, .card.emochi, .card.immfly, .card.nextbus {
+        overflow: hidden;
+    }
+    .card .project__img {
+        transition: transform .6s var(--ease-out);
+        transform-origin: right center;
+    }
+    .card:hover .project__img {
+        transform: scale(1.03);
+    }
+    .card:hover .project__img img {
+        transform: none; /* avoid double zoom where an <img> is also shown */
+    }
+}
+.card-overlay {
+    transition: opacity var(--fast) ease !important;
+}
+
+/* Quicker menu overlay */
+.menu__wrapper .menu,
+.menu__wrapper .hamburger,
+.menu__wrapper .hamburger:before,
+.menu__wrapper .hamburger:after {
+    transition-duration: .3s !important;
+}
+.menu-open .menu__content {
+    transition: opacity .25s .15s ease-in !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Header navigation
+   Mobile: clear full-width bar, hamburger on the left.
+   Desktop: clear floating pill with an underline under the active item.
+   -------------------------------------------------------------------------- */
+.site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: var(--header-h);
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 12px;
+    background: rgba(255, 255, 255, .08);
+    -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(0, 0, 0, .08);
+    view-transition-name: site-header;
+}
+.dark-mode .site-header {
+    background: rgba(255, 255, 255, .04);
+    border-bottom-color: rgba(255, 255, 255, .12);
+}
+.site-header__nav {
+    display: none;
+}
+.site-header__nav a,
+.menu__content {
+    font-family: var(--font); /* menus use Satoshi; body text is Open Sans */
+}
+
+/* Light/dark toggle (case studies only), reusing the existing icons */
+.site-header__mode {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: url(../img/dark.svg) center / 20px no-repeat;
+    cursor: pointer;
+    flex: none;
+}
+.dark-mode .site-header__mode {
+    background-image: url(../img/light.svg);
+}
+
+/* Mobile: hamburger sits inside the header bar, on the left */
+.menu__wrapper .menu,
+.menu__wrapper .menu.case-study {
+    left: 6px;
+    right: auto;
+    top: 5px;
+}
+body:not(.dark-mode) .menu__wrapper .hamburger,
+body:not(.dark-mode) .menu__wrapper .hamburger:before,
+body:not(.dark-mode) .menu__wrapper .hamburger:after {
+    background: #131313;
+}
+body:not(.dark-mode).menu-open .menu__wrapper .hamburger:before,
+body:not(.dark-mode).menu-open .menu__wrapper .hamburger:after {
+    background: #fff;
+}
+
+/* Case studies: keep only the original reading progress bar (track + bar colors) */
+.case-study__header {
+    top: var(--header-h);
+    height: 4px;
+}
+.case-study__header .wrapper,
+.case-study__header .mode-toggle {
+    display: none !important;
+}
+
+/* Keep content clear of the fixed header; anchors land below it */
+#hero-case-study,
+#subhero {
+    padding-top: calc(var(--header-h) + 40px);
+}
+html {
+    scroll-behavior: smooth;
+}
+#last-projects,
+#uishots,
+#playground,
+#about-me {
+    scroll-margin-top: 90px;
+}
+
+@media screen and (min-width: 768px) {
+    /* Floating pill: as wide as its content + 24px each side, centered */
+    .site-header {
+        inset: 16px auto auto 50%;
+        transform: translateX(-50%);
+        width: max-content;
+        height: 48px;
+        padding: 0 24px;
+        gap: 16px;
+        justify-content: center;
+        border-radius: 999px;
+        border: 1px solid rgba(0, 0, 0, .08);
+        box-shadow: 0 8px 24px -16px rgba(0, 0, 0, .35);
+    }
+    .dark-mode .site-header {
+        border-color: rgba(255, 255, 255, .12);
+    }
+    .site-header--case {
+        padding-right: 10px; /* the round toggle sits closer to the edge */
+    }
+    .site-header__nav {
+        display: flex;
+        position: relative;
+        align-self: stretch;
+        align-items: center;
+        gap: 4px;
+    }
+    .site-header__nav a {
+        position: relative; /* the label's offset is measured from its link */
+        padding: 6px 12px;
+        text-decoration: none;
+        font-size: .95rem;
+        color: #333;
+        transition: color var(--fast) ease;
+    }
+    .dark-mode .site-header__nav a {
+        color: rgba(255, 255, 255, .85);
+    }
+    .site-header__nav a:hover,
+    .site-header__nav a[aria-current] {
+        color: #131313;
+    }
+    .dark-mode .site-header__nav a:hover,
+    .dark-mode .site-header__nav a[aria-current] {
+        color: #fff;
+    }
+    .site-header__nav a[aria-current] {
+        font-weight: 700;
+    }
+    /* Reserve the bold width so items don't shift when they become active */
+    .site-header__nav a span {
+        display: inline-flex;
+        flex-direction: column;
+    }
+    .site-header__nav a span::after {
+        content: attr(data-label);
+        font-weight: 700;
+        height: 0;
+        overflow: hidden;
+        visibility: hidden;
+        user-select: none;
+    }
+
+    /* Active-item underline: bottom edge of the pill, as wide as the label */
+    .site-header__indicator {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 2px;
+        border-radius: 2px;
+        background: #131313;
+        opacity: 0;
+        transition: transform .45s var(--ease-out), width .45s var(--ease-out), opacity var(--fast) ease;
+        view-transition-name: nav-indicator;
+        pointer-events: none;
+    }
+    .dark-mode .site-header__indicator {
+        background: #fff;
+    }
+    .site-header__indicator.is-static {
+        transition: none;
+    }
+
+    .menu__wrapper {
+        display: none;
+    }
+    .case-study__header {
+        top: 0;
+    }
+    #hero-case-study {
+        padding-top: 200px;
+    }
+    #subhero {
+        padding-top: 120px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   3b. Playground: cards, Design Match page, phone frame
+   -------------------------------------------------------------------------- */
+#playground,
+#playground-list {
+    margin-bottom: 80px;
+}
+/* The Playground section took over from #uishots: same width and grid tiles */
+@media screen and (min-width: 1000px) {
+    #playground .wrapper,
+    #playground-list .wrapper {
+        max-width: 1020px;
+        padding: 0;
+    }
+}
+.dark-mode #playground .grid a,
+.dark-mode #playground-list .grid a {
+    background-color: #222222;
+}
+/* Design Match: a full-width tile at the end of the UI shots grid */
+.grid-item.play-card {
+    grid-column: 1 / -1;
+    grid-row: span 8;
+    align-items: stretch;
+}
+@media screen and (min-width: 768px) {
+    .grid-item.play-card {
+        grid-row: span 10;
+    }
+}
+.play-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    background: linear-gradient(120deg, #131313 45%, #3a2a24 100%);
+}
+body:not(.dark-mode) .play-card {
+    background: linear-gradient(120deg, #f4f2ef 45%, #e7ddd4 100%);
+}
+.dark-mode .play-card,
+.dark-mode .case-study__steps {
+    color: #fff;
+}
+body:not(.dark-mode) .play-card,
+body:not(.dark-mode) .case-study__steps {
+    color: #131313;
+}
+.play-card p {
+    color: inherit;
+}
+.play-card__info {
+    padding: 32px 28px;
+}
+.play-card__img {
+    height: 260px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+}
+.play-card__img img {
+    width: 240px;
+    height: auto;
+    margin-top: 24px;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .6);
+    transform-origin: center top;
+}
+@media screen and (min-width: 768px) {
+    .play-card {
+        flex-direction: row;
+        align-items: stretch;
+        min-height: 380px;
+    }
+    .play-card__info {
+        flex: 1;
+        align-self: center;
+        padding: 48px 50px;
+        max-width: 560px;
+    }
+    .play-card__img {
+        flex: 1;
+        height: auto;
+        max-height: 420px;
+    }
+    .play-card__img img {
+        width: 260px;
+        margin-top: 48px;
+    }
+}
+
+/* Design Match page: same structure as the UI shots pages (grey hero, cover overlapping it) */
+#shot-post.design-match {
+    height: auto;
+    padding: calc(var(--header-h) + 40px) 0 180px;
+}
+#shot-post .shot-post__note {
+    font-size: 1rem;
+    opacity: .75;
+    margin-bottom: 1.5rem;
+}
+.shot-post__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.btn-play {
+    display: inline-block;
+    padding: 14px 24px;
+    border-radius: 999px;
+    background: #131313;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform var(--fast) ease, box-shadow var(--fast) ease;
+}
+.btn-play:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .5);
+}
+.btn-play--secondary {
+    display: none; /* desktop only: on mobile the main button already opens the game */
+    background: transparent;
+    color: #131313;
+    border: 1px solid currentColor;
+}
+.dark-mode .btn-play {
+    background: #fff;
+    color: #131313;
+}
+.dark-mode .btn-play--secondary {
+    background: transparent;
+    color: #E3E3E3;
+}
+.phone {
+    position: relative;
+    width: 80%;
+    max-width: 320px;
+    margin: -140px auto 60px;
+}
+.phone__poster {
+    display: block;
+    width: 100%;
+    border-radius: 28px;
+    border: 1px solid rgba(127, 127, 127, .3);
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6);
+}
+#shot-page .case-study__paragraph,
+#shot-page .case-study__steps {
+    color: inherit;
+}
+.dark-mode #shot-page {
+    color: #fff;
+}
+.dark-mode #shot-page .case-study__paragraph {
+    color: #e3e3e3;
+}
+.case-study__steps {
+    max-width: 650px;
+    margin: 0 auto 2rem;
+    padding-left: 1.25rem;
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+.case-study__steps li {
+    margin-bottom: .75rem;
+}
+@media screen and (min-width: 768px) {
+    #shot-post.design-match {
+        padding-top: 120px;
+    }
+    .btn-play--secondary {
+        display: inline-block;
+    }
+    /* Phone-sized frame, so the game shows at its real mobile size */
+    .phone {
+        width: 360px;
+        max-width: none;
+        height: 700px;
+        margin-top: -160px;
+        cursor: pointer;
+        padding: 10px;
+        border-radius: 48px;
+        background: #0b0b0b;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 40px 80px -40px rgba(0, 0, 0, .8);
+    }
+    .phone__poster {
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+        border: 0;
+        border-radius: 38px;
+        box-shadow: none;
+    }
+    .phone__screen {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+        border-radius: 38px;
+        background: #fff;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   3c. Home closing section (About) and About page facts
+   -------------------------------------------------------------------------- */
+#about-me {
+    padding: 60px 0;
+    margin-bottom: 0;
+    border-top: 1px solid rgba(127, 127, 127, .2);
+}
+#about-me .wrapper {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 32px;
+}
+.about-me__statement {
+    margin: 0 0 24px;
+    font-family: var(--font);
+    font-weight: 300;
+    font-size: 2.5rem;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    text-transform: none;
+    color: #131313;
+}
+.dark-mode .about-me__statement {
+    color: #fff;
+}
+.about-me__text p {
+    max-width: 560px;
+    margin: 0 0 32px;
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.6rem;
+}
+.dark-mode .about-me__text p {
+    color: #E3E3E3;
+}
+.about-me__actions {
+    display: flex;
+}
+/* Outlined, all-caps CTA with the same lift as the cards */
+.about-me__cta {
+    display: inline-block;
+    padding: 14px 28px;
+    border: 1px solid rgba(0, 0, 0, .25);
+    border-radius: 999px;
+    color: #131313;
+    font-family: var(--font);
+    font-weight: 400;
+    font-size: 1rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform var(--medium) var(--ease-out), border-color var(--fast) ease, box-shadow var(--medium) var(--ease-out);
+}
+.about-me__cta:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 0, 0, .5);
+    box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .45);
+}
+.dark-mode .about-me__cta {
+    color: #fff;
+    border-color: #3A3D49;
+}
+.dark-mode .about-me__cta:hover {
+    border-color: #5a5e6e;
+}
+.about-me__photo {
+    aspect-ratio: 1 / 1;
+    border-radius: 20px;
+    overflow: hidden;
+}
+.about-me__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+@media screen and (min-width: 768px) {
+    #about-me {
+        padding: 100px 0 80px;
+    }
+    /* Square photo, as tall as the text next to it */
+    #about-me .wrapper {
+        flex-direction: row;
+        align-items: stretch;
+        justify-content: space-between;
+        gap: 60px;
+    }
+    .about-me__text {
+        flex: 1;
+        align-self: center;
+    }
+    .about-me__statement {
+        font-size: 4rem;
+        line-height: 3.75rem;
+        letter-spacing: -3px;
+        max-width: 680px;
+    }
+    .about-me__photo {
+        position: relative;
+        flex: none;
+        height: auto;
+    }
+    .about-me__photo img {
+        position: absolute;
+        inset: 0;
+    }
+}
+/* Home ends with the About section: bring the footer closer */
+main:has(#about-me) ~ footer #mini-footer {
+    margin-top: 40px;
+}
+@media screen and (min-width: 1000px) {
+    #about-me .wrapper {
+        max-width: 1020px;
+        padding: 0;
+    }
+}
+
+/* About page: quick facts after the intro paragraphs, as wide as the paragraphs */
+.about-facts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    max-width: 700px;           /* same box as #about .wrapper (650px text + 25px padding) */
+    margin: -20px auto 60px;
+    padding: 0 25px;
+}
+.about-facts div {
+    border-top: 1px solid rgba(127, 127, 127, .3);
+    padding-top: 16px;
+}
+.about-facts strong {
+    display: block;
+    font-family: var(--font);
+    font-weight: 300;
+    font-size: 2rem;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 6px;
+}
+.about-facts span {
+    font-size: 1rem;
+    font-weight: 300;
+    opacity: .8;
+}
+.dark-mode .about-facts {
+    color: #E3E3E3;
+}
+@media screen and (min-width: 768px) {
+    .about-facts {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* About page: personality lists as outlined cards, stacked, with line icons */
+#about .lists .wrapper {
+    max-width: 800px;            /* the cards' original width */
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-bottom: 80px;
+}
+.about__list__wrapper,
+.dark-mode .about__list__wrapper {
+    background: none;
+    border: 1px solid rgba(0, 0, 0, .12);
+    border-radius: 20px;
+    padding: 28px 24px;
+    margin: 0;
+}
+.dark-mode .about__list__wrapper {
+    border-color: #3A3D49;
+}
+#about .about__list__wrapper h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 24px;
+    font-family: var(--font);
+    font-weight: 400;
+    font-size: 1.5rem;
+    line-height: 1.2;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+.about__icon {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    color: #6C9DFF;               /* same accent as the project roles */
+}
+.about__list {
+    padding: 0;
+    list-style: none;
+}
+.about__list li {
+    margin-bottom: 14px;
+}
+.about__list li::before {
+    display: none;
+}
+.about__list li span {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+}
+@media screen and (min-width: 768px) {
+    .about__list__wrapper {
+        padding: 40px 48px;
+    }
+}
+
+/* Spot the lie (About page cards) */
+#about .ttal p {
+    margin: 0 0 16px;
+}
+.ttal__options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.ttal__option {
+    position: relative;
+    width: 100%;
+    padding: 16px 20px;
+    border: 1px solid rgba(0, 0, 0, .15);
+    border-radius: 14px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 1.0625rem;
+    font-weight: 300;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color var(--fast) ease, transform var(--medium) var(--ease-out), opacity var(--fast) ease;
+}
+.dark-mode .ttal__option {
+    border-color: #3A3D49;
+    color: #E3E3E3;
+}
+.ttal__option:hover:not(:disabled) {
+    transform: translateY(-2px);
+    border-color: #6C9DFF;
+}
+.ttal__option:disabled {
+    cursor: default;
+}
+/* After a guess: the lie is marked, the truths fade back */
+.ttal__option::after {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font);
+    font-weight: 700;
+    font-size: .75rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+.ttal.is-revealed .ttal__option {
+    padding-right: 110px;
+}
+.ttal__option.is-true {
+    opacity: .55;
+}
+.ttal__option.is-true::after {
+    content: "True";
+}
+.ttal__option.is-lie,
+.dark-mode .ttal__option.is-lie {
+    border-color: #6C9DFF;
+}
+.ttal__option.is-lie::after {
+    content: "Made up";
+    color: #6C9DFF;
+}
+.ttal__option.is-picked.is-true {
+    opacity: 1;
+}
+#about .ttal .ttal__result {
+    margin: 20px 0 0;
+    font-family: var(--font);
+    font-size: 1.25rem;
+    line-height: 1.4;
+}
+#about .ttal .ttal__result:empty {
+    display: none;
+}
+.ttal__bonus {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(127, 127, 127, .3);
+}
+#about .ttal .ttal__bonus-title {
+    font-family: var(--font);
+    font-weight: 700;
+    font-size: .75rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    opacity: .7;
+}
+
+/* --------------------------------------------------------------------------
+   4. Page transitions (cross-document View Transitions)
+   Nothing is shown twice: each part either swaps instantly or hands over
+   from old to new without overlapping. Browsers without support just navigate.
+   -------------------------------------------------------------------------- */
+@view-transition {
+    navigation: auto;
+}
+@keyframes vt-fade-out {
+    to { opacity: 0; }
+}
+@keyframes vt-fade-in {
+    from { opacity: 0; }
+}
+@keyframes vt-rise-in {
+    from { opacity: 0; transform: translateY(10px); }
+}
+
+/* Page content: old page fades out first, then the new one rises in */
+::view-transition-old(root) {
+    animation: vt-fade-out .15s ease-in both;
+}
+::view-transition-new(root) {
+    animation: vt-rise-in .3s var(--ease-out) .15s both;
+}
+
+/* Header: swaps to its new state instantly (no crossfade of the labels) */
+::view-transition-group(site-header) {
+    animation: none;
+}
+::view-transition-old(site-header) {
+    display: none;
+}
+::view-transition-new(site-header) {
+    animation: none;
+}
+
+/* Active underline: slides from the old item to the new one */
+::view-transition-group(nav-indicator) {
+    animation-duration: .45s;
+    animation-timing-function: var(--ease-out);
+}
+::view-transition-old(nav-indicator) {
+    display: none;
+}
+::view-transition-new(nav-indicator) {
+    animation: none;
+}
+
+/* Project card image <-> case-study cover: the box morphs, the image hands over quickly */
+.card.gubuy .project__img,  #hero-case-study.gubuy picture  { view-transition-name: project-gubuy; }
+.card.dgi .project__img,    #hero-case-study.dgi picture    { view-transition-name: project-dgi; }
+.card.devoto .project__img, #hero-case-study.devoto picture { view-transition-name: project-devoto; }
+.card.emochi .project__img, #hero-case-study.emochi picture { view-transition-name: project-emochi; }
+.card .project__img,
+#hero-case-study picture {
+    view-transition-class: project;
+}
+::view-transition-group(.project) {
+    animation-duration: .5s;
+    animation-timing-function: cubic-bezier(.3, .8, .2, 1);
+}
+::view-transition-old(.project),
+::view-transition-new(.project) {
+    height: 100%;
+    object-fit: cover;          /* crop instead of stretching between shapes */
+    mix-blend-mode: normal;
+}
+::view-transition-old(.project) {
+    animation: vt-fade-out .12s ease-in both;
+}
+::view-transition-new(.project) {
+    animation: vt-fade-in .2s ease-out .05s both;
+}
+
+/* --------------------------------------------------------------------------
+   5. Respect "reduce motion"
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+    .card:hover,
+    .card:hover img {
+        transform: none;
+    }
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}

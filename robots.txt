@@ -1,0 +1,3 @@
+User-agent: *
+# The game is shown from /playground/design-match/; keep its bare build out of search results
+Disallow: /design-match/
