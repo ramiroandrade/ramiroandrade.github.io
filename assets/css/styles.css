@@ -2050,3 +2050,32 @@ video {
     border: 2px solid white;
     border-width: 0px 0 2px 2px;
 }
+/* Draft notes for unfinished case studies (remove the .todo-note blocks before publishing) */
+.todo-note {
+    border: 2px dashed #F5A169;
+    background: rgba(245, 161, 105, 0.12);
+    color: #F2C8A8;
+    border-radius: 8px;
+    padding: 16px 20px;
+    max-width: 650px;
+    margin: 0 auto 2rem auto;
+    font-size: 0.95rem;
+    line-height: 1.5rem;
+}
+.todo-note::before {
+    content: "TODO";
+    display: block;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-size: 0.75rem;
+    color: #F5A169;
+    margin-bottom: 4px;
+}
+.todo-note ul {
+    list-style: disc;
+    padding-left: 20px;
+    margin: 8px 0 0 0;
+}
+body:not(.dark-mode) .todo-note {
+    color: #7A3D12;
+}

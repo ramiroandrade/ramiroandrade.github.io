@@ -42,6 +42,7 @@ assets/img/<project>/ Images and .mov videos per project
   body_id: home              # optional <body id>
   dark_mode: false           # optional, dark mode is on by default
   hide_menu: true            # optional, omits the hamburger menu (uishots detail pages)
+  noindex: true              # optional, tells search engines not to index the page (drafts)
   extra_css: [/assets/css/carousel.css]
   extra_js: [/assets/js/tilt.js]
   scripts: [owl-carousel]    # includes _includes/scripts/<name>.html after jQuery
@@ -58,6 +59,7 @@ assets/img/<project>/ Images and .mov videos per project
 - New case study: copy an existing `work/<project>/index.html` (keep its front matter; change `title`, `description` and `image`), put media in `assets/img/<project>/`, and add a card to `work/index.html` (and to the home page if featured).
 - Animations use AOS `data-aos="fade-in|fade-up"` attributes; tilt cards use `class="card" data-tilt`.
 - Hidden/draft pages are kept out of navigation (e.g. `work/immfly/indexHIDDEN.html`); don't link them unless asked.
+- Draft case studies: add `noindex: true` to the front matter and mark missing content with `<div class="todo-note">...</div>` (dashed orange box). Before publishing, remove every `.todo-note` and the `noindex` line, then uncomment the page's card in `work/index.html`. Current drafts: `work/immfly-onboard/` and `work/immfly-ground/`.
 - Disabled content is commented out in HTML rather than deleted — leave those comments alone unless asked.
 - Images: prefer `.webp`; add `loading="lazy" decoding="async"` except for the hero/cover at the top of a page; videos use `preload="metadata"`.
 - Alt text: describe content images (the caption is usually a good alt). Use `alt=""` only for decorative images next to their own title text, like project-card thumbnails and case-study hero covers.
