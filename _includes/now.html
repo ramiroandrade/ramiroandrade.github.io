@@ -1,0 +1,6 @@
+{%- comment -%} "Currently working on" pill for the home hero. Text and link come from `now` in _config.yml. {%- endcomment -%}
+<a class="now-pill" href="{{ site.now.url }}" target="_blank" rel="noopener noreferrer" data-aos="fade-in" data-aos-delay="1200" data-aos-duration="1500">
+    <span class="now-pill__dot" aria-hidden="true"></span>
+    <span class="now-pill__label label-caps">Currently working on</span>
+    <span class="now-pill__text">{{ site.now.text }} <strong>{{ site.now.company }}</strong></span>
+</a>

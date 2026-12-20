@@ -14,19 +14,19 @@ description: "A selection of projects that display my expertise and make me prou
 
         <section id="work">
             <div class="wrapper">
-                <!-- Immfly drafts: uncomment when the case studies are finished (and remove noindex from their front matter)
-                <a href="../work/immfly-onboard/" class="card immfly" data-aos="fade-up" data-aos-duration="1500">
+                <!-- Immfly drafts: visible here while being written; remove noindex from their front matter when the TODO notes are done -->
+                <a href="../work/immfly-seatback/" class="card immfly seatback" data-aos="fade-up" data-aos-duration="1500">
                     <article class="project">
                         <div class="project__info">
                             <div class="project__role">
-                                <span>Onboard products</span>
+                                <span>Seatback products</span>
                             </div>
-                            <p class="project__title">Shopping, Wi-Fi and entertainment at 35,000 feet</p>
-                            <p class="project__description">Designing the digital products airline passengers use in the air, for British Airways, Iberia and other airlines.</p>
+                            <p class="project__title">Entertainment on the screen in front of you</p>
+                            <p class="project__description">Designing the in-flight entertainment passengers use on the screens built into the back of each seat.</p>
                         </div>
                         <div class="project__img">
                             <picture>
-                                <img loading="lazy" decoding="async" src="../assets/img/immfly/BuyOnboard.png" alt="">
+                                <!-- TODO: add a seatback screen image here (the card shows the generic Immfly image until then) -->
                             </picture>
                         </div>
                     </article>
@@ -47,7 +47,54 @@ description: "A selection of projects that display my expertise and make me prou
                         </div>
                     </article>
                 </a>
-                -->
+                <a href="../work/gubuy" class="card gubuy" data-aos="fade-up" data-aos-duration="1500">
+                    <article class="project">
+                        <div class="project__info">
+                            <div class="project__role">
+                                <span>Design system</span>
+                            </div>
+                            <p class="project__title">A design system for a whole country</p>
+                            <p class="project__description">A consistent and unified language for the online interactions between Uruguayan citizens and the state dependencies.</p>
+                        </div>
+                        <div class="project__img">
+                            <picture>
+                                <!-- <source srcset="" type="image/webp"> -->
+                                <!-- <img loading="lazy" decoding="async" src="../assets/img/img-gubuy.jpg" alt=""> -->
+                            </picture>
+                        </div>
+                    </article>
+                </a> 
+                <a href="../work/immfly-onboard/" class="card immfly" data-aos="fade-up" data-aos-duration="1500">
+                    <article class="project">
+                        <div class="project__info">
+                            <div class="project__role">
+                                <span>Onboard products</span>
+                            </div>
+                            <p class="project__title">Shopping and Wi-Fi at 35,000 feet</p>
+                            <p class="project__description">Designing the digital products airline passengers use in the air, for British Airways, Iberia and other airlines.</p>
+                        </div>
+                        <div class="project__img">
+                            <picture>
+                                <img loading="lazy" decoding="async" src="../assets/img/immfly/BuyOnboard.png" alt="">
+                            </picture>
+                        </div>
+                    </article>
+                </a>
+                <a href="../work/nextbus/" class="card nextbus" data-aos="fade-up" data-aos-duration="600">
+                    <article class="project">
+                        <div class="project__info">
+                            <div class="project__role">
+                                <span>Mobile app Design</span>
+                            </div>
+                            <p class="project__title">No more long waits or wrong buses</p>
+                            <p class="project__description">An Android app for schedules, routes and real-time locations of Montevideo's buses.</p>
+                        </div>
+                        <div class="project__img">
+                            <picture>
+                            </picture>
+                        </div>
+                    </article>
+                </a>
                 <!-- <a href="../work/immfly" class="card immfly" data-aos="fade-up" data-aos-delay="1500" data-aos-duration="1500">
                     <article class="project">
                         <div class="project__info">
@@ -64,23 +111,7 @@ description: "A selection of projects that display my expertise and make me prou
                         </div>
                     </article>
                 </a> -->
-                <a href="../work/gubuy" class="card gubuy" data-aos="fade-up" data-aos-duration="1500">
-                    <article class="project">
-                        <div class="project__info">
-                            <div class="project__role">
-                                <span>Design system</span>
-                            </div>
-                            <p class="project__title">Building a government's design system</p>
-                            <p class="project__description">A consistent and unified language for the online interactions between Uruguayan citizens and the state dependencies.</p>
-                        </div>
-                        <div class="project__img">
-                            <picture>
-                                <!-- <source srcset="" type="image/webp"> -->
-                                <!-- <img loading="lazy" decoding="async" src="../assets/img/img-gubuy.jpg" alt=""> -->
-                            </picture>
-                        </div>
-                    </article>
-                </a> 
+                <!-- Devoto case hidden (its page stays at work/devoto/). To restore it, uncomment this card and re-comment the source/img lines inside picture, as they were.
                 <a href="../work/devoto" class="card devoto" data-aos="fade-up" data-aos-duration="600">
                     <article class="project">
                         <div class="project__info">
@@ -92,13 +123,14 @@ description: "A selection of projects that display my expertise and make me prou
                         </div>
                         <div class="project__img">
                             <picture>
-                                <!-- <source srcset="../assets/img/img-devoto.webp" type="image/webp">
-                                <img loading="lazy" decoding="async" src="../assets/img/img-devoto.jpg" alt=""> -->
+                                <source srcset="../assets/img/img-devoto.webp" type="image/webp">
+                                <img loading="lazy" decoding="async" src="../assets/img/img-devoto.jpg" alt="">
                             </picture>
                         </div>
                     </article>
-                </a>
-                <a href="../work/emochi" class="card emochi" data-aos="fade-up" data-aos-duration="600">
+                </a> -->
+                <!-- Emochi moved to the Playground. To restore it, uncomment this card but keep the source and img lines inside picture commented out, as they were.
+                <a href="../playground/emochi/" class="card emochi" data-aos="fade-up" data-aos-duration="600">
                     <article class="project">
                         <div class="project__info">
                             <div class="project__role">
@@ -109,12 +141,13 @@ description: "A selection of projects that display my expertise and make me prou
                         </div>
                         <div class="project__img">
                             <picture>
-                                <!-- <source srcset="" type="image/webp">
-                                <img loading="lazy" decoding="async" src="../assets/img/emochi/img-emochi.jpg" alt=""> -->
+                                <source srcset="" type="image/webp">
+                                <img loading="lazy" decoding="async" src="../assets/img/emochi/img-emochi.jpg" alt="">
                             </picture>
                         </div>
                     </article>
-                </a> 
+                </a> --> 
+                <!-- DGI case hidden (its page stays at work/dgi/). To restore it, uncomment this card and re-comment the source/img lines inside picture, as they were.
                 <a href="../work/dgi" class="card dgi" data-aos="fade-up" data-aos-duration="600">
                     <article class="project">
                         <div class="project__info">
@@ -126,12 +159,12 @@ description: "A selection of projects that display my expertise and make me prou
                         </div>
                         <div class="project__img">
                             <picture>
-                                <!-- <source srcset="../assets/img/img-dgi.webp" type="image/webp">
-                                <img loading="lazy" decoding="async" src="../assets/img/img-dgi.jpg" alt=""> -->
+                                <source srcset="../assets/img/img-dgi.webp" type="image/webp">
+                                <img loading="lazy" decoding="async" src="../assets/img/img-dgi.jpg" alt="">
                             </picture>
                         </div>
                     </article>
-                </a>
+                </a> -->
             </div>
         </section>
     </main>

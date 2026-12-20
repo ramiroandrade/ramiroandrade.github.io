@@ -9,7 +9,7 @@ image: /assets/img/immfly/img-immfly.png
     <main>
         <div class="case-study__header">
             <div class="wrapper">
-                <p><span>Designing products for passengers before they fly ·</span> 4 min read</p>
+                <p><span>Designing products for passengers before they fly ·</span> 5 min read</p>
                 <button class="mode-toggle" onclick="myFunction()"></button>
             </div>
             <div id="progress-bar"></div>
@@ -34,16 +34,18 @@ image: /assets/img/immfly/img-immfly.png
                 <h3 class="case-study__h3">Client</h3>
                 <p class="case-study__paragraph">Immfly designs and builds in-flight entertainment and connected digital services for airlines such as British Airways, Iberia, LEVEL and Vueling. Its ground products extend that experience to the time before the flight, inside each airline's own website and booking.</p>
                 <h3 class="case-study__h3">Challenge</h3>
+                <p class="case-study__paragraph">On board, airlines don't know what passengers will want, so they load more food than they sell. That extra food means extra weight, extra fuel and a lot of waste, and passengers still miss out on the dish they wanted. LEVEL, a long-haul, low-cost airline from the IAG group, wanted to fix that while giving passengers a more personal flight.</p>
                 <p class="case-study__paragraph">Buying food and drinks before boarding sounds simple, but it touches everything: who is travelling, which flight legs and meals are included in their fare, what can be ordered in advance and what's paid extra. All of it has to fit inside each airline's booking experience and brand.</p>
                 <h3 class="case-study__h3">My role</h3>
                 <p class="case-study__paragraph">I was involved from the very beginning, from ideation to user testing. It's a product with some of the most complex flows I've worked on.</p>
+                <p class="case-study__paragraph">LEVEL was the first airline to launch it, in November 2021. Almost half of LEVEL's passengers now use it.</p>
                 <div class="todo-note">
-                    Add a short "at a glance" line: timeline, team (PM, developers, airline stakeholders), which airlines it launched for, and your 1–2 best results.
+                    Complete the "at a glance" line: your timeline on the project, the team (PM, developers, airline stakeholders) and which other airlines use it today.
                 </div>
 
                 <p class="case-study__chapter">1. Pre-Order</p>
                 <h2 class="case-study__h2">Choosing your meals before you fly</h2>
-                <p class="case-study__paragraph">Pre-Order lets passengers choose their food and drinks before boarding. It lives inside the airline's "My Booking" area, so passengers personalize their meals right where they already manage their trip.</p>
+                <p class="case-study__paragraph">Pre-Order lets passengers choose their food and drinks before boarding. It lives inside the airline's "My Booking" area, so passengers personalize their meals right where they already manage their trip, from home, days before flying. The crew then brings each order to the passenger's seat.</p>
                 <div class="img-wrapper__no-padding">
                     <picture>
                         <img loading="lazy" decoding="async" src="../../assets/img/immfly/preorder.png" alt="The LEVEL pre-order page: a two-step meal picker with main dishes, next to a timeline of the passenger's meals for the flight">
@@ -52,6 +54,12 @@ image: /assets/img/immfly/img-immfly.png
                 <p class="caption">The pre-order platform skinned for LEVEL</p>
                 <h3 class="case-study__h3">One passenger, one flight, several meals</h3>
                 <p class="case-study__paragraph">On a long-haul flight, each passenger can have more than one meal, and some are already included in the fare. The side panel follows the flight from take-off to landing, showing each meal (dinner, breakfast) and what's still to choose. Each meal is built in short steps, like a main dish with two sides and then a beverage, and the running total stays visible at the bottom of the page.</p>
+                <h3 class="case-study__h3">The same page for every kind of ticket</h3>
+                <p class="case-study__paragraph">The product knows which fare each passenger bought, and adapts to it. With a full-service ticket, passengers pick their included meal at no cost, and can upgrade it for a fee. With a basic ticket, everything is a paid extra. The catalog goes from comfort items like eye masks and earphones to hot drinks and complete menus, with up to 15 different dishes to choose from.</p>
+                <p class="case-study__paragraph">Making that difference clear was key: "included" and "paid" items had to be impossible to confuse, without making the basic fare feel like a worse experience.</p>
+                <div class="todo-note">
+                    Check the last paragraph: is that how you'd describe the included vs. paid challenge? Add the screen that shows it best.
+                </div>
                 <div class="todo-note">
                     This is the heart of the case. Add 2–3 more images and explain the hardest flows:
                     <ul>
@@ -63,7 +71,8 @@ image: /assets/img/immfly/img-immfly.png
                 </div>
                 <h3 class="case-study__h3">Testing with real passengers</h3>
                 <div class="todo-note">
-                    Describe the user tests: who you tested with, what tasks, the main findings, and what you changed because of them. A before/after image works well here.
+                    Describe the user tests: who you tested with, what tasks, the main findings, and what you changed because of them.
+                    Show one change with the before/after component: copy the <code>figure.compare</code> block from the Nextbus case and swap in your two images (same size works best).
                 </div>
                 <h3 class="case-study__h3">One product, many airlines</h3>
                 <p class="case-study__paragraph">The platform is white-label: the same flows are skinned for each airline's brand, like LEVEL here.</p>
@@ -85,14 +94,25 @@ image: /assets/img/immfly/img-immfly.png
 
                 <p class="case-study__chapter">3. Results</p>
                 <h2 class="case-study__h2">What changed for passengers and airlines</h2>
+                <p class="case-study__paragraph">Passengers liked ordering ahead: they used Pre-Order an average of six days before their flight, and those who did were noticeably happier with their flight. For LEVEL, it meant more revenue and less food thrown away, and with less weight on board, less fuel.</p>
+                <div class="stats">
+                    <div><strong>+25%</strong><span>in-flight revenue</span></div>
+                    <div><strong>−20%</strong><span>food waste on board</span></div>
+                    <div><strong>45%</strong><span>of passengers use it</span></div>
+                    <div><strong>+18 pts</strong><span>NPS among those who pre-order</span></div>
+                </div>
+                <p class="caption">LEVEL's results with Pre-Order, from <a href="https://www.immfly.com/case-studies/level-pre-order" target="_blank" rel="noopener noreferrer">Immfly's case study</a></p>
                 <div class="todo-note">
-                    Add whatever you can share, even approximate or relative numbers: pre-orders per flight, share of passengers who pre-order, revenue, less food waste on board, airlines that adopted it, test success rates. If numbers are under NDA, use qualitative results ("launched on all LEVEL long-haul routes").
+                    Optional: add a design-specific result next to the business ones, like a task success rate from your tests or a drop in support questions about orders.
                 </div>
 
                 <div class="case-study__navigator">
-                    <a href="../immfly-onboard/" class="card">
-                        <span>Next project</span>
-                        <p class="u-mb0">Immfly onboard products: shopping, Wi-Fi and entertainment</p>
+                    <a href="../gubuy/" class="card next-project">
+                        <span class="next-project__text">
+                            <span class="label-caps">Next project · GUB.UY</span>
+                            <span class="next-project__title">A design system for a whole country</span>
+                        </span>
+                        <span class="next-project__arrow" aria-hidden="true">→</span>
                     </a>
                 </div>
             </div>

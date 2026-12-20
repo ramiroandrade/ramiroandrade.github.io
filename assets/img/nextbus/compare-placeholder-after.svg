@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 1000" width="1300" height="1000">
+  <rect width="1300" height="1000" fill="#1F3B33"/>
+  <rect x="470" y="140" width="360" height="720" rx="44" fill="none" stroke="#E3E3E3" stroke-opacity=".35" stroke-width="4"/>
+  <text x="650" y="480" fill="#E3E3E3" font-family="Helvetica, Arial, sans-serif" font-size="40" text-anchor="middle">New iteration</text>
+  <text x="650" y="540" fill="#E3E3E3" fill-opacity=".6" font-family="Helvetica, Arial, sans-serif" font-size="26" text-anchor="middle">Placeholder · same screen, same size</text>
+</svg>

@@ -10,7 +10,7 @@
 {%- else %}
             <a href="/"><span data-label="Home">Home</span></a>
             <a href="/work/"{% if page.url contains '/work/' %} aria-current="page"{% endif %}><span data-label="Work">Work</span></a>
-            <a href="/playground/"{% if page.url contains '/playground/' or page.url contains '/uishots/' %} aria-current="page"{% endif %}><span data-label="Playground">Playground</span></a>
+            <a href="/playground/"{% if page.url contains '/playground/' %} aria-current="page"{% endif %}><span data-label="Playground">Playground</span></a>
             <a href="/about/"{% if page.url contains '/about/' %} aria-current="page"{% endif %}><span data-label="About">About</span></a>
 {%- endif %}
             <span class="site-header__indicator" aria-hidden="true"></span>

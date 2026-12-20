@@ -36,11 +36,13 @@
     transition: transform var(--medium) var(--ease-out), border-color var(--fast) ease, box-shadow var(--medium) var(--ease-out);
     will-change: transform;
 }
-.card:hover {
+.card:hover,
+.tile:hover > .card {
     transform: translateY(-4px);
     box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .45);
 }
-.dark-mode .card:hover {
+.dark-mode .card:hover,
+.dark-mode .tile:hover > .card {
     border-color: #5a5e6e;
 }
 .card .project__img {
@@ -50,7 +52,8 @@
 .project__img img {
     transition: transform .6s var(--ease-out);
 }
-.card:hover img {
+.card:hover img,
+.tile:hover > .card img {
     transform: scale(1.03);
 }
 /* Project cards on desktop use a background image on .project__img instead of <img>:
@@ -163,6 +166,11 @@ body:not(.dark-mode).menu-open .menu__wrapper .hamburger:after {
 #subhero {
     padding-top: calc(var(--header-h) + 40px);
 }
+/* Same gap below every section subhero (Work, Playground, About), on all widths */
+#subhero,
+#subhero.about {
+    margin-bottom: 80px !important;
+}
 html {
     scroll-behavior: smooth;
 }
@@ -222,19 +230,6 @@ html {
     .site-header__nav a[aria-current] {
         font-weight: 700;
     }
-    /* Reserve the bold width so items don't shift when they become active */
-    .site-header__nav a span {
-        display: inline-flex;
-        flex-direction: column;
-    }
-    .site-header__nav a span::after {
-        content: attr(data-label);
-        font-weight: 700;
-        height: 0;
-        overflow: hidden;
-        visibility: hidden;
-        user-select: none;
-    }
 
     /* Active-item underline: bottom edge of the pill, as wide as the label */
     .site-header__indicator {
@@ -270,6 +265,186 @@ html {
     }
 }
 
+/* "Currently working on" box in the home hero, sharp corners (text in _config.yml) */
+.now-pill {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    padding: 10px 18px 10px 14px;
+    border: 1px solid rgba(0, 0, 0, .2);
+    border-radius: 0;
+    color: #131313;
+    font-family: var(--font);
+    font-size: .9375rem;
+    line-height: 1.3;
+    text-align: left;
+    text-decoration: none;
+    transition: transform var(--medium) var(--ease-out), border-color var(--fast) ease, box-shadow var(--medium) var(--ease-out);
+}
+.now-pill:hover {
+    transform: translateY(-2px);
+    border-color: rgba(0, 0, 0, .45);
+    box-shadow: 0 14px 32px -20px rgba(0, 0, 0, .45);
+}
+.dark-mode .now-pill {
+    color: #E3E3E3;
+    border-color: #3A3D49;
+}
+.dark-mode .now-pill:hover {
+    border-color: #5a5e6e;
+}
+.now-pill__dot {
+    position: relative;
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2FD17A;
+}
+.now-pill__dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: inherit;
+    animation: now-pulse 2.4s ease-out infinite;
+}
+@keyframes now-pulse {
+    0%   { transform: scale(1);   opacity: .6; }
+    70%  { transform: scale(2.8); opacity: 0; }
+    100% { transform: scale(2.8); opacity: 0; }
+}
+/* Small uppercase label, shared by the "Currently working on" label and the Playground tile captions */
+.label-caps {
+    font-family: var(--font);
+    font-size: .75rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: .6;
+}
+.now-pill__label {
+    flex: none;
+}
+.now-pill__text strong {
+    font-weight: 700;
+}
+/* Mobile: dot + label on the first line, the text below */
+@media screen and (max-width: 767px) {
+    .now-pill {
+        flex-wrap: wrap;
+        row-gap: 6px;
+        padding: 12px 18px;
+    }
+    .now-pill__text {
+        flex: 1 1 100%;
+    }
+}
+@media screen and (min-width: 768px) {
+    /* Label and text share one baseline; the dot stays centred */
+    .now-pill {
+        align-self: center;
+        align-items: baseline;
+        margin-top: 36px;
+        font-size: 1rem;
+    }
+    .now-pill__dot {
+        align-self: center;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .now-pill__dot::after {
+        animation: none;
+    }
+}
+
+/* Work card colours: Nextbus uses DGI's green, Seatback uses Devoto's blue */
+.card.nextbus {
+    background: linear-gradient(0deg, #131313 50%, #409376 100%);
+}
+.card.immfly.seatback {
+    background: linear-gradient(0deg, #131313 50%, #243E8F 100%);
+}
+@media screen and (min-width: 768px) {
+    .card.nextbus {
+        background: linear-gradient(90deg, #131313 50%, #409376 100%);
+    }
+    .card.immfly.seatback {
+        background: linear-gradient(90deg, #131313 50%, #243E8F 100%);
+    }
+}
+/* Nextbus work card: its old desktop image is missing; use the hero image without its red glow */
+.card.nextbus .project__img {
+    background: url(../img/nextbus/nextbus-card.png) 40% center / cover no-repeat;
+}
+
+/* "Next project" link at the end of each case: a left-aligned card with a label, the title and an arrow */
+.case-study__navigator {
+    text-align: left;
+}
+.case-study__navigator a.next-project {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin: 0;
+    padding: 24px 28px;
+    letter-spacing: 0;
+    color: inherit;
+}
+.dark-mode .case-study__navigator a.next-project {
+    border-color: #3A3D49;
+}
+.case-study__navigator .next-project__text {
+    flex: 1;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.case-study__navigator .next-project .label-caps {
+    margin: 0;
+    font-size: .75rem;
+}
+.case-study__navigator .next-project__title {
+    margin: 0;
+    font-family: var(--font);
+    font-weight: 300;
+    font-size: 1.375rem;
+    line-height: 1.3;
+    letter-spacing: -.5px;
+    text-transform: none;
+}
+.case-study__navigator .next-project__arrow {
+    flex: none;
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1;
+    text-transform: none;
+    transition: transform var(--fast) ease;
+}
+.next-project:hover .next-project__arrow {
+    transform: translateX(4px);
+}
+@media screen and (min-width: 768px) {
+    .case-study__navigator a.next-project {
+        padding: 28px 36px;
+    }
+    .case-study__navigator .next-project__title {
+        font-size: 1.625rem;
+    }
+}
+
+/* Keyboard focus: one visible outline for every clickable card, tile and button */
+.card:focus-visible,
+.tile:focus-visible,
+.btn-outline:focus-visible,
+.now-pill:focus-visible {
+    outline: 2px solid #6C9DFF;
+    outline-offset: 4px;
+}
+
 /* --------------------------------------------------------------------------
    3b. Playground: cards, Design Match page, phone frame
    -------------------------------------------------------------------------- */
@@ -285,131 +460,155 @@ html {
         padding: 0;
     }
 }
-.dark-mode #playground .grid a,
-.dark-mode #playground-list .grid a {
-    background-color: #222222;
+/* Playground grid: small tiles are 300px tall; the large tile spans two of them.
+   Mobile stacks everything: small tiles 300px, the large tile 420px. */
+#playground .grid,
+#playground-list .grid {
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    height: auto;
 }
-/* Design Match: a full-width tile at the end of the UI shots grid */
-.grid-item.play-card {
-    grid-column: 1 / -1;
-    grid-row: span 8;
-    align-items: stretch;
+#playground .grid-item.small,
+#playground-list .grid-item.small {
+    grid-row: auto;
+    height: 300px;
+}
+#playground .grid-item.large,
+#playground-list .grid-item.large {
+    grid-row: auto;
+    height: 420px;
 }
 @media screen and (min-width: 768px) {
-    .grid-item.play-card {
-        grid-row: span 10;
+    #playground .grid,
+    #playground-list .grid {
+        grid-auto-rows: 300px;
+    }
+    #playground .grid-item.small,
+    #playground-list .grid-item.small {
+        grid-row: span 1;
+        height: auto;
+    }
+    #playground .grid-item.large,
+    #playground-list .grid-item.large {
+        grid-row: span 2;
+        height: auto;
     }
 }
-.play-card {
+/* Playground tile: an image box (styled as a card) with a caption below. The caption names the link. */
+.grid-item.tile {
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    align-items: stretch;
+    gap: 10px;
     text-decoration: none;
     color: inherit;
-    background: linear-gradient(120deg, #131313 45%, #3a2a24 100%);
 }
-body:not(.dark-mode) .play-card {
-    background: linear-gradient(120deg, #f4f2ef 45%, #e7ddd4 100%);
-}
-.dark-mode .play-card,
-.dark-mode .case-study__steps {
-    color: #fff;
-}
-body:not(.dark-mode) .play-card,
-body:not(.dark-mode) .case-study__steps {
-    color: #131313;
-}
-.play-card p {
-    color: inherit;
-}
-.play-card__info {
-    padding: 32px 28px;
-}
-.play-card__img {
-    height: 260px;
-    overflow: hidden;
+.tile__media.card {
+    flex: 1;
+    min-height: 0;
     display: flex;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+}
+.dark-mode .tile__media {
+    background-color: #222222;
+}
+.tile__caption {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0;
+    font-family: var(--font);
+    font-size: 1rem;
+    line-height: 1.3;
+}
+.dark-mode .tile__caption {
+    color: #E3E3E3;
+}
+/* Cover crop: the image fills the box, keeping the top of the phone */
+.tile__media--fill img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+/* Banking: the phone sits right of the image's centre; widen and shift the image so the phone is centred */
+.grid-item.vt-banking img {
+    width: 107.6%;
+    max-width: none;
+    margin-left: -7.6%;
+}
+/* Phone screenshot: centred and bleeding off the bottom of the box */
+.tile__media--phone {
+    align-items: flex-start;
     justify-content: center;
 }
-.play-card__img img {
-    width: 240px;
-    height: auto;
-    margin-top: 24px;
-    border-radius: 24px 24px 0 0;
-    box-shadow: 0 20px 50px -20px rgba(0, 0, 0, .6);
-    transform-origin: center top;
+.tile__media--phone img {
+    width: 62%;
+    margin-top: 60px;
+    border-radius: 28px 28px 0 0;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7);
 }
-@media screen and (min-width: 768px) {
-    .play-card {
-        flex-direction: row;
-        align-items: stretch;
-        min-height: 380px;
-    }
-    .play-card__info {
-        flex: 1;
-        align-self: center;
-        padding: 48px 50px;
-        max-width: 560px;
-    }
-    .play-card__img {
-        flex: 1;
-        height: auto;
-        max-height: 420px;
-    }
-    .play-card__img img {
-        width: 260px;
-        margin-top: 48px;
+@media screen and (max-width: 767px) {
+    .tile__media--phone img {
+        margin-top: 40px;
     }
 }
 
-/* Design Match page: same structure as the UI shots pages (grey hero, cover overlapping it) */
-#shot-post.design-match {
-    height: auto;
-    padding: calc(var(--header-h) + 40px) 0 180px;
-}
-#shot-post .shot-post__note {
-    font-size: 1rem;
-    opacity: .75;
-    margin-bottom: 1.5rem;
+/* Design Match page: hero and cover use the standard UI shots styles; the playable phone sits in the body */
+.dark-mode #shot-page .case-study__chapter {
+    color: #E3E3E3;
 }
 .shot-post__actions {
+    max-width: 650px;
+    margin: 0 auto;
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
 }
-.btn-play {
+/* Outlined pill button, shared by "More about me" (home) and the Design Match CTAs */
+.btn-outline {
     display: inline-block;
-    padding: 14px 24px;
+    padding: 14px 28px;
+    border: 1px solid rgba(0, 0, 0, .25);
     border-radius: 999px;
-    background: #131313;
-    color: #fff;
-    font-weight: 700;
+    color: #131313;
+    font-family: var(--font);
+    font-weight: 400;
+    font-size: 1rem;
+    text-transform: uppercase;
     text-decoration: none;
-    transition: transform var(--fast) ease, box-shadow var(--fast) ease;
+    transition: transform var(--medium) var(--ease-out), border-color var(--fast) ease, box-shadow var(--medium) var(--ease-out);
 }
-.btn-play:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .5);
+.btn-outline:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 0, 0, .5);
+    box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .45);
+}
+.dark-mode .btn-outline {
+    color: #fff;
+    border-color: #3A3D49;
+}
+.dark-mode .btn-outline:hover {
+    border-color: #5a5e6e;
+}
+/* Small size (S): the default above is M */
+.btn-outline--s {
+    padding: 8px 18px;
+    font-size: .875rem;
+}
+.section-header {
+    align-items: center;
 }
 .btn-play--secondary {
     display: none; /* desktop only: on mobile the main button already opens the game */
-    background: transparent;
-    color: #131313;
-    border: 1px solid currentColor;
-}
-.dark-mode .btn-play {
-    background: #fff;
-    color: #131313;
-}
-.dark-mode .btn-play--secondary {
-    background: transparent;
-    color: #E3E3E3;
 }
 .phone {
     position: relative;
     width: 80%;
     max-width: 320px;
-    margin: -140px auto 60px;
+    margin: 40px auto 0;
 }
 .phone__poster {
     display: block;
@@ -418,8 +617,7 @@ body:not(.dark-mode) .case-study__steps {
     border: 1px solid rgba(127, 127, 127, .3);
     box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6);
 }
-#shot-page .case-study__paragraph,
-#shot-page .case-study__steps {
+#shot-page .case-study__paragraph {
     color: inherit;
 }
 .dark-mode #shot-page {
@@ -428,20 +626,11 @@ body:not(.dark-mode) .case-study__steps {
 .dark-mode #shot-page .case-study__paragraph {
     color: #e3e3e3;
 }
-.case-study__steps {
-    max-width: 650px;
-    margin: 0 auto 2rem;
-    padding-left: 1.25rem;
-    font-size: 1.125rem;
-    line-height: 1.6;
-}
-.case-study__steps li {
-    margin-bottom: .75rem;
+/* Design Match "How to play" list uses the case-study numbered list; space it like a paragraph */
+#shot-page .case-study__ol {
+    margin-bottom: 2rem;
 }
 @media screen and (min-width: 768px) {
-    #shot-post.design-match {
-        padding-top: 120px;
-    }
     .btn-play--secondary {
         display: inline-block;
     }
@@ -450,7 +639,7 @@ body:not(.dark-mode) .case-study__steps {
         width: 360px;
         max-width: none;
         height: 700px;
-        margin-top: -160px;
+        margin-top: 48px;
         cursor: pointer;
         padding: 10px;
         border-radius: 48px;
@@ -515,32 +704,6 @@ body:not(.dark-mode) .case-study__steps {
     display: flex;
 }
 /* Outlined, all-caps CTA with the same lift as the cards */
-.about-me__cta {
-    display: inline-block;
-    padding: 14px 28px;
-    border: 1px solid rgba(0, 0, 0, .25);
-    border-radius: 999px;
-    color: #131313;
-    font-family: var(--font);
-    font-weight: 400;
-    font-size: 1rem;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: transform var(--medium) var(--ease-out), border-color var(--fast) ease, box-shadow var(--medium) var(--ease-out);
-}
-.about-me__cta:hover {
-    transform: translateY(-4px);
-    border-color: rgba(0, 0, 0, .5);
-    box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .45);
-}
-.dark-mode .about-me__cta {
-    color: #fff;
-    border-color: #3A3D49;
-}
-.dark-mode .about-me__cta:hover {
-    border-color: #5a5e6e;
-}
 .about-me__photo {
     aspect-ratio: 1 / 1;
     border-radius: 20px;
@@ -593,20 +756,18 @@ main:has(#about-me) ~ footer #mini-footer {
     }
 }
 
-/* About page: quick facts after the intro paragraphs, as wide as the paragraphs */
-.about-facts {
+/* Stats: big numbers or short facts in a row, each with a line on top.
+   Shared by the About page facts and the Results section of the cases. */
+.stats {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
     gap: 24px;
-    max-width: 700px;           /* same box as #about .wrapper (650px text + 25px padding) */
-    margin: -20px auto 60px;
-    padding: 0 25px;
 }
-.about-facts div {
+.stats > div {
     border-top: 1px solid rgba(127, 127, 127, .3);
     padding-top: 16px;
 }
-.about-facts strong {
+.stats strong {
     display: block;
     font-family: var(--font);
     font-weight: 300;
@@ -615,18 +776,179 @@ main:has(#about-me) ~ footer #mini-footer {
     letter-spacing: -1px;
     margin-bottom: 6px;
 }
-.about-facts span {
+.stats span {
     font-size: 1rem;
     font-weight: 300;
+    line-height: 1.4;
     opacity: .8;
 }
-.dark-mode .about-facts {
+.dark-mode .stats {
     color: #E3E3E3;
 }
-@media screen and (min-width: 768px) {
-    .about-facts {
-        grid-template-columns: repeat(4, 1fr);
+/* About page: the facts row sits right after the intro paragraphs, as wide as them */
+.about-facts {
+    max-width: 700px;           /* same box as #about .wrapper (650px text + 25px padding) */
+    margin: -20px auto 60px;
+    padding: 0 25px;
+}
+/* Case studies: the results row, followed by a caption with the source */
+#case-study .stats {
+    max-width: 650px;           /* same column as the paragraphs */
+    margin: 40px auto 16px;
+}
+
+/* Reserve the bold width so labels don't shift when they become active (header menu, before/after toggle).
+   Markup: <span data-label="Same text">Same text</span> */
+.site-header__nav a span,
+.compare__btn span {
+    display: inline-flex;
+    flex-direction: column;
+}
+.site-header__nav a span::after,
+.compare__btn span::after {
+    content: attr(data-label);
+    font-weight: 700;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    user-select: none;
+}
+
+/* Phone screens in a grey box, one or several side by side.
+   Markup: <div class="img-wrapper screens"><picture><img ...></picture> ...</div> */
+.img-wrapper.screens {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 32px 20px;
+}
+.screens picture {
+    flex: 0 1 280px;
+    min-width: 0;
+}
+.screens img {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .12);   /* square corners: these are plain screenshots, not device mockups */
+}
+@media (min-width: 768px) {
+    .img-wrapper.screens {
+        gap: 40px;
+        padding: 56px;
     }
+}
+
+/* Before / after: one box with a toggle bar on top and two images below, switched with the toggle
+   or by clicking the image. The box reuses .img-wrapper__no-padding (same width, background and
+   corners as the other case images). Script: _includes/scripts/case-study.html */
+.compare {
+    margin: 0;
+}
+.compare__box {
+    width: 100%;
+}
+.compare__bar {
+    display: flex;
+    justify-content: center;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, .08);
+}
+.dark-mode .compare__bar {
+    border-bottom-color: #3A3D49;
+}
+.compare__toggle {
+    position: relative;
+    display: inline-flex;
+    gap: 4px;
+    margin-bottom: 16px;
+    padding: 6px;
+    border: 1px solid rgba(0, 0, 0, .25);
+    border-radius: 999px;
+}
+.compare__bar .compare__toggle {
+    margin: 0;
+}
+.dark-mode .compare__toggle {
+    border-color: #3A3D49;
+}
+.compare__btn {
+    position: relative;
+    z-index: 1;                 /* above the sliding pill */
+    padding: 8px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font-family: var(--font);
+    font-size: .875rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background-color var(--fast) ease, color var(--fast) ease;
+}
+.dark-mode .compare__btn {
+    color: #E3E3E3;
+}
+.compare__btn[aria-pressed="true"] {
+    font-weight: 700;
+    background: #131313;
+    color: #fff;
+}
+.dark-mode .compare__btn[aria-pressed="true"] {
+    background: #E3E3E3;
+    color: #131313;
+}
+/* With the script, the selected pill slides between options, like the header menu's underline */
+.compare__thumb {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 0;
+    border-radius: 999px;
+    background: #131313;
+    transition: transform .45s var(--ease-out), width .45s var(--ease-out);
+    pointer-events: none;
+}
+.dark-mode .compare__thumb {
+    background: #E3E3E3;
+}
+.compare__thumb.is-static {
+    transition: none;
+}
+.compare__toggle.has-thumb .compare__btn[aria-pressed="true"] {
+    background: none;
+}
+.compare__btn:focus-visible {
+    outline: 2px solid #6C9DFF;
+    outline-offset: 2px;
+}
+.compare__frame {
+    display: grid;
+    width: 100%;
+    cursor: pointer;            /* clicking the image also switches; the toggle is the keyboard control */
+}
+.compare__frame img {
+    grid-area: 1 / 1;
+    width: 100%;
+    transition: opacity var(--medium) ease;
+}
+.compare__frame img[aria-hidden="true"] {
+    opacity: 0;
+}
+
+/* Text links: no hover animation. Turns off the old blue bar that slid in under links on desktop. */
+.menu__item::before,
+#contact p a::before,
+.menu__content p a::before,
+#about p a::before,
+.case-study__paragraph a::before,
+#mini-footer a::before,
+#hero p a::before,
+#hero h1 a::before {
+    content: none;
+}
+
+/* About page: resume download, below the bio */
+.about__resume {
+    margin-top: 8px;
 }
 
 /* About page: personality lists as outlined cards, stacked, with line icons */
@@ -634,12 +956,12 @@ main:has(#about-me) ~ footer #mini-footer {
     max-width: 800px;            /* the cards' original width */
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 40px;
     padding-bottom: 80px;
 }
 .about__list__wrapper,
 .dark-mode .about__list__wrapper {
-    background: none;
+    background: #F7F7F7;
     border: 1px solid rgba(0, 0, 0, .12);
     border-radius: 20px;
     padding: 28px 24px;
@@ -647,6 +969,7 @@ main:has(#about-me) ~ footer #mini-footer {
 }
 .dark-mode .about__list__wrapper {
     border-color: #3A3D49;
+    background-color: #222222;   /* same fill as the Playground tiles */
 }
 #about .about__list__wrapper h2 {
     display: flex;
@@ -660,11 +983,15 @@ main:has(#about-me) ~ footer #mini-footer {
     letter-spacing: 1px;
     text-transform: uppercase;
 }
+/* Each drawing fills its 24px box (tight viewBox); lines keep a fixed 1.5px weight at any size */
 .about__icon {
     flex: none;
-    width: 26px;
-    height: 26px;
+    width: 24px;
+    height: 24px;
     color: #6C9DFF;               /* same accent as the project roles */
+}
+.about__icon * {
+    vector-effect: non-scaling-stroke;
 }
 .about__list {
     padding: 0;
@@ -677,7 +1004,7 @@ main:has(#about-me) ~ footer #mini-footer {
     display: none;
 }
 .about__list li span {
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
     line-height: 1.6;
 }
 @media screen and (min-width: 768px) {
@@ -700,11 +1027,11 @@ main:has(#about-me) ~ footer #mini-footer {
     width: 100%;
     padding: 16px 20px;
     border: 1px solid rgba(0, 0, 0, .15);
-    border-radius: 14px;
+    border-radius: 8px;
     background: none;
     color: inherit;
     font: inherit;
-    font-size: 1.0625rem;
+    font-size: 1.125rem;
     font-weight: 300;
     line-height: 1.5;
     text-align: left;
@@ -737,31 +1064,40 @@ main:has(#about-me) ~ footer #mini-footer {
 .ttal.is-revealed .ttal__option {
     padding-right: 110px;
 }
-.ttal__option.is-true {
-    opacity: .55;
-}
 .ttal__option.is-true::after {
     content: "True";
 }
-.ttal__option.is-lie,
-.dark-mode .ttal__option.is-lie {
+/* Your pick gets the blue border; the labels say which one was made up */
+.ttal__option.is-picked,
+.dark-mode .ttal__option.is-picked {
     border-color: #6C9DFF;
 }
 .ttal__option.is-lie::after {
     content: "Made up";
     color: #6C9DFF;
 }
-.ttal__option.is-picked.is-true {
-    opacity: 1;
-}
 #about .ttal .ttal__result {
     margin: 20px 0 0;
-    font-family: var(--font);
-    font-size: 1.25rem;
+    font-family: "Open Sans", sans-serif;
+    font-weight: 300;
+    font-size: 1.125rem;
     line-height: 1.4;
 }
 #about .ttal .ttal__result:empty {
     display: none;
+}
+/* Result: a check (you found the lie) or a cross (you didn't) before the message */
+#about .ttal .ttal__result {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+.ttal__result-icon {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin-top: 1px;
+    color: #6C9DFF;
 }
 .ttal__bonus {
     margin-top: 28px;
@@ -831,8 +1167,17 @@ main:has(#about-me) ~ footer #mini-footer {
 .card.dgi .project__img,    #hero-case-study.dgi picture    { view-transition-name: project-dgi; }
 .card.devoto .project__img, #hero-case-study.devoto picture { view-transition-name: project-devoto; }
 .card.emochi .project__img, #hero-case-study.emochi picture { view-transition-name: project-emochi; }
+/* Playground tiles <-> their page cover (Emochi uses the case-study hero).
+   The name goes on the tile's clipped image box, not the <img>: a named element is drawn on its own
+   layer during the transition, so an <img> would spill outside the tile until it ends. */
+.grid-item.vt-emochi .tile__media                                       { view-transition-name: project-emochi; }
+.grid-item.vt-restaurant .tile__media, .shot__cover.vt-restaurant       { view-transition-name: shot-restaurant; }
+.grid-item.vt-banking .tile__media,    .shot__cover.vt-banking          { view-transition-name: shot-banking; }
+.grid-item.vt-design-match .tile__media, .shot__cover.vt-design-match   { view-transition-name: shot-design-match; }
 .card .project__img,
-#hero-case-study picture {
+#hero-case-study picture,
+.tile__media,
+.shot__cover {
     view-transition-class: project;
 }
 ::view-transition-group(.project) {
@@ -866,7 +1211,9 @@ main:has(#about-me) ~ footer #mini-footer {
         transform: none;
     }
     .card:hover,
-    .card:hover img {
+    .card:hover img,
+    .tile:hover > .card,
+    .tile:hover > .card img {
         transform: none;
     }
     ::view-transition-group(*),

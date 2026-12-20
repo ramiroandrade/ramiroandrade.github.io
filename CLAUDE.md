@@ -19,8 +19,9 @@ _includes/scripts/    Optional per-page script bundles (case-study, owl-carousel
 index.html            Home: hero, UI Shots grid, featured projects
 about/                About page
 work/                 Project index + one folder per case study (work/<project>/index.html)
-uishots/              UI shot pages (banking, board, restaurant-booking)
-playground/           Side projects; playground/design-match/ shows the game from /design-match/ in an iframe
+playground/           Side projects, one folder each: emochi, banking, restaurant-booking, board, design-match
+                      (playground/design-match/ shows the game from /design-match/ in an iframe)
+redirects/            Old URLs (/uishots/..., /work/emochi/) that forward to their new address
 blog/                 Blog (old design, not on the layout; link commented out in the menu)
 design-match/         Compiled Vite/React game — DO NOT TOUCH (see below)
 assets/css/styles.css The single main stylesheet (styles-min.css is empty/unused)
@@ -42,7 +43,7 @@ assets/img/<project>/ Images and .mov videos per project
   case_study: true           # adds the hero fade + reading progress bar scripts and the case-study menu style
   body_id: home              # optional <body id>
   dark_mode: false           # optional, dark mode is on by default
-  hide_menu: true            # optional, omits the hamburger menu (uishots detail pages)
+  hide_menu: true            # optional, omits the hamburger menu (UI shot pages in playground/)
   noindex: true              # optional, tells search engines not to index the page (drafts)
   extra_css: [/assets/css/carousel.css]
   extra_js: [/assets/js/tilt.js]
@@ -51,6 +52,7 @@ assets/img/<project>/ Images and .mov videos per project
   ```
 
 - Paths in the includes are root-absolute (`/assets/...`, `/about/`). Paths inside page content are still relative to the page's folder.
+- Home hero "Currently working on" pill (`_includes/now.html`): its text, company and link are the `now` keys in `_config.yml`. Restart `jekyll serve` after editing `_config.yml`; it isn't reloaded live.
 - Analytics: set `ga4_id` in `_config.yml` (GA4 measurement ID, `G-...`). Empty = no analytics tag.
 - Pages still on the old self-contained design (no front matter): `work/dni/`, `work/siicex/`, `blog/`. They keep their own copies of head/menu/footer.
 - Don't write `{{` or `{%` in page content: Jekyll treats it as Liquid. Wrap it in `{% raw %}...{% endraw %}` if it's ever needed.
@@ -58,10 +60,12 @@ assets/img/<project>/ Images and .mov videos per project
 ## Conventions
 
 - New case study: copy an existing `work/<project>/index.html` (keep its front matter; change `title`, `description` and `image`), put media in `assets/img/<project>/`, and add a card to `work/index.html` (and to the home page if featured).
+- Case-study components (styles in `assets/css/refresh.css`): results row `div.stats` (each item `<div><strong>+25%</strong><span>label</span></div>`, followed by a `.caption` with the source); before/after `figure.compare[data-compare]` (a `.compare__box.img-wrapper__no-padding` holding a `.compare__bar` with two `.compare__btn` buttons, then a `.compare__frame` with two same-size images; copy it from `work/nextbus/`, script in `_includes/scripts/case-study.html`; each `.compare__btn` wraps its label in `<span data-label="Before">Before</span>` so the bold selected label doesn't shift); phone screens side by side `div.img-wrapper.screens` holding one or more `<picture>`s.
 - Animations use AOS `data-aos="fade-in|fade-up"` attributes; tilt cards use `class="card" data-tilt`.
-- Playground holds everything that isn't client work: side projects plus the UI shots grid (the home `#playground` section replaced `#uishots`). A new entry gets a card in `playground/index.html` and on the home page, and a page in `playground/<name>/` built like the UI shots pages (`#shot-post` hero, cover below, then `#shot-page`). Embedded builds like `design-match/` are only linked or framed, never edited; `robots.txt` keeps `/design-match/` out of search results.
+- Playground holds everything that isn't client work: side projects plus the UI shots grid (the home `#playground` section replaced `#uishots`). A new entry gets a tile in `playground/index.html` and on the home page (copy an existing `.tile`: image box with `alt=""` plus a `.tile__caption` with the name and a `.label-caps` type, which is the link's accessible name), and a page in `playground/<name>/` built like the UI shots pages (`#shot-post` hero, cover below, then `#shot-page`). Embedded builds like `design-match/` are only linked or framed, never edited; `robots.txt` keeps `/design-match/` out of search results.
+- Moving a page: leave its old URL working. Add `redirects/<name>.html` with front matter `layout: redirect`, `permalink: <old URL>` and `redirect_to: <new URL>`.
 - Hidden/draft pages are kept out of navigation (e.g. `work/immfly/indexHIDDEN.html`); don't link them unless asked.
-- Draft case studies: add `noindex: true` to the front matter and mark missing content with `<div class="todo-note">...</div>` (dashed orange box). Before publishing, remove every `.todo-note` and the `noindex` line, then uncomment the page's card in `work/index.html`. Current drafts: `work/immfly-onboard/` and `work/immfly-ground/`.
+- Draft case studies: add `noindex: true` to the front matter and mark missing content with `<div class="todo-note">...</div>` (dashed orange box). Before publishing, remove every `.todo-note` and the `noindex` line, then uncomment the page's card in `work/index.html`. Current drafts (cards already visible on the Work page while they are written): `work/immfly-onboard/`, `work/immfly-ground/`, `work/immfly-seatback/` and `work/nextbus/`.
 - Disabled content is commented out in HTML rather than deleted — leave those comments alone unless asked.
 - Images: prefer `.webp`; add `loading="lazy" decoding="async"` except for the hero/cover at the top of a page; videos use `preload="metadata"`.
 - Alt text: describe content images (the caption is usually a good alt). Use `alt=""` only for decorative images next to their own title text, like project-card thumbnails and case-study hero covers.

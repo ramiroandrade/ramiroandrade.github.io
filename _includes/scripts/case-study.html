@@ -19,3 +19,44 @@
         }
         document.addEventListener('scroll', processScroll);
     </script>
+    <script>
+        // Before / after (.compare): the toggle buttons or a click on the image switch versions.
+        // Markup: figure.compare[data-compare] > .compare__toggle > button.compare__btn × 2
+        //         + .compare__frame > img × 2 (same order as the buttons; the visible one has aria-pressed="true")
+        document.querySelectorAll('[data-compare]').forEach(function (compare) {
+            var buttons = [].slice.call(compare.querySelectorAll('.compare__btn'));
+            var images = [].slice.call(compare.querySelectorAll('.compare__frame img'));
+            var current = 0;
+            // Sliding pill behind the selected option (same easing as the header menu's underline)
+            var toggle = compare.querySelector('.compare__toggle');
+            var thumb = document.createElement('span');
+            thumb.className = 'compare__thumb is-static';
+            thumb.setAttribute('aria-hidden', 'true');
+            toggle.insertBefore(thumb, toggle.firstChild);
+            toggle.classList.add('has-thumb');
+            function place(animate) {
+                var b = buttons[current];
+                thumb.classList.toggle('is-static', !animate);
+                thumb.style.width = b.offsetWidth + 'px';
+                thumb.style.transform = 'translateX(' + b.offsetLeft + 'px)';
+            }
+            function show(i, animate) {
+                current = i;
+                place(animate);
+                buttons.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+                images.forEach(function (img, j) {
+                    if (j === i) img.removeAttribute('aria-hidden'); else img.setAttribute('aria-hidden', 'true');
+                });
+            }
+            buttons.forEach(function (b, i) {
+                b.addEventListener('click', function () { show(i, true); });
+                if (b.getAttribute('aria-pressed') === 'true') current = i;
+            });
+            compare.querySelector('.compare__frame').addEventListener('click', function () {
+                show(current === 0 ? 1 : 0, true);
+            });
+            show(current, false);
+            if (document.fonts) document.fonts.ready.then(function () { place(false); });
+            window.addEventListener('resize', function () { place(false); });
+        });
+    </script>

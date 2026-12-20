@@ -13,16 +13,9 @@ image: /assets/img/playground/design-match-start.png
                 </form>
                 <h1>Design Match</h1>
                 <p>A two-player game to find out how well you know each other's taste in art and design. Made to be played at a museum or gallery.</p>
-                <p class="shot-post__note">You need two players: open it on two phones and join the same room with its 4-letter code.</p>
-                <div class="shot-post__actions">
-                    <a class="btn-play" id="dm-play" href="/design-match/" data-embed="/design-match/">Play the game</a>
-                    <a class="btn-play btn-play--secondary" href="/design-match/" target="_blank" rel="noopener">Open in a new tab</a>
-                </div>
             </div>
         </section>
-        <div class="phone phone--cover" id="dm-phone">
-            <img class="phone__poster" src="../../assets/img/playground/design-match-start.png" alt="Design Match start screen: enter your name to create a room, or join one with a 4-letter code">
-        </div>
+        <img class="shot__cover vt-design-match" src="../../assets/img/playground/design-match-cover-placeholder.svg" alt="">
         <section id="shot-page">
             <div class="wrapper">
                 <p class="case-study__chapter">The idea</p>
@@ -31,12 +24,12 @@ image: /assets/img/playground/design-match-start.png
                 <p class="case-study__paragraph">Dates were my original audience, but it works for any two people (friends, partners, family) who want to put their eye and their knowledge of each other to the test.</p>
 
                 <p class="case-study__chapter">How to play</p>
-                <ol class="case-study__steps">
-                    <li><strong>Create a room.</strong> One player creates it and shares the 4-letter code (or an invite link) with the other.</li>
-                    <li><strong>Pick your favourites.</strong> Each player takes photos of their 3 favourite pieces.</li>
-                    <li><strong>Guess theirs.</strong> Each player takes photos of the 5 pieces they think the other person picked.</li>
-                    <li><strong>Add decoys.</strong> Extra photos meant to throw the other player off.</li>
-                    <li><strong>Compare.</strong> See who knows the other person's taste better.</li>
+                <ol class="case-study__ol">
+                    <li><span><strong>Create a room.</strong> One player creates it and shares the 4-letter code (or an invite link) with the other.</span></li>
+                    <li><span><strong>Pick your favourites.</strong> Each player takes photos of their 3 favourite pieces.</span></li>
+                    <li><span><strong>Guess theirs.</strong> Each player takes photos of the 5 pieces they think the other person picked.</span></li>
+                    <li><span><strong>Add decoys.</strong> Extra photos meant to throw the other player off.</span></li>
+                    <li><span><strong>Compare.</strong> See who knows the other person's taste better.</span></li>
                 </ol>
 
                 <p class="case-study__chapter">Look and feel</p>
@@ -45,7 +38,17 @@ image: /assets/img/playground/design-match-start.png
                 <p class="case-study__chapter">How I built it</p>
                 <p class="case-study__paragraph">Design Match was my first project built with AI. I took a very homemade approach: I described what I wanted to Gemini and copied and pasted its code into the project by hand, version after version.</p>
 
-                <div class="todo-note">TODO: add screenshots of the game (choosing favourites, guessing, decoys, results), and a few lines on what you learned or would do next. Then remove <code>noindex</code> from this page's front matter.</div>
+                <p class="case-study__chapter">Play it</p>
+                <p class="case-study__paragraph">You need two players: open it on two phones and join the same room with its 4-letter code.</p>
+                <div class="shot-post__actions">
+                    <a class="btn-outline" id="dm-play" href="/design-match/" data-embed="/design-match/">Play the game</a>
+                    <a class="btn-outline btn-play--secondary" href="/design-match/" target="_blank" rel="noopener">Open in a new tab</a>
+                </div>
+                <div class="phone" id="dm-phone">
+                    <img class="phone__poster" loading="lazy" decoding="async" src="../../assets/img/playground/design-match-start.png" alt="Design Match start screen: enter your name to create a room, or join one with a 4-letter code">
+                </div>
+
+                <div class="todo-note">TODO: replace the hero cover placeholder (2120 × 1400, like the UI shots covers), add screenshots of the game (choosing favourites, guessing, decoys, results), and a few lines on what you learned or would do next. Then remove <code>noindex</code> from this page's front matter.</div>
             </div>
         </section>
     </main>

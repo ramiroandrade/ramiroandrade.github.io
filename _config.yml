@@ -6,6 +6,12 @@ url: https://ramiroandrade.com
 # The old UA-47955547-1 tag was removed: Google stopped collecting Universal Analytics data in 2023.
 ga4_id: G-YWTXQYL4MS
 
+# "Now" status pill in the home hero (_includes/now.html). Edit these lines to change it.
+now:
+  text: "Designing the onboard sales app for cabin crews at"
+  company: Immfly
+  url: https://www.immfly.com/
+
 # Shared defaults for pages using the default layout (override in a page's front matter)
 defaults:
   - scope:
