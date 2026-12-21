@@ -1,0 +1,92 @@
+    <script>
+        // Banking app: playable transfer flow ([data-proto]) and the scroll-driven loan story ([data-scrolly])
+        (function () {
+            document.querySelectorAll('[data-proto]').forEach(function (proto) {
+                var screens = Array.prototype.slice.call(proto.querySelectorAll('.proto__screen'));
+                var names = screens.map(function (s) { return s.dataset.screen; });
+                var hint = proto.querySelector('.proto__hint');
+                var dots = proto.querySelectorAll('.proto__dots li');
+                var current = 0;
+
+                function show(i, dir) {
+                    var focusInside = proto.contains(document.activeElement);
+                    screens.forEach(function (s, j) {
+                        s.classList.remove('is-active', 'from-left', 'from-right');
+                        var on = j === i;
+                        s.toggleAttribute('inert', !on);
+                        s.setAttribute('aria-hidden', on ? 'false' : 'true');
+                    });
+                    var next = screens[i];
+                    if (dir) next.classList.add(dir > 0 ? 'from-right' : 'from-left');
+                    void next.offsetWidth;                     // restart the slide-in
+                    next.classList.add('is-active');
+                    dots.forEach(function (d, j) { d.classList.toggle('is-on', j <= i); });
+                    hint.textContent = next.dataset.hint;
+                    current = i;
+                    if (focusInside) next.querySelector('.proto__hot--primary').focus({ preventScroll: true });
+                }
+
+                proto.addEventListener('click', function (e) {
+                    var hot = e.target.closest('.proto__hot');
+                    if (hot) {
+                        var i = names.indexOf(hot.dataset.go);
+                        var dir = i > current ? 1 : -1;
+                        if (hot.dataset.go === 'home' && current === screens.length - 1) dir = 1;   // after "sent", home comes next
+                        // A sheet opens over the screen below it, and closes back to it: no sideways slide
+                        if (screens[i].classList.contains('proto__screen--sheet') || (screens[current].classList.contains('proto__screen--sheet') && i === current - 1)) dir = 0;
+                        show(i, dir);
+                        return;
+                    }
+                    // A tap somewhere else on the screen: point at what to tap
+                    if (e.target.closest('.proto__screen')) {
+                        var p = screens[current].querySelector('.proto__hot--primary');
+                        p.classList.remove('is-hinting'); void p.offsetWidth; p.classList.add('is-hinting');
+                    }
+                });
+
+                show(0, 0);
+            });
+
+            document.querySelectorAll('[data-scrolly]').forEach(function (scrolly) {
+                var steps = scrolly.querySelectorAll('.scrolly__step');
+                var frames = scrolly.querySelectorAll('.scrolly__frame');
+                // The stage images are lazy; load them all once the story is near
+                scrolly.querySelectorAll('.scrolly__stage img').forEach(function (img) { img.loading = 'eager'; });
+                var list = scrolly.querySelector('.scrolly__steps');
+                var swipe = window.matchMedia('(max-width: 899px)');   // mobile: the steps scroll sideways
+                var active = -1;
+                function activate(i) {
+                    if (i === active) return;
+                    active = i;
+                    steps.forEach(function (s, j) { s.classList.toggle('is-active', j === i); });
+                    frames.forEach(function (f, j) { f.classList.toggle('is-active', j === i); });
+                }
+                // Desktop: the step crossing the middle of the window
+                if ('IntersectionObserver' in window) {
+                    var io = new IntersectionObserver(function (entries) {
+                        if (swipe.matches) return;
+                        entries.forEach(function (en) { if (en.isIntersecting) activate(+en.target.dataset.step); });
+                    }, { rootMargin: '-45% 0px -45% 0px' });
+                    steps.forEach(function (s) { io.observe(s); });
+                }
+                // Mobile: the card snapped to the left edge of the row
+                var ticking = false;
+                list.addEventListener('scroll', function () {
+                    if (!swipe.matches || ticking) return;
+                    ticking = true;
+                    requestAnimationFrame(function () {
+                        ticking = false;
+                        var step = steps[1].offsetLeft - steps[0].offsetLeft;
+                        activate(Math.max(0, Math.min(steps.length - 1, Math.round(list.scrollLeft / step))));
+                    });
+                }, { passive: true });
+                // The row is a scroll area on mobile, so keyboard users can reach it with Tab and move with the arrows
+                function setMode() {
+                    if (swipe.matches) { list.setAttribute('tabindex', '0'); list.setAttribute('aria-label', 'Loan steps, scroll sideways'); }
+                    else { list.removeAttribute('tabindex'); list.removeAttribute('aria-label'); }
+                }
+                setMode();
+                swipe.addEventListener('change', setMode);
+            });
+        })();
+    </script>

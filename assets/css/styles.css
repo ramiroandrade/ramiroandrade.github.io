@@ -157,8 +157,8 @@ a {
     -webkit-box-pack: center;
         -ms-flex-pack: center;
             justify-content: center;
-    background: url('../img/hero-bgn.png') center center no-repeat;
-    background-size: cover;
+    background: var(--hero-bg);
+    background-repeat: no-repeat;
 }
 #hero h1 {
     font-family: var(--font); font-weight: 300;
@@ -1831,7 +1831,7 @@ body.no-scroll main {
 
 /* Dark mode */
 body.dark-mode {
-    background-color: #131313;
+    background-color: #0e0e0e;
 }
 .dark-mode #case-study p, .dark-mode #post p, .dark-mode #mini-footer p, .dark-mode .about__list li span {
     color: #E3E3E3;
@@ -1906,8 +1906,8 @@ video {
 /* Home */
 .dark-mode #hero {
     color: #fff;
-    background: url('../img/hero-bgn.png') center center no-repeat;
-    background-size: cover;
+    background: var(--hero-bg);
+    background-repeat: no-repeat;
 }
 .dark-mode #hero h1 {
     color: #fff;
@@ -1933,7 +1933,10 @@ video {
     background-color: #222222;
 }
 .dark-mode .card {
-    border-color: #3A3D49;
+    border-color: rgba(255, 255, 255, .08);
+    /* the border is see-through: paint the background inside it only, so neither the
+       gradient's colour nor a repeat of it shows through the left or right border */
+    background-clip: padding-box;
 }
 .dark-mode .card .project__title, .dark-mode .card .project__description  {
     color: #fff;

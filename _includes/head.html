@@ -38,4 +38,24 @@
     <link rel="icon" type="image/png" href="/assets/img/favicon-32x32.png" sizes="32x32">
     <link rel="icon" type="image/png" href="/assets/img/favicon-16x16.png" sizes="16x16">
     <meta name="theme-color" content="#131313" />
+    <script>
+        // Page transitions: project images morph only between a list and that project's own page.
+        // Between two list pages (Home, Work, Playground) the same project would morph from a home
+        // tile into a Playground card, so the leaving page drops its names: with no pair, nothing morphs.
+        (function () {
+            function isList(url) {
+                var p = new URL(url, location.href).pathname.replace(/index\.html$/, '');
+                return p === '/' || p === '/work/' || p === '/playground/';
+            }
+            window.addEventListener('pageswap', function (e) {
+                var to = e.activation && e.activation.entry;
+                document.documentElement.classList.toggle('vt-no-morph',
+                    !!(e.viewTransition && to && isList(to.url) && isList(location.href)));
+            });
+            // Coming back to this page from the cache: names on again
+            window.addEventListener('pageshow', function () {
+                document.documentElement.classList.remove('vt-no-morph');
+            });
+        })();
+    </script>
 </head>

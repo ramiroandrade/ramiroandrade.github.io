@@ -2,15 +2,13 @@
 layout: default
 title: "Banking app"
 hide_menu: true
+scripts: [banking-proto]
 ---
     <main>
         <section id="shot-post" class="restaurant">
             <div class="wrapper">
-                <form class="back-button">
-                    <input type="button" value="Back" onclick="history.back()">
-                </form>
                 <h1>Banking app</h1>
-                <p>A couple of screens and a couple of flows for a banking app that allows you to send money to friends, ask for loans and the usual bank stuff.</p>
+                <p>A banking app to send money to friends, ask for loans and do the usual bank stuff. Try the transfer yourself, then scroll through the loan.</p>
             </div>
         </section>
         <picture>
@@ -19,6 +17,129 @@ hide_menu: true
         </picture>
         <section id="shot-page">
             <div class="wrapper">
+                <p class="case-study__chapter">Intro</p>
+                <h2 class="case-study__h2">A proposal that stayed a proposal</h2>
+                <p class="case-study__paragraph">PayMe was my initial proposal for a client’s brief: a banking app to send money to friends, ask for loans and handle everyday banking. The project never moved forward, so these screens never shipped but they show how I approached it.</p>
+
+                <p class="case-study__chapter">Home</p>
+                <h2 class="case-study__h2">Your account and your cards</h2>
+                <div class="img-wrapper screens">
+                    <picture><img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/home-account.jpg" alt="The account home: a $4,700 balance, shortcuts to send money, ask for a loan and withdraw at an ATM, and recent activity"></picture>
+                    <picture><img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/home-cards.jpg" alt="The cards home: a PayMe card with $2,700 in use of a $3,000 limit, Pay, Edit limit and Block, and recent activity"></picture>
+                </div>
+
+                <p class="case-study__chapter">Send money</p>
+                <h2 class="case-study__h2">Try it: pay Leandro back for dinner</h2>
+                <div class="proto img-wrapper__no-padding" data-proto>
+                    <p class="proto__hint" aria-live="polite"></p>
+                    <div class="proto__stage">
+                        <div class="proto__screen screen" data-screen="home" data-hint="Tap “Send money”">
+                            <img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/home-account.jpg" alt="PayMe account home: a $4,700 balance, Send money, Ask for a loan and ATM withdrawal, and recent activity">
+                            <button type="button" class="proto__hot proto__hot--primary" data-go="recipient" aria-label="Send money" style="--x:5.556%;--y:37.5%;--w:41.667%;--h:12.5%"></button>
+                        </div>
+                        <div class="proto__screen screen" data-screen="recipient" data-hint="Pick Leandro M.">
+                            <img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/transfer-recipient.jpg" alt="Select the recipient: frequent contacts on top, then a searchable list of all contacts">
+                            <button type="button" class="proto__hot" data-go="home" aria-label="Back" style="--x:1.33%;--y:3.5%;--w:11.11%;--h:5%"></button><button type="button" class="proto__hot" data-go="home" aria-label="Close, back to home" style="--x:86.67%;--y:3.5%;--w:11.11%;--h:5%"></button><button type="button" class="proto__hot proto__hot--primary" data-go="confirm" aria-label="Leandro M." style="--x:5.556%;--y:56.125%;--w:88.889%;--h:8%"></button>
+                        </div>
+                        <div class="proto__screen proto__screen--sheet screen" data-screen="confirm" data-hint="Confirm it’s the right person">
+                            <img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/transfer-recipient.jpg" alt="A sheet asking to confirm the recipient, Leandro M., with the button “Yes, let’s do it!”"><span class="screen__scrim"></span><img class="screen__layer screen__sheet" loading="lazy" decoding="async" src="../../assets/img/uishots/banking/transfer-sheet.png" alt="">
+                            <button type="button" class="proto__hot" data-go="recipient" aria-label="Close, pick someone else" style="--x:81.11%;--y:61.375%;--w:11.11%;--h:5%"></button><button type="button" class="proto__hot proto__hot--primary" data-go="amount" aria-label="Yes, let’s do it!" style="--x:11.111%;--y:88.75%;--w:77.778%;--h:6.25%"></button>
+                        </div>
+                        <div class="proto__screen screen" data-screen="amount" data-hint="Tap “Authorize transfer”">
+                            <img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/transfer-amount.jpg" alt="Select the amount: sending $19.00 to Leandro M., with the note “Last night’s dinner” and a receipt attached">
+                            <button type="button" class="proto__hot" data-go="recipient" aria-label="Back" style="--x:1.33%;--y:3.5%;--w:11.11%;--h:5%"></button><button type="button" class="proto__hot" data-go="home" aria-label="Close, back to home" style="--x:86.67%;--y:3.5%;--w:11.11%;--h:5%"></button><button type="button" class="proto__hot proto__hot--primary" data-go="sent" aria-label="Authorize transfer" style="--x:5.556%;--y:90%;--w:88.889%;--h:6.25%"></button>
+                        </div>
+                        <div class="proto__screen screen" data-screen="sent" data-hint="Sent! Tap “Back to home” to start again">
+                            <img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/transfer-sent-base.jpg" alt="Transfer confirmation: you sent $19.00 to Leandro M. for last night’s dinner, with a Share link"><img class="screen__layer screen__thumb" loading="lazy" decoding="async" src="../../assets/img/uishots/banking/thumbs-up-layer.png" alt="">
+                            <button type="button" class="proto__hot proto__hot--primary" data-go="home" aria-label="Back to home" style="--x:5.556%;--y:90%;--w:88.889%;--h:6.25%"></button>
+                        </div>
+                    </div>
+                    <ol class="proto__dots" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li></ol>
+                </div>
+
+                <p class="case-study__chapter">Ask for a loan</p>
+                <h2 class="case-study__h2">From “how much?” to money in your account</h2>
+                <p class="case-study__paragraph">The loan flow takes four steps, from choosing the amount to signing the contract, without setting foot in a branch.</p>
+                <div class="scrolly" data-scrolly>
+                    <div class="scrolly__stage img-wrapper__no-padding" aria-hidden="true">
+                        <div class="screen">
+                            <div class="scrolly__frame is-active" data-step="0"><img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/loan-create.jpg" alt=""></div>
+                            <div class="scrolly__frame" data-step="1"><img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/loan-info.jpg" alt=""></div>
+                            <div class="scrolly__frame" data-step="2"><img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/loan-identity.jpg" alt=""></div>
+                            <div class="scrolly__frame" data-step="3"><img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/loan-selfie.jpg" alt=""></div>
+                            <div class="scrolly__frame" data-step="4"><img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/loan-validating-base.jpg" alt=""><svg class="screen__layer screen__ring" viewBox="0 0 216 216" aria-hidden="true"><circle cx="108" cy="108" r="106" pathLength="100"/><circle class="screen__arc" cx="108" cy="108" r="106" pathLength="100"/></svg><img class="screen__layer screen__hourglass" loading="lazy" decoding="async" src="../../assets/img/uishots/banking/loan-hourglass.png" alt=""></div>
+                            <div class="scrolly__frame" data-step="5"><img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/loan-sign.jpg" alt=""></div>
+                            <div class="scrolly__frame" data-step="6"><img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/loan-sign.jpg" alt=""><span class="screen__scrim"></span><img class="screen__layer screen__sheet" loading="lazy" decoding="async" src="../../assets/img/uishots/banking/loan-fingerprint-sheet.png" alt=""></div>
+                            <div class="scrolly__frame" data-step="7"><img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/loan-received-base.jpg" alt=""><img class="screen__layer screen__thumb screen__thumb--loan" loading="lazy" decoding="async" src="../../assets/img/uishots/banking/thumbs-up-layer.png" alt=""></div>
+                        </div>
+                    </div>
+                    <ol class="scrolly__steps">
+                        <li class="scrolly__step is-active" data-step="0">
+                            <span class="label-caps">Step 1 of 4</span>
+                            <h3 class="case-study__h3">Create your ideal loan</h3>
+                            <p class="case-study__paragraph">Pick the amount and the number of installments. The monthly payment and the total you’ll pay update as you go, so there are no surprises later.</p>
+                            <div class="scrolly__img screen"><img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/loan-create.jpg" alt="Create your ideal loan: $5,000 in 5 installments of $1,150, $5,750 in total"></div>
+                        </li>
+                        <li class="scrolly__step" data-step="1">
+                            <span class="label-caps">Step 2 of 4</span>
+                            <h3 class="case-study__h3">Complete some info</h3>
+                            <p class="case-study__paragraph">Three numbers are enough to evaluate the request: salary, expenses and other obligations, with help one tap away.</p>
+                            <div class="scrolly__img screen"><img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/loan-info.jpg" alt="Complete some info: net monthly salary, monthly expenses and other financial obligations"></div>
+                        </li>
+                        <li class="scrolly__step" data-step="2">
+                            <span class="label-caps">Step 3 of 4</span>
+                            <h3 class="case-study__h3">Validate your identity</h3>
+                            <p class="case-study__paragraph">A selfie matched with your ID replaces a visit to the branch.</p>
+                            <div class="scrolly__img screen"><img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/loan-identity.jpg" alt="Validate your identity: take a selfie to match it with your ID"></div>
+                        </li>
+                        <li class="scrolly__step" data-step="3">
+                            <span class="label-caps">Step 3 of 4</span>
+                            <h3 class="case-study__h3">Take the selfie</h3>
+                            <p class="case-study__paragraph">A frame shows where to fit your face, so the first photo is a good one.</p>
+                            <div class="scrolly__img screen"><img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/loan-selfie.jpg" alt="The camera, with a frame and the instruction “Fit your face inside this frame”"></div>
+                        </li>
+                        <li class="scrolly__step" data-step="4">
+                            <span class="label-caps">Step 3 of 4</span>
+                            <h3 class="case-study__h3">Wait, or don’t</h3>
+                            <p class="case-study__paragraph">Approval takes a few minutes. You can wait on this screen, or close the app and get a notification when it’s done.</p>
+                            <div class="scrolly__img screen"><img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/loan-validating-base.jpg" alt="Validating your request: an hourglass with a progress ring"><svg class="screen__layer screen__ring" viewBox="0 0 216 216" aria-hidden="true"><circle cx="108" cy="108" r="106" pathLength="100"/><circle class="screen__arc" cx="108" cy="108" r="106" pathLength="100"/></svg><img class="screen__layer screen__hourglass" loading="lazy" decoding="async" src="../../assets/img/uishots/banking/loan-hourglass.png" alt=""></div>
+                        </li>
+                        <li class="scrolly__step" data-step="5">
+                            <span class="label-caps">Step 4 of 4</span>
+                            <h3 class="case-study__h3">Read the contract</h3>
+                            <p class="case-study__paragraph">Read or download the contract before signing it, right in the app.</p>
+                            <div class="scrolly__img screen"><img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/loan-sign.jpg" alt="Sign loan contract: a preview of the contract with Read and Download"></div>
+                        </li>
+                        <li class="scrolly__step" data-step="6">
+                            <span class="label-caps">Step 4 of 4</span>
+                            <h3 class="case-study__h3">Sign with your fingerprint</h3>
+                            <p class="case-study__paragraph">No pen, no paper: your fingerprint signs the contract.</p>
+                            <div class="scrolly__img screen"><img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/loan-sign.jpg" alt="A sheet asking to sign with your fingerprint"><span class="screen__scrim"></span><img class="screen__layer screen__sheet" loading="lazy" decoding="async" src="../../assets/img/uishots/banking/loan-fingerprint-sheet.png" alt=""></div>
+                        </li>
+                        <li class="scrolly__step" data-step="7">
+                            <span class="label-caps">Loan approved</span>
+                            <h3 class="case-study__h3">Money in your account</h3>
+                            <p class="case-study__paragraph">A summary with the interest and the total due, and the signed contract to download.</p>
+                            <div class="scrolly__img screen"><img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/loan-received-base.jpg" alt="You received $5,000, to pay in 5 installments: 15% interest, $5,750 total due"><img class="screen__layer screen__thumb screen__thumb--loan" loading="lazy" decoding="async" src="../../assets/img/uishots/banking/thumbs-up-layer.png" alt=""></div>
+                        </li>
+                    </ol>
+                </div>
+
+
+                <p class="case-study__chapter">Illustrations</p>
+                <h2 class="case-study__h2">A small 3D cast for the big moments</h2>
+                <p class="case-study__paragraph">Each key action and milestone has its own 3D illustration: friendly, a bit playful, and easy to spot at a glance.</p>
+                <ul class="ill-strip img-wrapper__no-padding">
+                    <li><img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/3d-money.png" alt=""><span>Send money</span></li>
+                    <li><img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/3d-calculator.png" alt=""><span>Ask for a loan</span></li>
+                    <li><img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/3d-atm.png" alt=""><span>ATM withdrawal</span></li>
+                    <li><img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/3d-camera.png" alt=""><span>Selfie</span></li>
+                    <li><img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/3d-hourglass.png" alt=""><span>Validation</span></li>
+                    <li><img loading="lazy" decoding="async" src="../../assets/img/uishots/banking/3d-thumbs-up.png" alt=""><span>Done</span></li>
+                </ul>
+
+                <!-- Old static panels, replaced by the playable transfer and the loan story above
+
                 <div class="img-wrapper__no-padding">
                     <img loading="lazy" decoding="async" src="../../assets/img/uishots/Banking-Home.png" alt="The home screens: Account and Cards">
                 </div>
@@ -38,6 +159,7 @@ hide_menu: true
                     <img loading="lazy" decoding="async" src="../../assets/img/uishots/Banking-Loan2.png" alt="Loan flow: last steps (after approval)">
                 </div>
                 <p class="caption">Loan flow: last steps (after approval) </p>
+                -->
             </div>
         </section>
     </main>

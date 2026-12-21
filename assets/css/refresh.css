@@ -362,29 +362,116 @@ html {
 
 /* Work card colours: Nextbus uses DGI's green, Seatback uses Devoto's blue */
 .card.nextbus {
-    background: linear-gradient(0deg, #131313 50%, #409376 100%);
+    background-image: linear-gradient(0deg, #131313 50%, #409376 100%);
 }
 .card.immfly.seatback {
-    background: linear-gradient(0deg, #131313 50%, #243E8F 100%);
+    background-image: linear-gradient(0deg, #131313 50%, #243E8F 100%);
+}
+.card.immfly.onboard {          /* the orange of its case hero */
+    background-image: linear-gradient(0deg, #131313 50%, #F07A2E 100%);
 }
 @media screen and (min-width: 768px) {
     .card.nextbus {
-        background: linear-gradient(90deg, #131313 50%, #409376 100%);
+        background-image: linear-gradient(90deg, #131313 50%, #409376 100%);
     }
     .card.immfly.seatback {
-        background: linear-gradient(90deg, #131313 50%, #243E8F 100%);
+        background-image: linear-gradient(90deg, #131313 50%, #243E8F 100%);
+    }
+    .card.immfly.onboard {
+        background-image: linear-gradient(90deg, #131313 50%, #F07A2E 100%);
     }
 }
+/* Case heroes that match their Work card: Seatback in the card's blue (#243E8F),
+   Ground in Immfly's pink (#E12B56), with the same multi-colour mesh as the other heroes */
+#hero-case-study.immfly.seatback {
+    background-color: #131313;
+    background-image:
+    radial-gradient(at 88% 12%, hsla(222, 60%, 48%, 1) 0, transparent 55%),
+    radial-gradient(at 28% 28%, hsla(208, 70%, 38%, 1) 0, transparent 60%),
+    radial-gradient(at 86% 86%, hsla(244, 50%, 30%, 1) 0, transparent 78%),
+    radial-gradient(at 0% 96%, hsla(196, 62%, 46%, 1) 0, transparent 68%);
+}
+#hero-case-study.immfly.ground {
+    background-color: #131313;
+    background-image:
+    radial-gradient(at 88% 12%, hsla(345, 75%, 53%, 1) 0, transparent 55%),
+    radial-gradient(at 28% 28%, hsla(328, 55%, 40%, 1) 0, transparent 60%),
+    radial-gradient(at 86% 86%, hsla(8, 80%, 56%, 1) 0, transparent 78%),
+    radial-gradient(at 0% 96%, hsla(352, 50%, 32%, 1) 0, transparent 68%);
+}
+
+/* Playground page: entries use the Work list and card layout (the home page keeps the bento grid),
+   on a solid fill instead of a colour gradient so they read as secondary to client work.
+   Design Match and PayMe show a phone screen rising from the bottom of the image area. */
+#work .card.playground {
+    background: #181818;
+}
+.project__img--screen {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+.card .project__img--screen img {
+    width: 52%;
+    max-width: 220px;
+    margin: 32px auto 0;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7);
+}
+/* A phone image (with transparent background) in the image area, cut off by the card's bottom edge */
+.card.playground .project__img--phone {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: none;              /* Emochi's old card drew its image as a background */
+}
+.card.playground .project__img--phone img {
+    margin: 0;
+}
+.card.payme .project__img--phone img,    /* landscape shots: crop around the phone */
+.card.emochi .project__img--phone img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 48% 0;
+}
+.card.emochi .project__img--phone img {
+    object-position: 35% 0;
+}
+@media screen and (min-width: 768px) {
+    .card.playground {
+        overflow: hidden;
+    }
+    .card .project__img--screen {
+        flex: none;
+    }
+    .card .project__img--screen img {
+        width: 230px;
+        max-width: none;
+        margin: 70px 60px 0 0;
+        border-radius: 28px 28px 0 0;
+    }
+    .card:hover .project__img--screen {
+        transform: none;           /* zoom the screen, not its box */
+    }
+    .card:hover .project__img--screen img {
+        transform: translateY(-6px);
+    }
+}
+
 /* Nextbus work card: its old desktop image is missing; use the hero image without its red glow */
 .card.nextbus .project__img {
     background: url(../img/nextbus/nextbus-card.png) 40% center / cover no-repeat;
 }
 
-/* "Next project" link at the end of each case: a left-aligned card with a label, the title and an arrow */
+/* Link card: a left-aligned card with a label, a title and an arrow.
+   Used by "Next project" at the end of each case and by the resume download on About. */
 .case-study__navigator {
     text-align: left;
 }
-.case-study__navigator a.next-project {
+.case-study__navigator a.next-project,
+a.next-project {
+    border-radius: 8px;          /* small card radius */
     display: flex;
     align-items: center;
     gap: 24px;
@@ -393,21 +480,24 @@ html {
     letter-spacing: 0;
     color: inherit;
 }
-.dark-mode .case-study__navigator a.next-project {
-    border-color: #3A3D49;
+.dark-mode .case-study__navigator a.next-project,
+.dark-mode a.next-project {
+    color: #E3E3E3;
+    border-color: rgba(255, 255, 255, .08);
+    background-color: #181818;   /* same fill as the Playground tiles and results cards */
 }
-.case-study__navigator .next-project__text {
+.next-project .next-project__text {
     flex: 1;
     margin: 0;
     display: flex;
     flex-direction: column;
     gap: 6px;
 }
-.case-study__navigator .next-project .label-caps {
+.next-project .label-caps {
     margin: 0;
     font-size: .75rem;
 }
-.case-study__navigator .next-project__title {
+.next-project .next-project__title {
     margin: 0;
     font-family: var(--font);
     font-weight: 300;
@@ -416,7 +506,7 @@ html {
     letter-spacing: -.5px;
     text-transform: none;
 }
-.case-study__navigator .next-project__arrow {
+.next-project .next-project__arrow {
     flex: none;
     margin: 0;
     font-size: 1.5rem;
@@ -428,10 +518,11 @@ html {
     transform: translateX(4px);
 }
 @media screen and (min-width: 768px) {
-    .case-study__navigator a.next-project {
+    .case-study__navigator a.next-project,
+    a.next-project {
         padding: 28px 36px;
     }
-    .case-study__navigator .next-project__title {
+    .next-project .next-project__title {
         font-size: 1.625rem;
     }
 }
@@ -448,48 +539,40 @@ html {
 /* --------------------------------------------------------------------------
    3b. Playground: cards, Design Match page, phone frame
    -------------------------------------------------------------------------- */
-#playground,
-#playground-list {
+#playground {
     margin-bottom: 80px;
 }
 /* The Playground section took over from #uishots: same width and grid tiles */
 @media screen and (min-width: 1000px) {
-    #playground .wrapper,
-    #playground-list .wrapper {
+    #playground .wrapper {
         max-width: 1020px;
         padding: 0;
     }
 }
 /* Playground grid: small tiles are 300px tall; the large tile spans two of them.
    Mobile stacks everything: small tiles 300px, the large tile 420px. */
-#playground .grid,
-#playground-list .grid {
+#playground .grid {
     grid-template-rows: none;
     grid-auto-rows: auto;
     height: auto;
 }
-#playground .grid-item.small,
-#playground-list .grid-item.small {
+#playground .grid-item.small {
     grid-row: auto;
     height: 300px;
 }
-#playground .grid-item.large,
-#playground-list .grid-item.large {
+#playground .grid-item.large {
     grid-row: auto;
     height: 420px;
 }
 @media screen and (min-width: 768px) {
-    #playground .grid,
-    #playground-list .grid {
+    #playground .grid {
         grid-auto-rows: 300px;
     }
-    #playground .grid-item.small,
-    #playground-list .grid-item.small {
+    #playground .grid-item.small {
         grid-row: span 1;
         height: auto;
     }
-    #playground .grid-item.large,
-    #playground-list .grid-item.large {
+    #playground .grid-item.large {
         grid-row: span 2;
         height: auto;
     }
@@ -512,7 +595,18 @@ html {
     margin: 0;
 }
 .dark-mode .tile__media {
-    background-color: #222222;
+    background-color: #181818;
+    border-color: rgba(255, 255, 255, .08);   /* same fill and border as the results cards */
+}
+
+/* Home hero background, drawn in CSS: green on the left,
+   deep blue at the top right, both fading down into the page background */
+:root {
+    --hero-bg:
+        linear-gradient(180deg, rgba(14, 14, 14, 0) 0%, rgba(14, 14, 14, .18) 25%, rgba(14, 14, 14, .42) 50%, rgba(14, 14, 14, .66) 70%, rgba(14, 14, 14, .85) 85%, rgba(14, 14, 14, .96) 95%, #0e0e0e 100%),
+        radial-gradient(ellipse 60% 55% at 75% 78%, rgba(42, 48, 30, .55) 0%, rgba(42, 48, 30, 0) 100%),
+        radial-gradient(ellipse 45% 85% at 88% 0%, #122D37 0%, rgba(18, 45, 55, .9) 40%, rgba(18, 45, 55, 0) 100%),
+        linear-gradient(90deg, #29513B 0%, #29513B 45%, #23473C 58%, #1A3A3A 72%, #173337 100%);
 }
 .tile__caption {
     display: flex;
@@ -665,7 +759,7 @@ html {
 }
 
 /* --------------------------------------------------------------------------
-   3c. Home closing section (About) and About page facts
+   3c. Home closing section (About)
    -------------------------------------------------------------------------- */
 #about-me {
     padding: 60px 0;
@@ -757,7 +851,7 @@ main:has(#about-me) ~ footer #mini-footer {
 }
 
 /* Stats: big numbers or short facts in a row, each with a line on top.
-   Shared by the About page facts and the Results section of the cases. */
+   Used by the Results section of the cases. */
 .stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -785,16 +879,39 @@ main:has(#about-me) ~ footer #mini-footer {
 .dark-mode .stats {
     color: #E3E3E3;
 }
-/* About page: the facts row sits right after the intro paragraphs, as wide as them */
-.about-facts {
-    max-width: 700px;           /* same box as #about .wrapper (650px text + 25px padding) */
-    margin: -20px auto 60px;
-    padding: 0 25px;
-}
-/* Case studies: the results row, followed by a caption with the source */
+/* Case studies: results as a 2×2 grid of equal cards, followed by a caption with the source */
 #case-study .stats {
     max-width: 650px;           /* same column as the paragraphs */
     margin: 40px auto 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;        /* every card as tall as the tallest */
+    gap: 16px;
+}
+#case-study .stats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border: 1px solid rgba(0, 0, 0, .08);
+    border-top-color: rgba(0, 0, 0, .08);
+    border-radius: 8px;
+    background: #F7F7F8;
+}
+#case-study .stats strong {
+    margin: 0;
+    font-size: 3rem;
+    line-height: 1;
+}
+#case-study .stats span {
+    font-size: .875rem;
+}
+.dark-mode #case-study .stats > div {
+    border-color: rgba(255, 255, 255, .08);
+    background: #181818;
+}
+@media (min-width: 768px) {
+    #case-study .stats > div { padding: 24px; }
+    #case-study .stats span { font-size: 1rem; }
 }
 
 /* Reserve the bold width so labels don't shift when they become active (header menu, before/after toggle).
@@ -823,6 +940,21 @@ main:has(#about-me) ~ footer #mini-footer {
     gap: 16px;
     padding: 32px 20px;
 }
+#shot-post .wrapper {
+    margin-top: 40px;
+}
+
+/* UI shot pages set .img-wrapper to a light grey with an ID selector, which beats the
+   dark-mode rule in styles.css: give them the same dark box as every other image */
+.dark-mode #shot-page .img-wrapper {
+    background-color: #23262A;
+}
+#shot-page .img-wrapper.screens {
+    padding: 32px 20px;
+}
+@media (min-width: 768px) {
+    #shot-page .img-wrapper.screens { padding: 56px; }
+}
 .screens picture {
     flex: 0 1 280px;
     min-width: 0;
@@ -834,6 +966,325 @@ main:has(#about-me) ~ footer #mini-footer {
     .img-wrapper.screens {
         gap: 40px;
         padding: 56px;
+    }
+}
+
+/* A single app screen, square corners (plain screenshot, not a device mockup).
+   Used by the banking prototype and loan story. */
+.screen {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 720 / 1600;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .12);
+    overflow: hidden;
+    background: #F5F5F5;
+    container-type: inline-size;     /* layers size their corners in cqw */
+}
+.screen img:not(.screen__layer) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+/* Layers over a screen, placed in % of the 360×800 Figma frame. They play when a parent
+   .is-active appears (the prototype's current screen, the story's current step) and rest
+   on their final look otherwise, so a screen fading out never jumps. */
+.screen__layer,
+.screen__scrim {
+    position: absolute;
+    pointer-events: none;
+}
+/* Bottom sheet: dim and blur the screen below, then slide the sheet up */
+.screen__scrim {
+    inset: 0;
+    background: rgba(0, 0, 0, .34);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+}
+.screen__sheet {
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    border-radius: 5.6cqw 5.6cqw 0 0;     /* 20px in the 360px frame */
+    box-shadow: 0 -4px 24px rgba(0, 0, 0, .12);
+}
+.is-active .screen__scrim { animation: layer-fade .35s var(--ease-out) .1s backwards; }
+.is-active .screen__sheet { animation: sheet-up .5s var(--ease-out) .1s backwards; }
+@keyframes layer-fade { from { opacity: 0; } }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+/* Transfer sent: the thumbs-up pops in */
+.screen__thumb {
+    left: 34.414%;
+    top: 13.25%;
+    width: 31.111%;
+    transform-origin: 50% 80%;
+}
+.screen__thumb--loan { top: 16.25%; }      /* the loan card sits 24px lower */
+.is-active .screen__thumb { animation: thumb-pop .7s cubic-bezier(.34, 1.56, .64, 1) .3s backwards; }
+@keyframes thumb-pop {
+    from { opacity: 0; transform: scale(.3) rotate(-25deg); }
+    60%  { opacity: 1; }
+}
+/* Loan validating: the progress ring turns around the still hourglass */
+.screen__ring {
+    left: 20%;
+    top: 37.625%;
+    width: 60%;
+    fill: none;
+    stroke-width: 4;
+    stroke: #E6E6E6;
+    animation: ring-spin 1.4s linear infinite;
+}
+.screen__arc {
+    stroke: #0055FF;
+    stroke-linecap: round;
+    stroke-dasharray: 25 75;
+}
+.screen__hourglass {
+    left: 24.722%;
+    top: 37.625%;
+    width: 52.778%;
+}
+@keyframes ring-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) {
+    .screen__ring { animation: none !important; }
+}
+
+/* Playable flow: screens stacked in a grey box, buttons over the tappable areas.
+   Markup: div.proto[data-proto] > .proto__stage > .proto__screen.screen[data-screen][data-hint] (img + button.proto__hot[data-go]),
+   with p.proto__hint above the stage and ol.proto__dots below it. Script: _includes/scripts/banking-proto.html */
+#shot-page .proto {        /* #shot-page: beats the page's .img-wrapper__no-padding padding */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 32px 20px 24px;
+}
+.proto__stage {
+    display: grid;
+    width: min(100%, 300px);
+}
+.proto__screen {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity var(--medium) var(--ease-out), transform var(--medium) var(--ease-out), visibility 0s var(--medium);
+}
+.proto__screen.from-right { transform: translateX(24px); }
+.proto__screen.from-left  { transform: translateX(-24px); }
+.proto__screen.is-active {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity var(--medium) var(--ease-out), transform var(--medium) var(--ease-out), visibility 0s;
+}
+.proto__screen.from-right:not(.is-active), .proto__screen.from-left:not(.is-active) { transition: none; }
+.proto__screen img { cursor: pointer; }
+.proto__screen--sheet.from-right,
+.proto__screen--sheet.from-left { transform: none; }
+.proto__hot {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    height: var(--h);
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    cursor: pointer;
+}
+.proto__hot:focus-visible {
+    outline: 2px solid #6C9DFF;
+    outline-offset: 2px;
+}
+/* The tap to make: a soft pulse, and a stronger one after a tap elsewhere */
+.proto__hot--primary::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 12px;
+    border: 2px solid rgba(0, 85, 255, .55);
+    opacity: 0;
+    animation: proto-pulse 2.4s var(--ease-out) 1.2s infinite;
+}
+.proto__hot--primary.is-hinting::after {
+    animation: proto-pulse .6s var(--ease-out) 2;
+}
+@keyframes proto-pulse {
+    0%   { opacity: 0;  transform: scale(.96); }
+    30%  { opacity: 1; }
+    100% { opacity: 0;  transform: scale(1.04); }
+}
+#shot-page .proto__hint {
+    color: inherit;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: center;
+    min-height: 1.5em;
+}
+.proto__dots {
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.proto__dots li {
+    width: 24px;
+    height: 3px;
+    margin: 0;
+    border-radius: 2px;
+    background: rgba(127, 127, 127, .35);
+    transition: background-color var(--medium) var(--ease-out);
+}
+.proto__dots li.is-on {
+    background: #0055FF;
+}
+
+/* 3D illustration set: a row of illustrations with labels */
+#shot-page .ill-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px 12px;
+    margin: 24px auto 0;
+    padding: 32px 20px;
+    list-style: none;
+}
+.ill-strip li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: .875rem;
+    text-align: center;
+}
+.ill-strip img {
+    width: auto;
+    height: 72px;
+    transition: transform var(--medium) cubic-bezier(.34, 1.56, .64, 1);
+}
+.ill-strip li:hover img {
+    transform: translateY(-6px) rotate(-6deg) scale(1.08);
+}
+@media (min-width: 768px) {
+    #shot-page .ill-strip {
+        grid-template-columns: repeat(6, 1fr);
+        padding: 48px 40px;
+    }
+}
+
+/* Scroll-driven story: on desktop a sticky screen changes as the steps scroll by;
+   on mobile each step shows its own screen. Markup: div.scrolly[data-scrolly] > .scrolly__stage + ol.scrolly__steps > li.scrolly__step[data-step] */
+.scrolly {
+    margin-top: 32px;
+}
+.scrolly__stage {
+    display: none;
+}
+.scrolly__steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.scrolly__step {
+    margin: 0 0 56px;
+    text-align: left;
+}
+.scrolly__step .case-study__h3 {
+    margin-top: 8px;
+}
+.scrolly__step .case-study__h3,
+.scrolly__step .case-study__paragraph {
+    margin-left: 0;             /* the case text column centres itself; here it sits in its own column */
+    margin-right: 0;
+    max-width: none;
+}
+/* Mobile: the steps become a row you swipe through, one card per step with its screen on top,
+   sized so a card fits on a phone screen. The next card peeks in to show there's more. */
+@media (max-width: 899px) {
+    .scrolly__steps {
+        display: flex;
+        gap: 16px;
+        margin: 0 -20px;             /* bleed to the screen edges */
+        padding: 4px 20px 16px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding: 0 20px;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+    }
+    .scrolly__steps::-webkit-scrollbar { display: none; }
+    .scrolly__steps:focus-visible { outline: 2px solid #6C9DFF; outline-offset: -2px; }
+    .scrolly__step {
+        flex: 0 0 min(78%, 300px);
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        scroll-snap-align: start;
+        opacity: .45;
+        transition: opacity var(--medium) var(--ease-out);
+    }
+    .scrolly__step.is-active { opacity: 1; }
+    .scrolly__step .case-study__paragraph { margin-bottom: 0; }
+    .scrolly__img.screen {
+        order: -1;                   /* screen first, so the screens line up across cards */
+        align-self: flex-start;      /* keep the screen's own proportions instead of stretching */
+        width: auto;
+        height: min(50svh, 420px);
+        margin: 0 0 16px;
+    }
+}
+@media (min-width: 900px) {
+    .scrolly {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 64px;
+        align-items: start;
+    }
+    #shot-page .scrolly__stage {
+        display: flex;
+        justify-content: center;
+        position: sticky;
+        top: max(88px, calc(50vh - 330px));
+        margin: 0;                /* fill the column instead of shrinking to the screen */
+        padding: 40px;
+    }
+    .scrolly__stage .screen {
+        width: 290px;
+    }
+    /* A plain crossfade: the new screen fades in on top while the old one waits underneath,
+       so they never mix. No slide, so screens that share a layout (sign → fingerprint) don't jump. */
+    .scrolly__frame {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 0s .6s;
+    }
+    .scrolly__frame.is-active {
+        z-index: 1;
+        opacity: 1;
+        transition: opacity .6s cubic-bezier(.4, 0, .2, 1);
+    }
+    .scrolly__step {
+        min-height: 70vh;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        opacity: .3;
+        transition: opacity var(--medium) var(--ease-out);
+    }
+    .scrolly__step:first-child { min-height: 50vh; }
+    .scrolly__step:last-child  { min-height: 60vh; }
+    .scrolly__step.is-active {
+        opacity: 1;
+    }
+    .scrolly__img {
+        display: none;
     }
 }
 
@@ -946,9 +1397,70 @@ main:has(#about-me) ~ footer #mini-footer {
     content: none;
 }
 
-/* About page: resume download, below the bio */
-.about__resume {
-    margin-top: 8px;
+/* About page: resume download, below the bio. A link card with a thumbnail of the PDF's first page */
+#about a.about__resume {
+    margin: 48px 0 0;
+    gap: 16px;
+    padding: 16px 20px;              /* compact: about 100px tall */
+}
+#about .about__resume .next-project__title {
+    font-size: 1.125rem;
+}
+.about__resume-icon {
+    width: 28px;
+    height: 28px;
+}
+.about__resume-icon * {
+    vector-effect: non-scaling-stroke;
+}
+#about .wrapper .about__resume-thumb {   /* beats the old "#about .wrapper img" centring and margin */
+    flex: none;
+    margin: 0;
+    width: 46px;
+    height: auto;
+    border: 1px solid rgba(0, 0, 0, .12);
+    border-radius: 4px;
+    box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .35);
+    transition: transform var(--medium) var(--ease-out);
+}
+.about__resume:hover .about__resume-thumb {
+    transform: rotate(-3deg) scale(1.04);
+}
+.about__resume:hover .next-project__arrow {
+    transform: translateY(3px);   /* points down: it downloads */
+}
+@media screen and (min-width: 768px) {
+    #about a.about__resume {
+        padding: 16px 24px;
+    }
+    #about .about__resume .next-project__title {
+        font-size: 1.375rem;
+    }
+}
+
+/* About page: title above the Spot the lie cards */
+.about__game-header {
+    margin: 0 0 -8px;
+}
+#about .about__game-header h2 {
+    margin: 0 0 8px;
+    font-family: var(--font);
+    font-weight: 300;
+    font-size: 1.75rem;
+    line-height: 1.25;
+    letter-spacing: -.5px;
+    text-transform: none;
+}
+.dark-mode #about .about__game-header h2 {
+    color: #fff;
+}
+#about .about__game-header p {
+    margin: 0;
+}
+@media screen and (min-width: 768px) {
+    #about .about__game-header h2 {
+        font-size: 2.25rem;
+    }
 }
 
 /* About page: personality lists as outlined cards, stacked, with line icons */
@@ -963,13 +1475,13 @@ main:has(#about-me) ~ footer #mini-footer {
 .dark-mode .about__list__wrapper {
     background: #F7F7F7;
     border: 1px solid rgba(0, 0, 0, .12);
-    border-radius: 20px;
+    border-radius: 8px;          /* small card radius (big one, 20px, is for Work and Playground cards) */
     padding: 28px 24px;
     margin: 0;
 }
 .dark-mode .about__list__wrapper {
-    border-color: #3A3D49;
-    background-color: #222222;   /* same fill as the Playground tiles */
+    border-color: rgba(255, 255, 255, .08);
+    background-color: #181818;   /* same fill as the Playground tiles */
 }
 #about .about__list__wrapper h2 {
     display: flex;
@@ -1179,6 +1691,11 @@ main:has(#about-me) ~ footer #mini-footer {
 .tile__media,
 .shot__cover {
     view-transition-class: project;
+}
+/* Between two list pages nothing morphs (set by the script in head.html) */
+.vt-no-morph .card .project__img,
+.vt-no-morph .grid-item .tile__media {
+    view-transition-name: none;
 }
 ::view-transition-group(.project) {
     animation-duration: .5s;
