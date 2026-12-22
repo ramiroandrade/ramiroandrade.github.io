@@ -492,6 +492,22 @@ html {
     max-width: 100%;
     max-height: 720px;
 }
+/* Card category label ("Ground products", "Design system"...): one neutral grey pill on every card,
+   so it doesn't fight each card's own gradient */
+.project__role span {
+    font-size: .85rem;
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: .01em;
+    color: #4A4D55;
+    background: rgba(0, 0, 0, .06);
+    padding: 7px 12px;
+    border-radius: 999px;
+}
+.dark-mode .project__role span {
+    color: #B9BCC4;
+    background: rgba(255, 255, 255, .08);
+}
 /* Ground card: the laptop mockup (transparent background) instead of the old Immfly background image */
 .card.immfly.ground .project__img {
     background: none;
