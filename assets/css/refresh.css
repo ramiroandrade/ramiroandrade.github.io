@@ -94,18 +94,35 @@
    Mobile: round hamburger button top left; on case studies, the light/dark toggle top right.
    Desktop: floating pill with an underline under the active item.
    -------------------------------------------------------------------------- */
-.site-header,
+.site-header::before,
 .menu__wrapper .menu {
     background: rgba(255, 255, 255, .08);
     -webkit-backdrop-filter: blur(14px);
             backdrop-filter: blur(14px);
+}
+.site-header,
+.menu__wrapper .menu {
     border: 1px solid rgba(0, 0, 0, .08);
     box-shadow: 0 8px 24px -16px rgba(0, 0, 0, .35);
 }
-.dark-mode .site-header,
+.dark-mode .site-header::before,
 .dark-mode .menu__wrapper .menu {
     background: rgba(255, 255, 255, .04);
+}
+.dark-mode .site-header,
+.dark-mode .menu__wrapper .menu {
     border-color: rgba(255, 255, 255, .12);
+}
+/* The header's glass sits on its own layer, clipped to the rounded shape. On the header itself
+   the blur could show as a square for a moment while the pill resized between pages. */
+.site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    clip-path: inset(0 round 999px);
+    pointer-events: none;
 }
 .site-header {
     position: fixed;
@@ -114,6 +131,7 @@
     align-items: center;
     justify-content: center;
     view-transition-name: site-header;
+    isolation: isolate;   /* keeps the glass layer (z-index -1) inside the header */
 }
 /* Mobile: no bar. Pages without the toggle have nothing to show in the header */
 @media screen and (max-width: 767px) {
@@ -198,6 +216,7 @@
 }
 .menu__content .menu__item {
     margin-bottom: 1.5rem;
+    overflow: visible;   /* styles.css clips it for an old underline effect, which cut off the y and g of Playground */
 }
 .menu__contact {
     display: flex;
@@ -518,7 +537,7 @@ html {
     object-position: 48% 0;
 }
 .card.emochi .project__img--phone img {
-    object-position: 35% 0;
+    object-position: 50% 0;      /* the phone sits in the middle of this image */
 }
 @media screen and (min-width: 768px) {
     .card.playground {
@@ -848,6 +867,16 @@ a.next-project {
 }
 .game-stage .btn-outline {
     color: inherit;
+}
+.game-stage__device {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+.game-stage__reset {
+    background: none;
+    cursor: pointer;
 }
 
 /* Realistic phone: dark body with a metal edge, side buttons, a Dynamic Island and a rounded screen */

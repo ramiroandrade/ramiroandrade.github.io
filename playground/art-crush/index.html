@@ -22,6 +22,7 @@ image: /assets/img/playground/art-crush-start.png
                         <img class="device__poster" src="../../assets/img/playground/art-crush-start.png" alt="Art Crush start screen: enter your name to create a room, or join one with a 4-letter code">
                     </div>
                 </div>
+                <button type="button" class="btn-outline btn-outline--s game-stage__reset" hidden>Reset game</button>
             </div>
             <div class="game-stage__info">
                 <p class="label-caps">How to play</p>
@@ -52,6 +53,18 @@ image: /assets/img/playground/art-crush-start.png
                 <p class="case-study__chapter">How I built it</p>
                 <p class="case-study__paragraph">Art Crush was my first project built with AI. I took a very homemade approach: I described what I wanted to Gemini and copied and pasted its code into the project by hand, version after version.</p>
 
+                <p class="case-study__chapter">The Art Crush Museum</p>
+                <h2 class="case-study__h2">A pretend museum to play-test it at home</h2>
+                <p class="case-study__paragraph">Going to a museum every time I wanted to try a change wasn't realistic, so I built a small one: the <a href="/art-crush-museum/" target="_blank" rel="noopener">Art Crush Museum</a>. It shows paintings, sculptures, posters and a watercolor one at a time, each with its wall label, in a different order on every visit. Two players open it on a laptop or a TV, walk through it together and photograph the works with the game, as they would in a real gallery.</p>
+                <div class="img-wrapper__no-padding">
+                    <img loading="lazy" decoding="async" src="../../assets/img/playground/art-crush-museum-welcome.webp" alt="Art Crush Museum welcome screen: the title, a short description and a Start visit button">
+                </div>
+                <p class="caption">The welcome screen</p>
+                <div class="img-wrapper__no-padding">
+                    <img loading="lazy" decoding="async" src="../../assets/img/playground/art-crush-museum-gallery.webp" alt="A work in the Art Crush Museum: Degas' Little Fourteen-Year-Old Dancer with its wall label, and arrows to move between works">
+                </div>
+                <p class="caption">A work with its wall label. The images are public domain, from The Met Open Access.</p>
+
                 <div class="todo-note">TODO: add screenshots of the game (choosing favourites, guessing, the reveal, results), update "Look and feel" (it now has Museum and Design modes) and add a few lines on what you learned or would do next. Then remove <code>noindex</code> from this page's front matter.</div>
             </div>
         </section>
@@ -68,5 +81,13 @@ image: /assets/img/playground/art-crush-start.png
             frame.allow = 'clipboard-write; web-share';
             frame.className = 'device__frame';
             screen.replaceChildren(frame);
+
+            // Reset: forget the room this browser was in and load the start screen again
+            var reset = document.querySelector('.game-stage__reset');
+            reset.hidden = false;
+            reset.addEventListener('click', function () {
+                try { localStorage.removeItem('artCrush.session'); } catch (e) {}
+                frame.src = '/art-crush/?framed&reset=' + Date.now();
+            });
         })();
     </script>

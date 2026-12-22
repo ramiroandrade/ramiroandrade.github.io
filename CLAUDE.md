@@ -44,7 +44,6 @@ assets/img/<project>/ Images and .mov videos per project
   case_study: true           # adds the hero fade + reading progress bar scripts and the case-study menu style
   body_id: home              # optional <body id>
   dark_mode: false           # optional, dark mode is on by default
-  hide_menu: true            # optional, omits the hamburger menu (UI shot pages in playground/)
   noindex: true              # optional, tells search engines not to index the page (drafts)
   extra_css: [/assets/css/carousel.css]
   extra_js: [/assets/js/tilt.js]
