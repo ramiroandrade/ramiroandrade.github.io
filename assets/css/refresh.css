@@ -1246,24 +1246,9 @@ main:has(#about-me) ~ .site-footer {
         padding: 56px;
     }
 }
-/* Desktop screenshots instead of phone screens: stacked on mobile, side by side on desktop */
-.screens--desktop {
-    flex-direction: column;
-    align-items: center;
-}
+/* A desktop screenshot instead of phone screens: one per box, centred, narrower than the box */
 .screens--desktop picture {
-    flex: none;
-    width: 100%;
-    max-width: 440px;
-}
-@media (min-width: 768px) {
-    .screens--desktop {
-        flex-direction: row;
-        gap: 32px;
-    }
-    .screens--desktop picture {
-        flex: 1 1 0;
-    }
+    flex: 0 1 720px;
 }
 
 /* A single app screen, square corners (plain screenshot, not a device mockup).
