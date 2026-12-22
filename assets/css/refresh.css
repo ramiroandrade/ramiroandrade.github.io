@@ -492,6 +492,12 @@ html {
     max-width: 100%;
     max-height: 720px;
 }
+/* Emochi's cover: the phone mockup (transparent) on Emochi's gradient (styles.css), same box as the other Playground covers */
+.shot__cover.emochi {
+    aspect-ratio: 2120 / 1400;
+    object-fit: contain;
+    padding: 3% 6%;
+}
 /* Card category label ("Ground products", "Design system"...): one neutral grey pill on every card,
    so it doesn't fight each card's own gradient */
 .project__role span {
@@ -2021,9 +2027,9 @@ main:has(#about-me) ~ .site-footer {
 .card.gubuy .project__img,  #hero-case-study.gubuy picture  { view-transition-name: project-gubuy; }
 .card.dgi .project__img,    #hero-case-study.dgi picture    { view-transition-name: project-dgi; }
 .card.devoto .project__img, #hero-case-study.devoto picture { view-transition-name: project-devoto; }
-.card.emochi .project__img, #hero-case-study.emochi picture { view-transition-name: project-emochi; }
+.card.emochi .project__img, .shot__cover.vt-emochi { view-transition-name: project-emochi; }
 .card.immfly.ground .project__img, #hero-case-study.immfly.ground picture { view-transition-name: project-immfly-ground; }
-/* Playground tiles <-> their page cover (Emochi uses the case-study hero).
+/* Playground tiles <-> their page cover.
    The name goes on the tile's clipped image box, not the <img>: a named element is drawn on its own
    layer during the transition, so an <img> would spill outside the tile until it ends. */
 .grid-item.vt-emochi .tile__media                                       { view-transition-name: project-emochi; }
