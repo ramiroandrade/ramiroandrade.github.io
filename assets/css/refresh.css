@@ -1227,6 +1227,12 @@ main:has(#about-me) ~ .site-footer {
 .dark-mode #shot-page .img-wrapper {
     background-color: #23262A;
 }
+/* Same box as in the case studies (styles.css .img-wrapper): 780px wide, 6px corners.
+   The old UI shots rule made it 1060px with 16px corners on playground pages. */
+#shot-page .img-wrapper {
+    max-width: 780px;
+    border-radius: 6px;
+}
 #shot-page .img-wrapper.screens {
     padding: 32px 20px;
 }
@@ -1246,9 +1252,9 @@ main:has(#about-me) ~ .site-footer {
         padding: 56px;
     }
 }
-/* A desktop screenshot instead of phone screens: one per box, centred, narrower than the box */
+/* A desktop screenshot instead of phone screens: one per box, filling it inside its padding */
 .screens--desktop picture {
-    flex: 0 1 720px;
+    flex: 1 1 auto;
 }
 
 /* A single app screen, square corners (plain screenshot, not a device mockup).
