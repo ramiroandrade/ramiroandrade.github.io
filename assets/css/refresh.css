@@ -485,6 +485,18 @@ html {
         background-image: linear-gradient(90deg, #131313 50%, #F07A2E 100%);
     }
 }
+/* Ground card: the laptop mockup (transparent background) instead of the old Immfly background image */
+.card.immfly.ground .project__img {
+    background: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.card.immfly.ground .project__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
 /* Case heroes that match their Work card: Seatback in the card's blue (#243E8F),
    Ground in Immfly's pink (#E12B56), with the same multi-colour mesh as the other heroes */
 #hero-case-study.immfly.seatback {
@@ -1159,6 +1171,10 @@ main:has(#about-me) ~ .site-footer {
     opacity: .8;
 }
 .dark-mode .stats {
+    color: #E3E3E3;
+}
+/* Captions that aren't a <p> (the compare component's figcaption) get the same colour as the others */
+.dark-mode #case-study .caption {
     color: #E3E3E3;
 }
 /* Case studies: results as a 2×2 grid of equal cards, followed by a caption with the source */
