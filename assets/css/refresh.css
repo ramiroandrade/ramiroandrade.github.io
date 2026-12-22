@@ -485,6 +485,13 @@ html {
         background-image: linear-gradient(90deg, #131313 50%, #F07A2E 100%);
     }
 }
+/* Case hero images stop at 720px tall on wide screens (they used to keep growing with the window) */
+#hero-case-study img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 720px;
+}
 /* Ground card: the laptop mockup (transparent background) instead of the old Immfly background image */
 .card.immfly.ground .project__img {
     background: none;
