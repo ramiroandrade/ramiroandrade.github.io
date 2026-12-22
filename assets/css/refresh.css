@@ -90,27 +90,43 @@
 
 /* --------------------------------------------------------------------------
    3. Header navigation
-   Mobile: clear full-width bar, hamburger on the left.
-   Desktop: clear floating pill with an underline under the active item.
+   One floating glass style everywhere (.float-glass look below).
+   Mobile: round hamburger button top left; on case studies, the light/dark toggle top right.
+   Desktop: floating pill with an underline under the active item.
    -------------------------------------------------------------------------- */
-.site-header {
-    position: fixed;
-    inset: 0 0 auto 0;
-    height: var(--header-h);
-    z-index: 90;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    padding: 0 12px;
+.site-header,
+.menu__wrapper .menu {
     background: rgba(255, 255, 255, .08);
     -webkit-backdrop-filter: blur(14px);
             backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(0, 0, 0, .08);
+    border: 1px solid rgba(0, 0, 0, .08);
+    box-shadow: 0 8px 24px -16px rgba(0, 0, 0, .35);
+}
+.dark-mode .site-header,
+.dark-mode .menu__wrapper .menu {
+    background: rgba(255, 255, 255, .04);
+    border-color: rgba(255, 255, 255, .12);
+}
+.site-header {
+    position: fixed;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     view-transition-name: site-header;
 }
-.dark-mode .site-header {
-    background: rgba(255, 255, 255, .04);
-    border-bottom-color: rgba(255, 255, 255, .12);
+/* Mobile: no bar. Pages without the toggle have nothing to show in the header */
+@media screen and (max-width: 767px) {
+    .site-header {
+        top: 12px;
+        right: 12px;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+    }
+    .site-header.is-plain {
+        display: none;
+    }
 }
 .site-header__nav {
     display: none;
@@ -120,10 +136,23 @@
     font-family: var(--font); /* menus use Satoshi; body text is Open Sans */
 }
 
+/* No square outline on mouse clicks in the header; keyboard focus gets a rounded ring */
+.site-header a:focus:not(:focus-visible),
+.site-header__mode:focus:not(:focus-visible),
+.menu:focus:not(:focus-visible) {
+    outline: none;
+}
+.site-header a:focus-visible,
+.site-header__mode:focus-visible {
+    outline: 2px solid #6C9DFF;
+    outline-offset: 2px;
+    border-radius: 999px;
+}
 /* Light/dark toggle (case studies only), reusing the existing icons */
 .site-header__mode {
     width: 36px;
     height: 36px;
+    padding: 0;
     border: 0;
     border-radius: 50%;
     background: url(../img/dark.svg) center / 20px no-repeat;
@@ -134,12 +163,55 @@
     background-image: url(../img/light.svg);
 }
 
-/* Mobile: hamburger sits inside the header bar, on the left */
+/* Mobile: round floating hamburger button, top left, same glass as the toggle */
 .menu__wrapper .menu,
 .menu__wrapper .menu.case-study {
-    left: 6px;
+    left: 12px;
     right: auto;
-    top: 5px;
+    top: 12px;
+    width: 48px;
+    height: 48px;
+}
+.menu__wrapper .hamburger {
+    top: 22px;
+    left: 12px;
+    right: auto;
+    width: 22px;
+}
+.menu__wrapper .hamburger:before { top: -7px; }
+.menu__wrapper .hamburger:after { bottom: -7px; }
+/* Open: the button grows into the dark full-screen menu, so the glass goes away */
+.menu-open .menu__wrapper .menu {
+    background: #131313;
+    box-shadow: 0 0 0 100vw #131313, 0 0 0 100vh #131313;
+    border-radius: 0;
+    border-color: transparent;
+    -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+}
+/* Menu items and contact buttons, aligned to the left */
+.menu__content {
+    text-align: left;
+}
+.menu__content ul {
+    margin-bottom: 2rem;
+}
+.menu__content .menu__item {
+    margin-bottom: 1.5rem;
+}
+.menu__contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+/* The menu is always dark: use the outline button's dark look */
+.menu__content .btn-outline,
+.menu__content .btn-outline:hover {
+    color: #fff;
+    border-color: #3A3D49;
+}
+.menu__content .btn-outline:hover {
+    border-color: #5a5e6e;
 }
 body:not(.dark-mode) .menu__wrapper .hamburger,
 body:not(.dark-mode) .menu__wrapper .hamburger:before,
@@ -151,9 +223,9 @@ body:not(.dark-mode).menu-open .menu__wrapper .hamburger:after {
     background: #fff;
 }
 
-/* Case studies: keep only the original reading progress bar (track + bar colors) */
+/* Case studies: keep only the original reading progress bar, at the very top on every width */
 .case-study__header {
-    top: var(--header-h);
+    top: 0;
     height: 4px;
 }
 .case-study__header .wrapper,
@@ -188,18 +260,28 @@ html {
         transform: translateX(-50%);
         width: max-content;
         height: 48px;
-        padding: 0 24px;
-        gap: 16px;
-        justify-content: center;
+        padding: 0 10px 0 24px;
         border-radius: 999px;
-        border: 1px solid rgba(0, 0, 0, .08);
-        box-shadow: 0 8px 24px -16px rgba(0, 0, 0, .35);
+        transition: padding .45s var(--ease-out);
     }
-    .dark-mode .site-header {
-        border-color: rgba(255, 255, 255, .12);
+    /* The toggle folds away on pages without it: the pill narrows instead of jumping */
+    .site-header__mode {
+        width: 36px;
+        margin-left: 16px;
+        transition: width .45s var(--ease-out), margin .45s var(--ease-out), opacity .25s ease;
     }
-    .site-header--case {
-        padding-right: 10px; /* the round toggle sits closer to the edge */
+    .site-header.is-plain {
+        padding-right: 24px;
+    }
+    .site-header.is-plain .site-header__mode {
+        width: 0;
+        margin-left: 0;
+        opacity: 0;
+        pointer-events: none;
+    }
+    .site-header.is-static,
+    .site-header.is-static .site-header__mode {
+        transition: none;
     }
     .site-header__nav {
         display: flex;
@@ -402,7 +484,7 @@ html {
 
 /* Playground page: entries use the Work list and card layout (the home page keeps the bento grid),
    on a solid fill instead of a colour gradient so they read as secondary to client work.
-   Design Match and PayMe show a phone screen rising from the bottom of the image area. */
+   Art Crush and PayMe show a phone screen rising from the bottom of the image area. */
 #work .card.playground {
     background: #181818;
 }
@@ -537,7 +619,7 @@ a.next-project {
 }
 
 /* --------------------------------------------------------------------------
-   3b. Playground: cards, Design Match page, phone frame
+   3b. Playground: cards, Art Crush page, phone frame
    -------------------------------------------------------------------------- */
 #playground {
     margin-bottom: 80px;
@@ -650,18 +732,11 @@ a.next-project {
     }
 }
 
-/* Design Match page: hero and cover use the standard UI shots styles; the playable phone sits in the body */
+/* Art Crush page: hero and cover use the standard UI shots styles; the playable phone sits in the body */
 .dark-mode #shot-page .case-study__chapter {
     color: #E3E3E3;
 }
-.shot-post__actions {
-    max-width: 650px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-/* Outlined pill button, shared by "More about me" (home) and the Design Match CTAs */
+/* Outlined pill button, shared by "More about me" (home) and the Art Crush CTAs */
 .btn-outline {
     display: inline-block;
     padding: 14px 28px;
@@ -695,22 +770,6 @@ a.next-project {
 .section-header {
     align-items: center;
 }
-.btn-play--secondary {
-    display: none; /* desktop only: on mobile the main button already opens the game */
-}
-.phone {
-    position: relative;
-    width: 80%;
-    max-width: 320px;
-    margin: 40px auto 0;
-}
-.phone__poster {
-    display: block;
-    width: 100%;
-    border-radius: 28px;
-    border: 1px solid rgba(127, 127, 127, .3);
-    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6);
-}
 #shot-page .case-study__paragraph {
     color: inherit;
 }
@@ -720,41 +779,172 @@ a.next-project {
 .dark-mode #shot-page .case-study__paragraph {
     color: #e3e3e3;
 }
-/* Design Match "How to play" list uses the case-study numbered list; space it like a paragraph */
+/* Art Crush "How to play" list uses the case-study numbered list; space it like a paragraph */
 #shot-page .case-study__ol {
     margin-bottom: 2rem;
 }
+/* Art Crush page: in place of the cover image, a stage with the game in a phone (left)
+   and how to play + buttons (right). Stacks on mobile, where the phone shows the start screen. */
+.game-stage {
+    max-width: 90%;
+    margin: -120px auto 60px;
+    padding: 40px 24px;
+    border-radius: 6px;
+    background: radial-gradient(120% 90% at 20% 10%, #f6f1e7 0%, #ebe4d6 55%, #ddd3c1 100%);
+    color: #1c1b19;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+}
+.dark-mode .game-stage {
+    background: radial-gradient(120% 90% at 20% 10%, #2b2a27 0%, #1f1e1c 60%, #171615 100%);
+    color: #f1ede4;
+}
+.game-stage__info {
+    width: 100%;
+    max-width: 420px;
+}
+.game-stage__info .label-caps {
+    display: block;
+    color: inherit;
+    opacity: .7;
+    margin-bottom: 16px;
+}
+.game-stage__steps {
+    list-style: none;
+    margin: 0 0 24px;
+    padding: 0;
+    font-family: var(--font);
+    font-size: 1.125rem;
+    line-height: 1.45;
+}
+.game-stage__steps li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 14px;
+}
+.game-stage__steps li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: .6em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+.game-stage__note {
+    margin: 0 0 28px;
+    color: inherit;
+    font-size: .9375rem;
+    line-height: 1.6;
+    opacity: .7;
+}
+.game-stage__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.game-stage .btn-outline {
+    color: inherit;
+}
+
+/* Realistic phone: dark body with a metal edge, side buttons, a Dynamic Island and a rounded screen */
+.device {
+    position: relative;
+    width: 250px;
+    aspect-ratio: 375 / 780;
+    padding: 11px;
+    border-radius: 46px;
+    background: #0d0d0e;
+    box-shadow:
+        inset 0 0 0 2px #3a3a3d,
+        inset 0 0 0 5px #0d0d0e,
+        0 0 0 1px #8b8b90,
+        0 0 0 3px #1c1c1f,
+        0 50px 80px -40px rgba(0, 0, 0, .55),
+        0 20px 30px -20px rgba(0, 0, 0, .35);
+}
+/* Side buttons: volume on the left, power on the right */
+.device::before,
+.device::after {
+    content: "";
+    position: absolute;
+    width: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #2a2a2d, #6b6b70, #2a2a2d);
+}
+.device::before {
+    left: -6px;
+    top: 22%;
+    height: 12%;
+    box-shadow: 0 70px 0 #4a4a4e; /* second volume button */
+}
+.device::after {
+    right: -6px;
+    top: 28%;
+    height: 16%;
+}
+.device__island {
+    position: absolute;
+    z-index: 2;
+    top: 20px;
+    left: 50%;
+    width: 30%;
+    height: 22px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: #000;
+}
+.device__screen {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 36px;
+    background: #f1ede4;
+}
+.device__poster,
+.device__frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+.device__poster {
+    object-fit: cover;
+    object-position: top;
+}
+
 @media screen and (min-width: 768px) {
-    .btn-play--secondary {
-        display: inline-block;
+    /* Same box as a UI shot cover: 1060px wide, pulled up into the hero */
+    .game-stage {
+        max-width: 1060px;
+        margin: -280px auto 80px;
+        padding: 64px 72px;
+        border-radius: 16px;
+        flex-direction: row;
+        justify-content: center;
+        gap: 80px;
     }
-    /* Phone-sized frame, so the game shows at its real mobile size */
-    .phone {
-        width: 360px;
-        max-width: none;
-        height: 700px;
-        margin-top: 48px;
-        cursor: pointer;
-        padding: 10px;
-        border-radius: 48px;
-        background: #0b0b0b;
-        box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 40px 80px -40px rgba(0, 0, 0, .8);
+    /* Real phone size, so the game plays at its mobile size */
+    .device {
+        width: 375px;
+        padding: 12px;
+        border-radius: 56px;
     }
-    .phone__poster {
-        height: 100%;
-        object-fit: cover;
-        object-position: top;
-        border: 0;
-        border-radius: 38px;
-        box-shadow: none;
+    .device__island {
+        top: 24px;
+        height: 30px;
     }
-    .phone__screen {
-        display: block;
-        width: 100%;
-        height: 100%;
-        border: 0;
-        border-radius: 38px;
-        background: #fff;
+    .device__screen {
+        border-radius: 44px;
+    }
+    .game-stage__info {
+        flex: 1;
+    }
+    .game-stage__steps {
+        font-size: 1.25rem;
     }
 }
 
@@ -1685,11 +1875,12 @@ main:has(#about-me) ~ footer #mini-footer {
 .grid-item.vt-emochi .tile__media                                       { view-transition-name: project-emochi; }
 .grid-item.vt-restaurant .tile__media, .shot__cover.vt-restaurant       { view-transition-name: shot-restaurant; }
 .grid-item.vt-banking .tile__media,    .shot__cover.vt-banking          { view-transition-name: shot-banking; }
-.grid-item.vt-design-match .tile__media, .shot__cover.vt-design-match   { view-transition-name: shot-design-match; }
+.grid-item.vt-art-crush .tile__media, .game-stage.vt-art-crush      { view-transition-name: shot-art-crush; }
 .card .project__img,
 #hero-case-study picture,
 .tile__media,
-.shot__cover {
+.shot__cover,
+.game-stage {
     view-transition-class: project;
 }
 /* Between two list pages nothing morphs (set by the script in head.html) */

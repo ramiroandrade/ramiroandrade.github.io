@@ -15,6 +15,11 @@ $(function() {
     }, 400);
   });
 
+  // Following a menu link (e.g. Playground on the home page) closes the menu
+  $(".menu__content a").click(function() {
+    $("body").removeClass("menu-open no-scroll");
+  });
+
   $('.scroll-down').click (function() {
     $('html, body').animate({scrollTop: $('.scroll-point').offset().top }, 'slow');
     return false;

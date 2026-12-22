@@ -1,9 +1,9 @@
 {%- assign is_home = false -%}
 {%- if page.url == '/' or page.url == '/index.html' -%}{%- assign is_home = true -%}{%- endif -%}
-    <header class="site-header{% if page.case_study %} site-header--case{% endif %}">
+    <header class="site-header{% if page.case_study %} site-header--case{% else %} is-plain{% endif %}">
         <nav class="site-header__nav" aria-label="Main">
 {%- if is_home %}
-            <a href="#hero" data-section="hero" aria-current="true"><span data-label="Intro">Intro</span></a>
+            <a href="#hero" data-section="hero" aria-current="true"><span data-label="Home">Home</span></a>
             <a href="#last-projects" data-section="last-projects"><span data-label="Work">Work</span></a>
             <a href="#playground" data-section="playground"><span data-label="Playground">Playground</span></a>
             <a href="#about-me" data-section="about-me"><span data-label="About">About</span></a>
@@ -15,9 +15,8 @@
 {%- endif %}
             <span class="site-header__indicator" aria-hidden="true"></span>
         </nav>
-{%- if page.case_study %}
-        <button class="site-header__mode" type="button" onclick="myFunction()" aria-label="Toggle light and dark mode"></button>
-{%- endif %}
+        {%- comment -%} Light/dark toggle: shown on case studies. Every page has it so the header can grow or shrink smoothly between pages {%- endcomment %}
+        <button class="site-header__mode" type="button" onclick="myFunction()" aria-label="Toggle light and dark mode"{% unless page.case_study %} tabindex="-1" aria-hidden="true"{% endunless %}></button>
     </header>
     <script>
         // Active-item underline: sits at the bottom of the header, as wide as the active label.
@@ -35,6 +34,41 @@
                 line.style.transform = 'translateX(' + (active.offsetLeft + label.offsetLeft) + 'px)';
             }
             window.siteNavPlace = place;
+
+            // Light/dark toggle between pages: start with the previous page's header (so the page
+            // transition hands over the same shape), then grow or shrink to this page's once it ends
+            var header = nav.parentNode;
+            var plain = header.classList.contains('is-plain');
+            var prev = sessionStorage.getItem('headerPlain');
+            sessionStorage.setItem('headerPlain', plain ? '1' : '0');
+            if (prev !== null && (prev === '1') !== plain) {
+                header.classList.add('is-static');
+                header.classList.toggle('is-plain', prev === '1');
+                var settled = false;
+                var settle = function () {
+                    if (settled) return;
+                    settled = true;
+                    header.offsetWidth; // commit the starting width so the change animates
+                    header.classList.remove('is-static');
+                    header.classList.toggle('is-plain', plain);
+                    // keep the underline on its item while the pill resizes
+                    var t0 = performance.now();
+                    (function follow() {
+                        place(false);
+                        if (performance.now() - t0 < 500) requestAnimationFrame(follow);
+                    })();
+                };
+                var revealed = false;
+                window.addEventListener('pagereveal', function (e) {
+                    revealed = true;
+                    if (e.viewTransition) {
+                        e.viewTransition.finished.then(settle, settle);
+                        setTimeout(settle, 700); // the page transition lasts .45s; don't wait on it forever
+                    } else settle();
+                }, { once: true });
+                // Browsers without pagereveal
+                setTimeout(function () { if (!revealed) settle(); }, 60);
+            }
             place(false);
             if (document.fonts) document.fonts.ready.then(function () { place(false); });
             window.addEventListener('resize', function () { place(false); });

@@ -1,5 +1,5 @@
 User-agent: *
-# The game is shown from /playground/design-match/; keep its bare build out of search results
-Disallow: /design-match/
+# The game is shown from /playground/art-crush/; keep its bare build out of search results
+Disallow: /art-crush/
 # Play-test museum for Art Crush; keep it out of search results
 Disallow: /art-crush-museum/

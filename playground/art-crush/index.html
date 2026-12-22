@@ -1,0 +1,72 @@
+---
+layout: default
+title: "Art Crush"
+noindex: true
+description: "A two-player game to find out how well you know each other's taste in art and design, made to be played at a museum or gallery."
+image: /assets/img/playground/art-crush-start.png
+---
+    <main>
+        <section id="shot-post" class="art-crush">
+            <div class="wrapper">
+                <h1>Art Crush</h1>
+                <p>A two-player game to find out how well you know each other's taste in art and design. Made to be played at a museum or gallery.</p>
+            </div>
+        </section>
+
+        <!-- Takes the place of the cover image: the game in a phone on the left, how to play on the right -->
+        <section class="game-stage vt-art-crush" aria-label="Play Art Crush">
+            <div class="game-stage__device">
+                <div class="device" id="ac-phone">
+                    <span class="device__island" aria-hidden="true"></span>
+                    <div class="device__screen">
+                        <img class="device__poster" src="../../assets/img/playground/art-crush-start.png" alt="Art Crush start screen: enter your name to create a room, or join one with a 4-letter code">
+                    </div>
+                </div>
+            </div>
+            <div class="game-stage__info">
+                <p class="label-caps">How to play</p>
+                <ul class="game-stage__steps">
+                    <li>Photograph 3 pieces you love</li>
+                    <li>At the same time, photograph 5 pieces you think the other player will love</li>
+                    <li>In case there's a tie, also photograph 2 pieces you think they will hate</li>
+                    <li>Compare your guesses and see who knows who best</li>
+                </ul>
+                <p class="game-stage__note">You need two players: open it on two phones and join the same room with its 4-letter code or an invite link.</p>
+                <div class="game-stage__actions">
+                    <a class="btn-outline" href="/art-crush/" target="_blank" rel="noopener">Open the game</a>
+                    <a class="btn-outline" href="/art-crush-museum/" target="_blank" rel="noopener">Visit the test museum</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="shot-page">
+            <div class="wrapper">
+                <p class="case-study__chapter">The idea</p>
+                <h2 class="case-study__h2">Who knows the other person's taste better?</h2>
+                <p class="case-study__paragraph">I imagined Art Crush as a date game: two people walking through a museum or a gallery, competing to see who knows the other's taste in art and design better.</p>
+                <p class="case-study__paragraph">Dates were my original audience, but it works for any two people (friends, partners, family) who want to put their eye and their knowledge of each other to the test.</p>
+
+                <p class="case-study__chapter">Look and feel</p>
+                <p class="case-study__paragraph">Since it started as a dating game, and Hinge is the dating app I use, I gave it a Hinge-like look and feel.</p>
+
+                <p class="case-study__chapter">How I built it</p>
+                <p class="case-study__paragraph">Art Crush was my first project built with AI. I took a very homemade approach: I described what I wanted to Gemini and copied and pasted its code into the project by hand, version after version.</p>
+
+                <div class="todo-note">TODO: add screenshots of the game (choosing favourites, guessing, the reveal, results), update "Look and feel" (it now has Museum and Design modes) and add a few lines on what you learned or would do next. Then remove <code>noindex</code> from this page's front matter.</div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Desktop: the phone runs the real game. Mobile: it shows the start screen and the button opens the game full screen.
+        (function () {
+            if (!window.matchMedia('(min-width: 768px)').matches) return;
+            var screen = document.querySelector('#ac-phone .device__screen');
+            var frame = document.createElement('iframe');
+            frame.src = '/art-crush/?framed';
+            frame.title = 'Art Crush, playable';
+            frame.allow = 'clipboard-write; web-share';
+            frame.className = 'device__frame';
+            screen.replaceChildren(frame);
+        })();
+    </script>

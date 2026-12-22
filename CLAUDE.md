@@ -19,11 +19,12 @@ _includes/scripts/    Optional per-page script bundles (case-study, owl-carousel
 index.html            Home: hero, UI Shots grid, featured projects
 about/                About page
 work/                 Project index + one folder per case study (work/<project>/index.html)
-playground/           Side projects, one folder each: emochi, banking, restaurant-booking, board, design-match
-                      (playground/design-match/ shows the game from /design-match/ in an iframe)
+playground/           Side projects, one folder each: emochi, banking, restaurant-booking, board, art-crush
+                      (playground/art-crush/ shows the game from /art-crush/ in a phone frame)
 redirects/            Old URLs (/uishots/..., /work/emochi/) that forward to their new address
 blog/                 Blog (old design, not on the layout; link commented out in the menu)
-design-match/         Compiled Vite/React game — DO NOT TOUCH (see below)
+art-crush/            Compiled Vite/React game Art Crush — DO NOT EDIT BY HAND (see below)
+art-crush-museum/     Static play-test museum for Art Crush (kept out of search)
 assets/css/styles.css The single main stylesheet (styles-min.css is empty/unused)
 assets/js/scripts.js  Menu toggle, dark-mode toggle, smooth scroll, tilt plugin
 assets/img/<project>/ Images and .mov videos per project
@@ -62,7 +63,7 @@ assets/img/<project>/ Images and .mov videos per project
 - New case study: copy an existing `work/<project>/index.html` (keep its front matter; change `title`, `description` and `image`), put media in `assets/img/<project>/`, and add a card to `work/index.html` (and to the home page if featured).
 - Case-study components (styles in `assets/css/refresh.css`): results grid `div.stats`, 2×2 cards of equal height (each item `<div><strong>+25%</strong><span>label</span></div>`, followed by a `.caption` with the source); before/after `figure.compare[data-compare]` (a `.compare__box.img-wrapper__no-padding` holding a `.compare__bar` with two `.compare__btn` buttons, then a `.compare__frame` with two same-size images; copy it from `work/nextbus/`, script in `_includes/scripts/case-study.html`; each `.compare__btn` wraps its label in `<span data-label="Before">Before</span>` so the bold selected label doesn't shift); phone screens side by side `div.img-wrapper.screens` holding one or more `<picture>`s. Playground flows (`playground/banking/`): a playable flow `div.proto[data-proto]` (stacked `.proto__screen.screen` images with `button.proto__hot[data-go]` hotspots placed with `--x/--y/--w/--h` percentages) and a scroll-driven story `div.scrolly[data-scrolly]` (sticky screen on desktop, a row of cards you swipe sideways on mobile); script in `_includes/scripts/banking-proto.html`, loaded with `scripts: [banking-proto]`. A screen can carry animated layers over its image (`.screen__sheet` + `.screen__scrim` for a bottom sheet, or a positioned `img.screen__layer`, placed in % of the 360×800 Figma frame); they play when a parent gets `.is-active`. Layers come from the Portfolio 2.0 Figma file, Shots page.
 - Animations use AOS `data-aos="fade-in|fade-up"` attributes; tilt cards use `class="card" data-tilt`.
-- Playground holds everything that isn't client work: side projects plus the UI shots grid (the home `#playground` section replaced `#uishots`). A new entry gets a tile in `playground/index.html` and on the home page (copy an existing `.tile`: image box with `alt=""` plus a `.tile__caption` with the name and a `.label-caps` type, which is the link's accessible name), and a page in `playground/<name>/` built like the UI shots pages (`#shot-post` hero, cover below, then `#shot-page`). Embedded builds like `design-match/` are only linked or framed, never edited; `robots.txt` keeps `/design-match/` out of search results.
+- Playground holds everything that isn't client work: side projects plus the UI shots grid (the home `#playground` section replaced `#uishots`). A new entry gets a tile in `playground/index.html` and on the home page (copy an existing `.tile`: image box with `alt=""` plus a `.tile__caption` with the name and a `.label-caps` type, which is the link's accessible name), and a page in `playground/<name>/` built like the UI shots pages (`#shot-post` hero, cover below, then `#shot-page`). Embedded builds like `art-crush/` are only linked or framed, never edited; `robots.txt` keeps `/art-crush/` out of search results.
 - Moving a page: leave its old URL working. Add `redirects/<name>.html` with front matter `layout: redirect`, `permalink: <old URL>` and `redirect_to: <new URL>`.
 - Hidden/draft pages are kept out of navigation (e.g. `work/immfly/indexHIDDEN.html`); don't link them unless asked.
 - Draft case studies: add `noindex: true` to the front matter and mark missing content with `<div class="todo-note">...</div>` (dashed orange box). Before publishing, remove every `.todo-note` and the `noindex` line, then uncomment the page's card in `work/index.html`. Current drafts (cards already visible on the Work page while they are written): `work/immfly-onboard/`, `work/immfly-ground/`, `work/immfly-seatback/` and `work/nextbus/`.
@@ -73,7 +74,7 @@ assets/img/<project>/ Images and .mov videos per project
 ## Focus & off-limits
 
 - Current work is on the **home page (`index.html`)** and the **work case studies (`work/`)**.
-- **Never modify anything in `design-match/`** — no edits, renames, moves or deletions, even for site-wide changes like nav, footer or path fixes. It's a compiled build of a separate project and is managed outside this repo's workflow. (Its files have no front matter, so Jekyll copies them unchanged.)
+- **Never edit `art-crush/` by hand** — no edits, renames, moves or deletions, even for site-wide changes like nav, footer or path fixes. It's the compiled build of the Art Crush game, whose source is in `~/Documents/art-crush`; only that repo's `npm run deploy` replaces it. (Its files have no front matter, so Jekyll copies them unchanged.) The game used to be called Design Match and live at `/design-match/`; `redirects/` keeps the old URLs working.
 
 ## Local preview & deploy
 
