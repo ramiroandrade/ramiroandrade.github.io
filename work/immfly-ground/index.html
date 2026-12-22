@@ -9,7 +9,7 @@ image: /assets/img/immfly/img-immfly.png
     <main>
         <div class="case-study__header">
             <div class="wrapper">
-                <p><span>Designing products for passengers before they fly ·</span> 5 min read</p>
+                <p><span>Designing products for passengers before they fly ·</span> 8 min read</p>
                 <button class="mode-toggle" onclick="myFunction()"></button>
             </div>
             <div id="progress-bar"></div>
@@ -35,6 +35,7 @@ image: /assets/img/immfly/img-immfly.png
                 <p class="case-study__paragraph">Immfly designs and builds in-flight entertainment and connected digital services for airlines such as British Airways, Iberia, LEVEL and Vueling. Its ground products extend that experience to the time before the flight, inside each airline's own website and booking.</p>
                 <h3 class="case-study__h3">Challenge</h3>
                 <p class="case-study__paragraph">On board, airlines don't know what passengers will want, so they load more food than they sell. That extra food means extra weight, extra fuel and a lot of waste, and passengers still miss out on the dish they wanted. LEVEL, a long-haul, low-cost airline from the IAG group, wanted to fix that while giving passengers a more personal flight.</p>
+                <p class="case-study__paragraph">Selling food before the flight was the answer. It also had to give passengers a better trip, bring the airline new income from snacks and drinks, and work as a platform that could scale to other airlines.</p>
                 <p class="case-study__paragraph">Buying food and drinks before boarding sounds simple, but it touches everything: who is travelling, which flight legs and meals are included in their fare, what can be ordered in advance and what's paid extra. All of it has to fit inside each airline's booking experience and brand.</p>
                 <h3 class="case-study__h3">My role</h3>
                 <p class="case-study__paragraph">I was involved from the very beginning, from ideation to user testing. It's a product with some of the most complex flows I've worked on.</p>
@@ -42,6 +43,15 @@ image: /assets/img/immfly/img-immfly.png
                 <div class="todo-note">
                     Complete the "at a glance" line: your timeline on the project, the team (PM, developers, airline stakeholders) and which other airlines use it today.
                 </div>
+
+                <p class="case-study__chapter">Research</p>
+                <h2 class="case-study__h2">Understanding how food gets on a plane</h2>
+                <p class="case-study__paragraph">Airline catering is a complex process, so we started by learning how it works. We interviewed stakeholders from the airlines, catering and logistics suppliers, and cabin crew.</p>
+                <p class="case-study__paragraph">Those interviews set the rules the product had to follow. Orders are made per flight, outbound and return. Every item has to be assigned to a route, a passenger and a service. A flight has two or three services depending on its length, like a light meal, a midflight snack and dinner, each with its own menu. Some passengers already have meals included in their fare, which they can customize. And orders close a few hours before take-off, so catering has time to load them.</p>
+                <h3 class="case-study__h3">Three kinds of passengers</h3>
+                <p class="case-study__paragraph">We also interviewed passengers about their trips, goals and needs, built journey maps and created three personas to guide the flows: a solo traveler, a father who manages the whole family's booking, and a young woman with celiac disease who needs an easy way to find gluten-free food.</p>
+                <h3 class="case-study__h3">Learning from food delivery apps</h3>
+                <p class="case-study__paragraph">We looked at how other airlines handled pre-orders, like Ryanair, Alaska Air and Finnair, but also at the products where people already buy food every day, like Uber Eats and Just Eat.</p>
 
                 <p class="case-study__chapter">Pre-Order</p>
                 <h2 class="case-study__h2">Choosing your meals before you fly</h2>
@@ -52,32 +62,118 @@ image: /assets/img/immfly/img-immfly.png
                     </picture>
                 </div>
                 <p class="caption">The pre-order platform skinned for LEVEL</p>
-                <h3 class="case-study__h3">One passenger, one flight, several meals</h3>
-                <p class="case-study__paragraph">On a long-haul flight, each passenger can have more than one meal, and some are already included in the fare. The side panel follows the flight from take-off to landing, showing each meal (dinner, breakfast) and what's still to choose. Each meal is built in short steps, like a main dish with two sides and then a beverage, and the running total stays visible at the bottom of the page.</p>
+                <h3 class="case-study__h3">Three flows, two key pieces</h3>
+                <p class="case-study__paragraph">With the personas and the catering rules in hand, we defined three main flows: customizing a meal already included in the fare, buying a meal from scratch, and buying for more than one passenger. To keep them simple, we found we needed two elements: a summary page and a selection helper.</p>
+                <h3 class="case-study__h3">The summary page: the checkpoint</h3>
+                <p class="case-study__paragraph">The summary page is where passengers control everything. They pick a flight at the top, see each passenger's services for that flight (light meal, midflight and dinner) and what's included in their fare, and go from there to personalize a meal or add snacks. The total and the checkout button stay at hand the whole time.</p>
+                <div class="img-wrapper screens screens--desktop">
+                    <picture>
+                        <img loading="lazy" decoding="async" src="../../assets/img/immfly/preorder-15.webp" alt="The LEVEL pre-order summary page: outbound and return flights at the top, and below, Florencia's three food services for the flight, with an included light meal and dinner to personalize">
+                    </picture>
+                </div>
+                <p class="caption">The summary page before ordering</p>
+                <div class="img-wrapper screens screens--desktop">
+                    <picture>
+                        <img loading="lazy" decoding="async" src="../../assets/img/immfly/preorder-24.webp" alt="The same summary page after ordering: the dinner card now lists the grilled chicken, a water and a KitKat, and the total shows 2,50€">
+                    </picture>
+                </div>
+                <p class="caption">The same page once the dinner is chosen and a snack added</p>
+                <h3 class="case-study__h3">Victor, the selection helper</h3>
+                <p class="case-study__paragraph">On a long-haul flight, each passenger can have several meals, and some are already included in the fare. The side panel follows the flight from take-off to landing, showing each service and what's still to choose, and fills up as the passenger picks. It guides the whole selection, so for lack of a better term, we called it Victor.</p>
+                <p class="case-study__paragraph">Each meal is built in short steps, like a main dish with two sides and then a beverage, and the running total stays visible below Victor.</p>
+                <div class="img-wrapper screens screens--desktop">
+                    <picture>
+                        <img loading="lazy" decoding="async" src="../../assets/img/immfly/preorder-16.webp" alt="Choosing Florencia's dinner: a grid of main dishes marked No extra charge, with Victor on the right showing her light meal, midflight and dinner">
+                    </picture>
+                </div>
+                <p class="caption">Step one of the included dinner: the main dish, with Victor on the right</p>
+                <div class="img-wrapper screens screens--desktop">
+                    <picture>
+                        <img loading="lazy" decoding="async" src="../../assets/img/immfly/preorder-17.webp" alt="A dish detail over the main dishes: grilled chicken, with two dropdowns to choose its sides">
+                    </picture>
+                </div>
+                <p class="caption">Each dish opens a detail to choose its sides</p>
+                <div class="img-wrapper screens screens--desktop">
+                    <picture>
+                        <img loading="lazy" decoding="async" src="../../assets/img/immfly/preorder-20.webp" alt="Florencia's dinner is looking good: the chosen grilled chicken and water, each with an edit button, and an option to add snacks or extra beverages">
+                    </picture>
+                </div>
+                <p class="caption">When the meal is complete, passengers can edit it or add extras</p>
                 <h3 class="case-study__h3">The same page for every kind of ticket</h3>
                 <p class="case-study__paragraph">The product knows which fare each passenger bought, and adapts to it. With a full-service ticket, passengers pick their included meal at no cost, and can upgrade it for a fee. With a basic ticket, everything is a paid extra. The catalog goes from comfort items like eye masks and earphones to hot drinks and complete menus, with up to 15 different dishes to choose from.</p>
-                <p class="case-study__paragraph">Making that difference clear was key: "included" and "paid" items had to be impossible to confuse, without making the basic fare feel like a worse experience.</p>
-                <div class="todo-note">
-                    Check the last paragraph: is that how you'd describe the included vs. paid challenge? Add the screen that shows it best.
+                <p class="case-study__paragraph">Making that difference clear was key: "included" and "paid" items had to be impossible to confuse, without making the basic fare feel like a worse experience. Each product shows "No extra charge" or its price, and extras like snacks carry a "Not included" tag in the steps and in Victor.</p>
+                <div class="img-wrapper screens screens--desktop">
+                    <picture>
+                        <img loading="lazy" decoding="async" src="../../assets/img/immfly/preorder-18.webp" alt="The beverage step: soft drinks and water marked No extra charge, next to beers that cost 1,00€">
+                    </picture>
                 </div>
+                <p class="caption">Included drinks and paid ones side by side</p>
+                <div class="img-wrapper screens screens--desktop">
+                    <picture>
+                        <img loading="lazy" decoding="async" src="../../assets/img/immfly/preorder-21.webp" alt="The snacks step, tagged Not included: chocolate bars, lattes and croissants with their prices">
+                    </picture>
+                </div>
+                <p class="caption">Snacks and extra beverages are always paid extras</p>
+                <div class="img-wrapper screens screens--desktop">
+                    <picture>
+                        <img loading="lazy" decoding="async" src="../../assets/img/immfly/preorder-22.webp" alt="A snack detail with a quantity selector, over the snacks step">
+                    </picture>
+                </div>
+                <p class="caption">Paid extras can be ordered in any quantity</p>
+                <h3 class="case-study__h3">Checkout</h3>
+                <p class="case-study__paragraph">The order summary groups everything by flight and separates the included items from the paid ones, so passengers can review the order before paying. Payment and confirmation follow, and the confirmation reminds passengers they can still add products to their flight until a few hours before take-off.</p>
+                <div class="img-wrapper screens screens--desktop">
+                    <picture>
+                        <img loading="lazy" decoding="async" src="../../assets/img/immfly/preorder-25.webp" alt="The order summary: the outbound flight with its included bundle items and a KitKat for 2,50€, the return flight with no items, and the total">
+                    </picture>
+                </div>
+                <p class="caption">The order summary, flight by flight</p>
+                <div class="img-wrapper screens screens--desktop">
+                    <picture>
+                        <img loading="lazy" decoding="async" src="../../assets/img/immfly/preorder-27.webp" alt="The payment form with the card details filled in and a preview of the card">
+                    </picture>
+                </div>
+                <p class="caption">Payment</p>
+                <div class="img-wrapper screens screens--desktop">
+                    <picture>
+                        <img loading="lazy" decoding="async" src="../../assets/img/immfly/preorder-28.webp" alt="The confirmation: order #298654 has been confirmed, with a reminder that more products can be added until 6 hours before take-off">
+                    </picture>
+                </div>
+                <p class="caption">The confirmation</p>
                 <div class="todo-note">
-                    This is the heart of the case. Add 2–3 more images and explain the hardest flows:
+                    Still to cover, if you have them:
                     <ul>
-                        <li>Booking with several passengers and several flight legs: how do you switch between them?</li>
-                        <li>Included meals vs. paid extras: how is that made clear?</li>
-                        <li>Changes and cancellations after ordering, deadlines before departure</li>
+                        <li>Booking with several passengers: how do you switch between them?</li>
+                        <li>Changes and cancellations after ordering</li>
                         <li>The mobile version</li>
                     </ul>
                 </div>
-                <h3 class="case-study__h3">Testing with real passengers</h3>
+                <h3 class="case-study__h3">Design, test, adjust, test again</h3>
+                <p class="case-study__paragraph">We worked in an iterative, incremental way: wireframes and prototypes, tests with users, feedback, adjustments and new tests. We validated every idea with users, but also with developers and the airline's stakeholders, to know how viable it was and how much work it would take. Every group was a source of valuable feedback, not just the users.</p>
+                <p class="case-study__paragraph">Once the flows were validated, we added the visual layer and built the components, with a few more rounds of design and testing. We worked alongside the airline to keep the product consistent with its brand.</p>
+                <p class="case-study__paragraph">The developers were involved early and in many of these steps, so they knew the platform's design and behaviour well before building it. During development we stayed close to them, preparing assets and documents and talking a lot, so the final product would match the designs as closely as possible.</p>
                 <div class="todo-note">
-                    Describe the user tests: who you tested with, what tasks, the main findings, and what you changed because of them.
-                    Show one change with the before/after component: copy the <code>figure.compare</code> block from the Nextbus case and swap in your two images (same size works best).
+                    Add one or two concrete test findings and what you changed because of them. Show one change with the before/after component if you have the old screen.
                 </div>
                 <h3 class="case-study__h3">One product, many airlines</h3>
-                <p class="case-study__paragraph">The platform is white-label: the same flows are skinned for each airline's brand, like LEVEL here.</p>
+                <p class="case-study__paragraph">The platform is white-label: the same flows are skinned for each airline's brand. Here is the catalog for LEVEL and for Iberia, with each airline's colors, typography and menu.</p>
+                <figure class="compare" data-compare>
+                    <div class="compare__box img-wrapper__no-padding">
+                        <div class="compare__bar">
+                            <div class="compare__toggle" role="group" aria-label="Show airline">
+                                <button type="button" class="compare__btn" aria-pressed="true"><span data-label="LEVEL">LEVEL</span></button>
+                                <button type="button" class="compare__btn" aria-pressed="false"><span data-label="Iberia">Iberia</span></button>
+                            </div>
+                        </div>
+                        <div class="compare__frame">
+                            <img loading="lazy" decoding="async" src="../../assets/img/immfly/preorder-16.webp" alt="The catalog skinned for LEVEL: main dishes in a white and green layout, with Victor on the right">
+                            <img loading="lazy" decoding="async" src="../../assets/img/immfly/preorder-iberia.webp" alt="The catalog skinned for Iberia: a red header, Meals and Snacks tabs, category filters and poke menus at 10,00€, with the passenger's order on the right">
+                        </div>
+                    </div>
+                    <figcaption class="caption">The catalog for LEVEL and for Iberia. Click the image or the buttons to switch airlines.</figcaption>
+                </figure>
                 <div class="todo-note">
-                    Show the same screen for two airlines side by side, and explain what can change per airline (colors, typography, rules, catalog) and what stays fixed.
+                    Explain what can change per airline (colors, typography, rules, catalog, layout like Iberia's tabs and filters) and what stays fixed.
                 </div>
 
                 <p class="case-study__chapter">Booking integration</p>
@@ -95,6 +191,11 @@ image: /assets/img/immfly/img-immfly.png
                 <p class="case-study__chapter">Results</p>
                 <h2 class="case-study__h2">What changed for passengers and airlines</h2>
                 <p class="case-study__paragraph">Passengers liked ordering ahead: they used Pre-Order an average of six days before their flight, and those who did were noticeably happier with their flight. For LEVEL, it meant more revenue and less food thrown away, and with less weight on board, less fuel.</p>
+                <h3 class="case-study__h3">Reacting to data</h3>
+                <p class="case-study__paragraph">The platform launched at the end of 2021 with a limited roll-out. After a month, the data showed a problem: many orders were abandoned, and some passengers were expecting orders they had never actually placed.</p>
+                <div class="todo-note">
+                    Explain what the culprit was and what you changed to fix it (the slides stop at "After some research we got to the culprit..."). A before/after of that screen would fit here.
+                </div>
                 <div class="stats">
                     <div><strong>+25%</strong><span>in-flight revenue</span></div>
                     <div><strong>−20%</strong><span>food waste on board</span></div>
@@ -104,6 +205,13 @@ image: /assets/img/immfly/img-immfly.png
                 <p class="caption">LEVEL's results with Pre-Order</p>
                 <div class="todo-note">
                     Optional: add a design-specific result next to the business ones, like a task success rate from your tests or a drop in support questions about orders.
+                </div>
+
+                <p class="case-study__chapter">Learnings</p>
+                <h2 class="case-study__h2">What I'd change if I started over</h2>
+                <p class="case-study__paragraph">If I could start this project again, I'd keep the client less involved in design decisions, test even more, and iterate faster.</p>
+                <div class="todo-note">
+                    Add a sentence or two on why for each one.
                 </div>
 
                 <div class="case-study__navigator">
