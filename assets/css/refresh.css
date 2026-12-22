@@ -115,6 +115,12 @@
 .site-header {
     clip-path: inset(0 round 999px);
 }
+/* While pages cross-fade, Chrome draws the header's blur as a plain rectangle (ignoring the
+   rounded clip): drop the blur for that half second. It comes back as soon as the fade ends. */
+:active-view-transition .site-header {
+    -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+}
 .site-header {
     position: fixed;
     z-index: 90;
@@ -271,22 +277,29 @@ html {
         height: 48px;
         padding: 0 10px 0 24px;
         border-radius: 999px;
-        transition: padding .45s var(--ease-out);
+        transition: padding .4s var(--ease-out) .1s;
     }
     /* The toggle folds away on pages without it: the pill narrows instead of jumping */
+    /* Appearing: the gap opens first, then the icon fades and grows in */
     .site-header__mode {
         width: 36px;
         margin-left: 16px;
-        transition: width .45s var(--ease-out), margin .45s var(--ease-out), opacity .25s ease;
+        transition: width .4s var(--ease-out), margin .4s var(--ease-out),
+                    opacity .2s ease .25s, transform .25s var(--ease-out) .25s;
     }
     .site-header.is-plain {
         padding-right: 24px;
     }
+    /* Disappearing: the icon fades and shrinks first, then the gap closes.
+       (Closing the gap with the icon still visible cropped it into a grey bar.) */
     .site-header.is-plain .site-header__mode {
         width: 0;
         margin-left: 0;
         opacity: 0;
+        transform: scale(.4);
         pointer-events: none;
+        transition: opacity .12s ease, transform .15s ease,
+                    width .4s var(--ease-out) .1s, margin .4s var(--ease-out) .1s;
     }
     .site-header.is-static,
     .site-header.is-static .site-header__mode {
