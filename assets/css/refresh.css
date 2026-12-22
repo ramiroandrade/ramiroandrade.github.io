@@ -1246,6 +1246,25 @@ main:has(#about-me) ~ .site-footer {
         padding: 56px;
     }
 }
+/* Desktop screenshots instead of phone screens: stacked on mobile, side by side on desktop */
+.screens--desktop {
+    flex-direction: column;
+    align-items: center;
+}
+.screens--desktop picture {
+    flex: none;
+    width: 100%;
+    max-width: 440px;
+}
+@media (min-width: 768px) {
+    .screens--desktop {
+        flex-direction: row;
+        gap: 32px;
+    }
+    .screens--desktop picture {
+        flex: 1 1 0;
+    }
+}
 
 /* A single app screen, square corners (plain screenshot, not a device mockup).
    Used by the banking prototype and loan story. */
