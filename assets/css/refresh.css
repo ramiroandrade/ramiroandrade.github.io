@@ -499,10 +499,21 @@ html {
     align-items: center;
     justify-content: center;
 }
+.card.immfly.ground .project__img picture {
+    width: 100%;
+    height: 100%;
+}
 .card.immfly.ground .project__img img {
     width: 100%;
     height: 100%;
     object-fit: contain;
+}
+@media screen and (max-width: 767px) {
+    /* The laptop bleeds off the image's right and bottom edges: keep its top-left corner in view */
+    .card.immfly.ground .project__img img {
+        object-fit: cover;
+        object-position: left top;
+    }
 }
 /* Case heroes that match their Work card: Seatback in the card's blue (#243E8F),
    Ground in Immfly's pink (#E12B56), with the same multi-colour mesh as the other heroes */
