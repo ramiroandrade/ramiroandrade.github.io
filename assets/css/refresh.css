@@ -2000,11 +2000,13 @@ main:has(#about-me) ~ .site-footer {
     animation: none;
 }
 
-/* Project card image <-> case-study cover: the box morphs, the image hands over quickly */
+/* Project card image <-> case-study cover: the box morphs, the image hands over quickly.
+   Every case card gets one: a unique name shared by its card box and its hero <picture> */
 .card.gubuy .project__img,  #hero-case-study.gubuy picture  { view-transition-name: project-gubuy; }
 .card.dgi .project__img,    #hero-case-study.dgi picture    { view-transition-name: project-dgi; }
 .card.devoto .project__img, #hero-case-study.devoto picture { view-transition-name: project-devoto; }
 .card.emochi .project__img, #hero-case-study.emochi picture { view-transition-name: project-emochi; }
+.card.immfly.ground .project__img, #hero-case-study.immfly.ground picture { view-transition-name: project-immfly-ground; }
 /* Playground tiles <-> their page cover (Emochi uses the case-study hero).
    The name goes on the tile's clipped image box, not the <img>: a named element is drawn on its own
    layer during the transition, so an <img> would spill outside the tile until it ends. */
