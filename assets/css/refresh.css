@@ -638,7 +638,7 @@ html {
     font-size: 2.2rem;
     line-height: 1.05;
     letter-spacing: -1px;
-    text-wrap: balance;
+    text-wrap: pretty;   /* only avoids a lone last word */
     color: inherit;
 }
 .case-hero p {
@@ -716,13 +716,14 @@ html {
     .case-hero h1 {
         font-size: 3.5rem;
         letter-spacing: -2px;
+        /* May run past the text column, up to the cover's right edge, so most titles fit on one line */
+        margin-right: calc(-1 * clamp(0px, (100vw - 780px) / 2, 160px));
     }
     .case-hero p {
         font-size: 1.2rem;
     }
     .facts {
         grid-template-columns: repeat(4, 1fr);
-        margin-top: 40px;
         padding-top: 24px;
     }
     .shot__cover {
