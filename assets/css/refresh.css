@@ -492,12 +492,6 @@ html {
     max-width: 100%;
     max-height: 720px;
 }
-/* Emochi's cover: the phone mockup (transparent) on Emochi's gradient (styles.css), same box as the other Playground covers */
-.shot__cover.emochi {
-    aspect-ratio: 2120 / 1400;
-    object-fit: contain;
-    padding: 3% 6%;
-}
 /* Card category label ("Ground products", "Design system"...): one neutral grey pill on every card,
    so it doesn't fight each card's own gradient */
 .project__role span {
@@ -539,7 +533,7 @@ html {
 }
 /* Case heroes that match their Work card: Seatback in the card's blue (#243E8F),
    Ground in Immfly's pink (#E12B56), with the same multi-colour mesh as the other heroes */
-#hero-case-study.immfly.seatback {
+.case-hero.immfly.seatback {
     background-color: #131313;
     background-image:
     radial-gradient(at 88% 12%, hsla(222, 60%, 48%, 1) 0, transparent 55%),
@@ -547,13 +541,140 @@ html {
     radial-gradient(at 86% 86%, hsla(244, 50%, 30%, 1) 0, transparent 78%),
     radial-gradient(at 0% 96%, hsla(196, 62%, 46%, 1) 0, transparent 68%);
 }
-#hero-case-study.immfly.ground {
+.case-hero.immfly.ground {
     background-color: #131313;
     background-image:
     radial-gradient(at 88% 12%, hsla(345, 75%, 53%, 1) 0, transparent 55%),
     radial-gradient(at 28% 28%, hsla(328, 55%, 40%, 1) 0, transparent 60%),
     radial-gradient(at 86% 86%, hsla(8, 80%, 56%, 1) 0, transparent 78%),
     radial-gradient(at 0% 96%, hsla(352, 50%, 32%, 1) 0, transparent 68%);
+}
+
+/* Case hero, shared by the Work cases and the Playground pages: client label, title, text and an
+   optional facts strip on a band, then a large cover that overlaps the band and the page.
+   Playground bands are grey. Work cases add .case-hero--work plus their own class for the gradient.
+   Markup: section.case-hero > .wrapper > span.client + h1 + p (+ dl.facts), then the cover:
+   <picture><img class="shot__cover ..."></picture> (or .game-stage on the Art Crush page) */
+.case-hero {
+    --overlap: 120px;
+    padding: 110px 0 calc(var(--overlap) + 40px);
+    background-color: #F2F2F2;
+}
+.dark-mode .case-hero:not(.case-hero--work) {
+    background-color: #1C1C1C;
+    color: #E3E3E3;
+}
+.case-hero--work {
+    color: #FFF;
+}
+.case-hero .wrapper {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+.case-hero .client {
+    display: block;
+    margin-bottom: 8px;
+    font-family: var(--font);
+    font-weight: 300;
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+.case-hero h1 {
+    margin-bottom: 24px;
+    font-family: var(--font);
+    font-weight: 300;
+    font-size: 2.2rem;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    text-wrap: balance;
+    color: inherit;
+}
+.case-hero p {
+    max-width: 640px;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: inherit;
+}
+/* Facts strip under the hero text, as wide as the text block: 2 x 2 on mobile, 4 in a row on desktop.
+   Markup: <dl class="facts"><div><dt>Role</dt><dd>...</dd></div> x 4</dl> */
+.facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 24px;
+    margin: 32px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, .35);
+}
+.case-hero:not(.case-hero--work) .facts { border-color: rgba(128, 128, 128, .4); }
+.facts dt {
+    margin-bottom: 4px;
+    font-size: .875rem;
+    line-height: 1.4;
+}
+.facts dd {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+.shot__cover {
+    display: block;
+    width: calc(100% - 40px);
+    max-width: 1060px;
+    height: auto;
+    margin: -120px auto 60px;
+    border-radius: 6px;
+}
+.case-hero--work + picture .shot__cover {
+    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .5);
+}
+/* Covers made from a cut-out image (transparent background): it fills a box in the case's colour.
+   --focus is the side the image bleeds off, so its cropped edge always meets the box's edge */
+.shot__cover--art {
+    aspect-ratio: 1060 / 660;
+    object-fit: cover;
+    object-position: var(--focus, center bottom);
+    background: linear-gradient(120deg, #131313 10%, var(--tint) 100%);
+}
+.shot__cover--art.gubuy    { --tint: #71369F; --focus: left top; }
+.shot__cover--art.devoto   { --tint: #8B3248; object-fit: contain; padding-top: 5%; }
+.shot__cover--art.dgi      { --tint: #409376; --focus: left top; }
+.shot__cover--art.nextbus  { --tint: #2E7D5B; padding-top: 4%; }
+.shot__cover--art.onboard  { --tint: #F07A2E; }
+.shot__cover--art.seatback { --tint: #243E8F; --focus: right bottom; }
+/* Emochi: the whole phone, on Emochi's own gradient (styles.css) */
+.shot__cover.emochi {
+    aspect-ratio: 2120 / 1400;
+    object-fit: contain;
+    padding: 3% 6%;
+}
+@media screen and (min-width: 768px) {
+    .case-hero {
+        --overlap: 280px;
+        padding: 150px 0 calc(var(--overlap) + 64px);
+    }
+    .case-hero .client {
+        margin-bottom: 15px;
+        font-size: 1.4rem;
+    }
+    .case-hero h1 {
+        font-size: 3.5rem;
+        letter-spacing: -2px;
+    }
+    .case-hero p {
+        font-size: 1.2rem;
+    }
+    .facts {
+        grid-template-columns: repeat(4, 1fr);
+        margin-top: 40px;
+        padding-top: 24px;
+    }
+    .shot__cover {
+        margin: -280px auto 80px;
+        border-radius: 16px;
+    }
 }
 
 /* Playground page: entries use the Work list and card layout (the home page keeps the bento grid),
@@ -864,7 +985,7 @@ a.next-project {
 /* Art Crush page: in place of the cover image, a stage with the game in a phone (left)
    and how to play + buttons (right). Stacks on mobile, where the phone shows the start screen. */
 .game-stage {
-    max-width: 90%;
+    width: calc(100% - 40px);
     margin: -120px auto 60px;
     padding: 40px 24px;
     border-radius: 6px;
@@ -1277,9 +1398,6 @@ main:has(#about-me) ~ .site-footer {
     align-items: flex-start;
     gap: 16px;
     padding: 32px 20px;
-}
-#shot-post .wrapper {
-    margin-top: 40px;
 }
 
 /* UI shot pages set .img-wrapper to a light grey with an ID selector, which beats the
@@ -2023,12 +2141,14 @@ main:has(#about-me) ~ .site-footer {
 }
 
 /* Project card image <-> case-study cover: the box morphs, the image hands over quickly.
-   Every case card gets one: a unique name shared by its card box and its hero <picture> */
-.card.gubuy .project__img,  #hero-case-study.gubuy picture  { view-transition-name: project-gubuy; }
-.card.dgi .project__img,    #hero-case-study.dgi picture    { view-transition-name: project-dgi; }
-.card.devoto .project__img, #hero-case-study.devoto picture { view-transition-name: project-devoto; }
+   Every case card gets one: a unique name shared by its card box and its cover image */
+.card.gubuy .project__img,  .shot__cover.vt-gubuy { view-transition-name: project-gubuy; }
+.card.dgi .project__img,    .shot__cover.vt-dgi { view-transition-name: project-dgi; }
+.card.devoto .project__img, .shot__cover.vt-devoto { view-transition-name: project-devoto; }
 .card.emochi .project__img, .shot__cover.vt-emochi { view-transition-name: project-emochi; }
-.card.immfly.ground .project__img, #hero-case-study.immfly.ground picture { view-transition-name: project-immfly-ground; }
+.card.nextbus .project__img, .shot__cover.vt-nextbus { view-transition-name: project-nextbus; }
+.card.immfly.onboard .project__img, .shot__cover.vt-immfly-onboard { view-transition-name: project-immfly-onboard; }
+.card.immfly.ground .project__img, .shot__cover.vt-immfly-ground { view-transition-name: project-immfly-ground; }
 /* Playground tiles <-> their page cover.
    The name goes on the tile's clipped image box, not the <img>: a named element is drawn on its own
    layer during the transition, so an <img> would spill outside the tile until it ends. */
@@ -2037,7 +2157,6 @@ main:has(#about-me) ~ .site-footer {
 .grid-item.vt-banking .tile__media,    .shot__cover.vt-banking          { view-transition-name: shot-banking; }
 .grid-item.vt-art-crush .tile__media, .game-stage.vt-art-crush      { view-transition-name: shot-art-crush; }
 .card .project__img,
-#hero-case-study picture,
 .tile__media,
 .shot__cover,
 .game-stage {
