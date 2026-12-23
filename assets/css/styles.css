@@ -1,6 +1,7 @@
 /* Portfolio v2.0 */
 :root {
     --font: 'Satoshi', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --body-weight: 350;   /* Open Sans body text: between Light (300) and Regular (400); needs the variable font from head.html */
 }
 /* Normalize */
 * {
@@ -40,7 +41,7 @@ ol li {
 p {
     margin-top: 0;
     line-height: 2rem;
-    font-weight: 300;
+    font-weight: var(--body-weight);
     color: #333;
 }
 p.destacado {
@@ -329,7 +330,7 @@ opacity: .8;
 }
 .project__role span {
     font-family: 'Open Sans', sans-serif;
-    font-weight: 300;
+    font-weight: var(--body-weight);
     font-size: 1rem;
     display: inline-block;
     color: #6C9DFF;
@@ -347,7 +348,7 @@ opacity: .8;
 .project__description {
     line-height: 1.6rem;
     margin-bottom: 0;
-    font-weight: 300;
+    font-weight: var(--body-weight);
     font-size: 18px;
 }
 .project__img {
@@ -464,7 +465,7 @@ opacity: .8;
 #mini-about p {
     max-width: 600px;
     text-align: left;
-    font-weight: 300;
+    font-weight: var(--body-weight);
     font-size: 1.125rem;
     margin-bottom: 0;
 }
@@ -483,7 +484,7 @@ opacity: .8;
 }
 #contact p {
     font-size: 1.25rem;
-    font-weight: 300;
+    font-weight: var(--body-weight);
     line-height: 2.5rem;
     margin-bottom: 40px;
 }
@@ -576,7 +577,7 @@ opacity: .8;
 .about__list li span {
     display: block;
     width: 100%;
-    font-weight: 300;
+    font-weight: var(--body-weight);
     font-size: 1.125rem;
 }
 /* Post */
@@ -915,7 +916,7 @@ opacity: .8;
 .case-study__quote p{
     font-style: italic;
     font-size: 1.2rem!important;
-    font-weight: 300;
+    font-weight: var(--body-weight);
 }
 .case-study__special, .case-study__special > div {
     display: -webkit-box;
@@ -959,7 +960,7 @@ opacity: .8;
     font-family: 'Open Sans', sans-serif;
     font-size: 1.125rem;
     line-height: 2rem;
-    font-weight: 300;
+    font-weight: var(--body-weight);
 }
 .case-study__shots {
     overflow: hidden;
