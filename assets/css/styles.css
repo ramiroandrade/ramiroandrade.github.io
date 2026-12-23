@@ -658,8 +658,14 @@ opacity: .8;
     radial-gradient(at 80% 50%, hsla(24,88%,69%,1) 0, transparent 50%),  
     radial-gradient(at 0% 100%, hsla(335,26%,34%,1) 0, transparent 85%);
 }
+/* The card's purple (#71369F), as the same kind of mesh as the other heroes */
 #hero-case-study.gubuy {
-    background: radial-gradient(50% 50% at 50% 50%, #245992 0%, rgba(36, 89, 146, 0.58) 100%) #131313;
+    background-color: #131313;
+    background-image:
+    radial-gradient(at 88% 12%, hsla(274, 49%, 42%, 1) 0, transparent 55%),
+    radial-gradient(at 28% 28%, hsla(262, 42%, 32%, 1) 0, transparent 60%),
+    radial-gradient(at 86% 86%, hsla(286, 45%, 36%, 1) 0, transparent 78%),
+    radial-gradient(at 0% 96%, hsla(274, 49%, 42%, 1) 0, transparent 68%);
 }
 #hero-case-study .wrapper {
     margin: 0 auto 32px auto;
