@@ -43,7 +43,7 @@
     img.alt = `${w.title}, ${w.artist}`;
     if (img.complete) img.classList.add("is-loaded");
 
-    $("art-type").textContent = w.type;
+    $("art-technique").textContent = w.technique;
     $("art-title").textContent = w.title;
     $("art-artist").textContent = w.artist;
     $("art-date").textContent = w.date;

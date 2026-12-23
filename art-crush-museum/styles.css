@@ -152,7 +152,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
   align-self: end;
 }
-.label__type {
+.label__technique {
   margin: 0 0 10px;
   font-size: 12px;
   font-weight: 600;
@@ -221,7 +221,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .label { padding: 16px 18px; }
   .label__title { font-size: 19px; margin-bottom: 6px; }
   .label__artist, .label__date { font-size: 15px; }
-  .label__type { margin-bottom: 6px; }
+  .label__technique { margin-bottom: 6px; }
   .nav {
     top: auto;
     bottom: calc(max(16px, env(safe-area-inset-bottom)) + 12px);
