@@ -1,0 +1,106 @@
+    <script>
+        // The floating menu reads what is behind it and switches between white and dark text:
+        // data-tone="dark" (dark behind, white text) or "light" (light behind, dark text). Colours in refresh.css.
+        // Behind it can be an image or video (its real pixels are sampled), a gradient or a plain colour.
+        (function () {
+            var parts = [].slice.call(document.querySelectorAll('.site-header, .menu__wrapper .menu'));
+            var small = new Map();   // image -> tiny copy of its pixels, made once
+
+            function luminance(r, g, b) {
+                var c = [r, g, b].map(function (v) {
+                    v /= 255;
+                    return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4);
+                });
+                return .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
+            }
+            function pixels(el) {
+                var video = el.tagName === 'VIDEO';
+                var w = video ? el.videoWidth : el.naturalWidth, h = video ? el.videoHeight : el.naturalHeight;
+                if (!w || !h || (video ? el.readyState < 2 : !el.complete)) return null;
+                var key = el.currentSrc;
+                var hit = small.get(el);
+                if (hit && hit.key === key) return hit;
+                var cw = 64, ch = Math.max(1, Math.round(64 * h / w)), data = null;
+                try {
+                    var c = document.createElement('canvas');
+                    c.width = cw; c.height = ch;
+                    var x = c.getContext('2d', { willReadFrequently: true });
+                    x.drawImage(el, 0, 0, cw, ch);
+                    data = x.getImageData(0, 0, cw, ch).data;
+                } catch (e) {}
+                hit = { key: key, w: w, h: h, cw: cw, ch: ch, data: data };
+                small.set(el, hit);
+                return hit;
+            }
+            // Brightness of an image at a point of the screen, or null where it is transparent or empty
+            function imageAt(el, style, px, py) {
+                var p = pixels(el);
+                if (!p || !p.data) return null;
+                var box = el.getBoundingClientRect();
+                var l = parseFloat(style.paddingLeft), t = parseFloat(style.paddingTop);
+                var bw = box.width - l - parseFloat(style.paddingRight), bh = box.height - t - parseFloat(style.paddingBottom);
+                var sx = bw / p.w, sy = bh / p.h;
+                if (style.objectFit === 'cover') sx = sy = Math.max(sx, sy);
+                if (style.objectFit === 'contain') sx = sy = Math.min(sx, sy);
+                var pos = style.objectPosition.split(' ').map(function (v) { return v.indexOf('%') > 0 ? parseFloat(v) / 100 : .5; });
+                var u = (px - box.left - l - (bw - p.w * sx) * pos[0]) / (p.w * sx);
+                var v = (py - box.top - t - (bh - p.h * sy) * pos[1]) / (p.h * sy);
+                if (u < 0 || u >= 1 || v < 0 || v >= 1) return null;
+                var i = (Math.floor(v * p.ch) * p.cw + Math.floor(u * p.cw)) * 4;
+                return p.data[i + 3] < 128 ? null : luminance(p.data[i], p.data[i + 1], p.data[i + 2]);
+            }
+            function colours(text) {
+                return (text.match(/rgba?\([^)]+\)/g) || []).map(function (c) {
+                    return c.match(/[\d.]+/g).map(Number);
+                }).filter(function (c) { return c.length < 4 || c[3] > .5; });
+            }
+            function behind(px, py) {
+                var stack = document.elementsFromPoint(px, py);
+                for (var n = 0; n < stack.length; n++) {
+                    var el = stack[n];
+                    if (el.closest('.site-header, .menu__wrapper, .case-study__header')) continue;
+                    if (el.matches('.case-hero--work')) return 0;   // its text is always white: match it
+                    var style = getComputedStyle(el);
+                    if (el.tagName === 'IMG' || el.tagName === 'VIDEO') {
+                        var value = imageAt(el, style, px, py);
+                        if (value !== null) return value;
+                    }
+                    var found = colours(style.backgroundImage);
+                    if (!found.length) found = colours(style.backgroundColor);
+                    if (found.length) {
+                        return found.reduce(function (sum, c) { return sum + luminance(c[0], c[1], c[2]); }, 0) / found.length;
+                    }
+                }
+                return document.body.classList.contains('dark-mode') ? 0 : 1;
+            }
+            function update() {
+                parts.forEach(function (part) {
+                    var r = part.getBoundingClientRect();
+                    if (!r.width) return;
+                    var sum = 0, points = r.width > 100 ? 7 : 3;
+                    for (var i = 0; i < points; i++) sum += behind(r.left + r.width * (i + .5) / points, r.top + r.height / 2);
+                    var value = sum / points;
+                    // The gap between both limits stops it flickering on in-between backgrounds
+                    var tone = part.dataset.tone;
+                    if (value > .34) tone = 'light';
+                    else if (value < .27 || !tone) tone = 'dark';
+                    if (part.dataset.tone !== tone) part.dataset.tone = tone;
+                });
+            }
+            var waiting = false;
+            function queue() {
+                if (waiting) return;
+                waiting = true;
+                requestAnimationFrame(function () { waiting = false; update(); });
+            }
+            window.addEventListener('scroll', queue, { passive: true });
+            window.addEventListener('resize', queue);
+            window.addEventListener('load', queue);
+            document.addEventListener('load', queue, true);   // lazy images as they arrive
+            document.body.addEventListener('transitionend', function (e) {   // the light/dark fade has ended
+                if (e.target === document.body) queue();
+            });
+            new MutationObserver(queue).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+            update();
+        })();
+    </script>

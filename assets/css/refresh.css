@@ -177,6 +177,48 @@
     background-image: url(../img/light.svg);
 }
 
+/* Text colour by what's behind the menu, not by the page's theme (data-tone is set by
+   _includes/scripts/header-tone.html; without it the theme colours above apply) */
+.site-header {
+    transition: background-color .25s ease, border-color .25s ease;
+}
+.site-header[data-tone="light"],
+.menu__wrapper .menu[data-tone="light"] {
+    --tone: #131313;
+    background-color: rgba(255, 255, 255, .45);
+    border-color: rgba(0, 0, 0, .1);
+}
+.site-header[data-tone="dark"],
+.menu__wrapper .menu[data-tone="dark"] {
+    --tone: #fff;
+    background-color: rgba(255, 255, 255, .04);
+    border-color: rgba(255, 255, 255, .12);
+}
+body .site-header[data-tone] .site-header__nav a {
+    color: var(--tone);
+}
+body .site-header[data-tone] .site-header__indicator,
+body .menu__wrapper .menu[data-tone] .hamburger,
+body .menu__wrapper .menu[data-tone] .hamburger:before,
+body .menu__wrapper .menu[data-tone] .hamburger:after {
+    background: var(--tone);
+}
+/* The sun and moon icons are drawn for one theme each: as a mask they take the menu's colour */
+.site-header[data-tone] .site-header__mode {
+    background: var(--tone);
+    -webkit-mask: url(../img/dark.svg) center / 20px no-repeat;
+            mask: url(../img/dark.svg) center / 20px no-repeat;
+}
+.dark-mode .site-header[data-tone] .site-header__mode {
+    -webkit-mask-image: url(../img/light.svg);
+            mask-image: url(../img/light.svg);
+}
+/* The open mobile menu is always dark */
+body.menu-open .menu__wrapper .menu {
+    --tone: #fff;
+    background-color: #131313;
+}
+
 /* Mobile: round floating hamburger button, top left, same glass as the toggle */
 .menu__wrapper .menu,
 .menu__wrapper .menu.case-study {
@@ -277,7 +319,7 @@ html {
         height: 48px;
         padding: 0 10px 0 24px;
         border-radius: 999px;
-        transition: padding .4s var(--ease-out) .1s;
+        transition: padding .4s var(--ease-out) .1s, background-color .25s ease, border-color .25s ease;
     }
     /* The toggle folds away on pages without it: the pill narrows instead of jumping */
     /* Appearing: the gap opens first, then the icon fades and grows in */
@@ -541,6 +583,15 @@ html {
     radial-gradient(at 86% 86%, hsla(244, 50%, 30%, 1) 0, transparent 78%),
     radial-gradient(at 0% 96%, hsla(196, 62%, 46%, 1) 0, transparent 68%);
 }
+/* Onboard: the card's orange (#F07A2E) stays top right; it's deeper behind the text, so white reads well on it */
+.case-hero.immfly.onboard {
+    background-color: #131313;
+    background-image:
+    radial-gradient(at 92% 8%, hsla(24, 87%, 50%, 1) 0, transparent 45%),
+    radial-gradient(at 28% 28%, hsla(20, 85%, 37%, 1) 0, transparent 70%),
+    radial-gradient(at 86% 86%, hsla(16, 80%, 38%, 1) 0, transparent 78%),
+    radial-gradient(at 0% 96%, hsla(350, 50%, 28%, 1) 0, transparent 68%);
+}
 .case-hero.immfly.ground {
     background-color: #131313;
     background-image:
@@ -598,7 +649,8 @@ html {
     color: inherit;
 }
 /* Facts strip under the hero text, as wide as the text block: 2 x 2 on mobile, 4 in a row on desktop.
-   Markup: <dl class="facts"><div><dt>Role</dt><dd>...</dd></div> x 4</dl> */
+   Markup: <dl class="facts"><div><dt>Role</dt><dd>...</dd></div> x 4</dl>
+   The four: Role, Tasks, Duration, Key figure (any strong number, a result or not) */
 .facts {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -609,9 +661,11 @@ html {
 }
 .case-hero:not(.case-hero--work) .facts { border-color: rgba(128, 128, 128, .4); }
 .facts dt {
-    margin-bottom: 4px;
-    font-size: .875rem;
+    margin-bottom: 6px;
+    font-size: .75rem;
     line-height: 1.4;
+    letter-spacing: .06em;
+    text-transform: uppercase;
 }
 .facts dd {
     margin: 0;
