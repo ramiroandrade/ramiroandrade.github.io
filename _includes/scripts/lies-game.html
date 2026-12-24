@@ -1,0 +1,202 @@
+    <script>
+        // Spot the lie (About page): pick one option per card, then reveal which one is made up.
+        // All three right: blue screen > "Just kidding" > initials > Hall of Fame (list in _data/hall_of_fame.yml).
+        // The visitor's own initials are kept on their device only; nothing is sent anywhere.
+        // To test it again from zero, open /about/?lies=reset
+        (function () {
+            var games = [].slice.call(document.querySelectorAll('.ttal'));
+            var end = document.querySelector('.lies-end');
+            var endText = end.querySelector('.lies-end__text');
+            var endButton = end.querySelector('.lies-end__button');
+            var dialog = document.querySelector('.lies');
+            var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var KEY = 'lies';
+
+            function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+            function save(change) {
+                Object.assign(saved, change);
+                try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+            }
+            if (/[?&]lies=reset/.test(location.search)) { try { localStorage.removeItem(KEY); } catch (e) {} }
+            var saved = load();   // { missed: true } after a wrong round, { name, date } once in the Hall of Fame
+
+            /* ---- The three cards ---- */
+            var svg = '<svg class="ttal__result-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/>';
+            var icons = {
+                right: svg + '<path d="M8 12.4l2.7 2.7L16.2 9.4"/></svg>',
+                wrong: svg + '<path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>'
+            };
+            var answered = 0, score = 0;
+            games.forEach(function (game) {
+                var options = [].slice.call(game.querySelectorAll('.ttal__option'));
+                options.forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        if (game.classList.contains('is-revealed')) return;
+                        game.classList.add('is-revealed');
+                        options.forEach(function (o) {
+                            var lie = o.hasAttribute('data-lie');
+                            o.disabled = true;
+                            o.classList.add(lie ? 'is-lie' : 'is-true');
+                            o.setAttribute('aria-label', o.textContent + (lie ? ': made up' : ': true'));
+                        });
+                        btn.classList.add('is-picked');
+                        var right = btn.hasAttribute('data-lie');
+                        var result = game.querySelector('.ttal__result');
+                        result.innerHTML = (right ? icons.right : icons.wrong) + '<span></span>';
+                        result.lastChild.textContent = right ? game.dataset.right : btn.dataset.wrong;
+                        game.querySelector('.ttal__bonus').hidden = false;
+                        loadFonts();
+                        answered++;
+                        if (right) score++;
+                        if (answered === games.length) finish();
+                    });
+                });
+            });
+            function resetCards() {
+                answered = score = 0;
+                end.hidden = true;
+                games.forEach(function (game) {
+                    game.classList.remove('is-revealed');
+                    game.querySelectorAll('.ttal__option').forEach(function (o) {
+                        o.disabled = false;
+                        o.classList.remove('is-lie', 'is-true', 'is-picked');
+                        o.removeAttribute('aria-label');
+                    });
+                    game.querySelector('.ttal__result').textContent = '';
+                    game.querySelector('.ttal__bonus').hidden = true;
+                });
+                var first = games[0].querySelector('.ttal__option');
+                first.focus({ preventScroll: true });
+                games[0].closest('.about__list__wrapper').scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+            }
+
+            /* ---- After the third card ---- */
+            function showEnd(text, label, action) {
+                end.hidden = false;
+                endText.textContent = text;
+                endButton.textContent = label;
+                endButton.onclick = action;
+            }
+            function showWon() {
+                showEnd(saved.name ? "You're in the Hall of Fame, " + saved.name + '.' : '3 out of 3. You know me too well.',
+                    'See the Hall of Fame', function () { loadFonts(); open('hall'); });
+            }
+            function finish() {
+                if (score === games.length) {
+                    setTimeout(function () { open(reduced ? afterJoke() : 'crash'); }, 1400);   // time to read the last answer
+                    return;
+                }
+                if (!saved.name) save({ missed: true });
+                showEnd(['0 out of 3. Have we met?', '1 out of 3. We should get a coffee.', '2 out of 3. You almost know me.'][score],
+                    'Try again', resetCards);
+            }
+            // The Hall of Fame is for first tries: after a miss the answers are known
+            function afterJoke() { return saved.name || saved.missed ? 'hall' : 'name'; }
+
+            /* ---- The screens ---- */
+            var fontsAsked = false;
+            function loadFonts() {
+                if (fontsAsked) return;
+                fontsAsked = true;
+                var link = document.createElement('link');
+                link.rel = 'stylesheet';
+                link.href = 'https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap';
+                document.head.appendChild(link);
+            }
+            var stage = null, timer = null;
+            function open(name) {
+                if (!dialog.open) {
+                    dialog.showModal();
+                    document.documentElement.classList.add('lies-open');
+                }
+                go(name);
+            }
+            function go(name) {
+                clearTimeout(timer);
+                stage = name;
+                dialog.dataset.show = name;
+                dialog.scrollTop = 0;
+                if (name === 'crash') timer = setTimeout(go, 4500, 'kidding');
+                if (name === 'kidding') timer = setTimeout(function () { go(afterJoke()); }, 1800);
+                if (name === 'name') input.focus();
+                if (name === 'hall') {
+                    drawHall();
+                    dialog.querySelector('[data-close]').focus();
+                }
+            }
+            var skippedAt = 0;
+            function skip() {
+                skippedAt = Date.now();
+                if (stage === 'crash') go('kidding');
+                else if (stage === 'kidding') go(afterJoke());
+                else { skippedAt = 0; return false; }
+                return true;
+            }
+            dialog.addEventListener('click', skip);
+            dialog.addEventListener('keydown', function (e) {
+                if (['Shift', 'Control', 'Alt', 'Meta'].indexOf(e.key) < 0 && skip()) e.preventDefault();
+            });
+            // Esc is "any key" too on the first two screens: it moves on instead of closing everything
+            dialog.addEventListener('cancel', function (e) {
+                if (Date.now() - skippedAt < 100) e.preventDefault();
+            });
+            dialog.addEventListener('close', function () {
+                clearTimeout(timer);
+                stage = null;
+                document.documentElement.classList.remove('lies-open');
+                showWon();
+                endButton.focus({ preventScroll: true });
+                end.scrollIntoView({ block: 'center' });
+            });
+            dialog.querySelector('[data-close]').addEventListener('click', function () { dialog.close(); });
+
+            /* ---- Initials ---- */
+            var form = dialog.querySelector('form');
+            var input = form.querySelector('input');
+            var error = form.querySelector('.lies__error');
+            var blocked = 'ASS CUM CUN COK DIK FAG FAP FUC FUK FUQ JIZ KKK KYS NIG NGR SEX TIT VAG WTF XXX CUL PTO PTA PUT NAZ SSS'.split(' ');
+            input.addEventListener('input', function () {
+                input.value = input.value.toUpperCase().replace(/[^A-Z]/g, '');
+                error.textContent = '';
+            });
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var name = input.value;
+                error.textContent = name.length < 3 ? 'Three letters, please'
+                    : name === 'MOM' ? "There's only one MOM"
+                    : blocked.indexOf(name) >= 0 ? 'My mom reads this. Try another' : '';
+                if (error.textContent) { input.focus(); return; }
+                var d = new Date();
+                save({ name: name, date: d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase() });
+                go('hall');
+            });
+            form.querySelector('[data-skip]').addEventListener('click', function () { go('hall'); });
+
+            /* ---- Hall of Fame ---- */
+            var list = dialog.querySelector('.lies__list');
+            var people = [].slice.call(list.children);
+            function row(rank, name, date, cls) {
+                var li = document.createElement('li');
+                li.className = cls;
+                [rank, name, date].forEach(function (text) {
+                    var span = document.createElement('span');
+                    span.textContent = text;
+                    li.appendChild(span);
+                });
+                list.appendChild(li);
+            }
+            function drawHall() {
+                list.replaceChildren.apply(list, people);
+                // Once the visitor is on the public list, don't show them twice
+                var listed = people.some(function (li) {
+                    return li.children[1].textContent === saved.name && li.children[2].textContent === saved.date;
+                });
+                if (saved.name && !listed) row(list.children.length + 1, saved.name, saved.date, 'is-you');
+                while (list.children.length < 5) row(list.children.length + 1, '---', '', 'is-empty');
+                dialog.querySelector('.lies__note').textContent =
+                    !saved.name && saved.missed ? 'Nice memory. But only first tries get in.' : '';
+            }
+
+            if (saved.name) showWon();   // coming back later
+        })();
+    </script>

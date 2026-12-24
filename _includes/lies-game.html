@@ -1,0 +1,45 @@
+            <!-- Spot the lie: what happens after the third card. Script: _includes/scripts/lies-game.html -->
+            <div class="lies-end" hidden>
+                <p class="lies-end__text" aria-live="polite"></p>
+                <button type="button" class="btn-outline lies-end__button"></button>
+            </div>
+            <dialog class="lies" aria-label="You found all three lies">
+                <div class="lies__crash" data-stage="crash">
+                    <div class="lies__crash-text">
+                        <p class="lies__crash-title"><span>Ramiro</span></p>
+                        <p>A fatal exception has occurred: you know Ramiro too well.</p>
+                        <p>Lies found: 3 of 3<br>Secrets left: 0</p>
+                        <ul>
+                            <li>Press any key to pretend this never happened.</li>
+                            <li>If this is the first time you've seen this screen, congratulations. Ramiro avoids Microsoft products whenever possible.</li>
+                        </ul>
+                        <p class="lies__crash-prompt">Press any key to continue <span class="lies__cursor" aria-hidden="true">_</span></p>
+                    </div>
+                </div>
+                <div class="lies__kidding" data-stage="kidding">
+                    <p>Just kidding</p>
+                </div>
+                <form class="lies__arcade" data-stage="name" novalidate>
+                    <h2>New high score</h2>
+                    <label for="lies-name">Enter your initials</label>
+                    <input id="lies-name" class="lies__input" type="text" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="lies-error">
+                    <p id="lies-error" class="lies__error" role="alert"></p>
+                    <div class="lies__actions">
+                        <button type="submit" class="lies__button">OK</button>
+                        <button type="button" class="lies__button lies__button--quiet" data-skip>Skip</button>
+                    </div>
+                </form>
+                <div class="lies__arcade" data-stage="hall">
+                    <h2>Hall of Fame</h2>
+                    <p class="lies__sub">They know Ramiro too well</p>
+                    <ol class="lies__list">
+{%- for person in site.data.hall_of_fame %}
+                        <li><span>{{ forloop.index }}</span><span>{{ person.name }}</span><span>{{ person.date }}</span></li>
+{%- endfor %}
+                    </ol>
+                    <p class="lies__note"></p>
+                    <div class="lies__actions">
+                        <button type="button" class="lies__button" data-close>Back to the page</button>
+                    </div>
+                </div>
+            </dialog>
