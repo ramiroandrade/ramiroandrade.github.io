@@ -1084,11 +1084,14 @@ a.next-project {
     width: 100%;
     max-width: 420px;
 }
-.game-stage__info .label-caps {
-    display: block;
+.game-stage__info .game-stage__title {
+    margin: 0 0 12px;
     color: inherit;
-    opacity: .7;
-    margin-bottom: 16px;
+    font-family: var(--font);
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: 0;
 }
 .game-stage__steps {
     list-style: none;
@@ -1958,8 +1961,8 @@ main:has(#about-me) ~ .site-footer {
     --link-bg-hover: #C7D8FF;
 }
 .dark-mode {
-    --link-bg: #232D43;
-    --link-bg-hover: #31415F;
+    --link-bg: #2E3C5C;
+    --link-bg-hover: #3D4F78;
 }
 :is(#case-study, #shot-page, #about) :is(p, li) a {
     display: inline;          /* lets a long link wrap (styles.css makes them inline-block on desktop) */
