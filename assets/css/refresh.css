@@ -281,9 +281,17 @@ body:not(.dark-mode).menu-open .menu__wrapper .hamburger:after {
 }
 
 /* Case studies: keep only the original reading progress bar, at the very top on every width */
-.case-study__header {
+.case-study__header,
+.dark-mode .case-study__header {
     top: 0;
     height: 4px;
+    background: none;          /* only the filled part shows */
+}
+#progress-bar {
+    background: #1C1C1C;
+}
+.dark-mode #progress-bar {
+    background: #E3E3E3;
 }
 .case-study__header .wrapper,
 .case-study__header .mode-toggle {
