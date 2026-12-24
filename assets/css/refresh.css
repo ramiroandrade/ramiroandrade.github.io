@@ -471,7 +471,8 @@ html {
     100% { transform: scale(2.8); opacity: 0; }
 }
 /* Small uppercase label, shared by the "Currently working on" label and the Playground tile captions */
-.label-caps {
+.label-caps,
+.project__role span {
     font-family: var(--font);
     font-size: .75rem;
     font-weight: 500;
@@ -542,21 +543,15 @@ html {
     max-width: 100%;
     max-height: 720px;
 }
-/* Card category label ("Ground products", "Design system"...): one neutral grey pill on every card,
-   so it doesn't fight each card's own gradient */
+/* Card category label ("Web app", "Design system"...): a plain .label-caps, not a pill.
+   Fully round shapes are only for things you can press. */
 .project__role span {
-    font-size: .85rem;
-    font-weight: 400;
-    line-height: 1;
-    letter-spacing: .01em;
-    color: #4A4D55;
-    background: rgba(0, 0, 0, .06);
-    padding: 7px 12px;
-    border-radius: 999px;
+    margin: 1.5rem 0 .75rem;
+    line-height: 1.5;
+    color: inherit;
 }
-.dark-mode .project__role span {
-    color: #B9BCC4;
-    background: rgba(255, 255, 255, .08);
+@media screen and (min-width: 768px) {
+    .project__role span { margin: 0 0 1rem; }
 }
 /* Ground card: the laptop mockup (transparent background) instead of the old Immfly background image */
 .card.immfly.ground .project__img {
