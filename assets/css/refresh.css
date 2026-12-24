@@ -2285,6 +2285,15 @@ main:has(#about-me) ~ .site-footer {
     float: left;
     margin-left: -1.2em;
 }
+.lies__nowrap {
+    white-space: nowrap;           /* the apple never drops to a line of its own */
+}
+.lies__apple {
+    width: 24px;                   /* 2px per pixel of the 12 x 13 drawing, so it stays sharp */
+    height: 26px;
+    margin-left: 4px;
+    vertical-align: -4px;
+}
 .lies__cursor {
     animation: lies-blink 1.1s steps(1) infinite;
 }
