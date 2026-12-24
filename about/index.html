@@ -13,6 +13,10 @@ description: "Based in Barcelona but from a flat land very far away"
             </div>
         </section>
         <section id="about">
+            <figure class="about__photo" data-aos="fade-in" data-aos-delay="800" data-aos-duration="1500">
+                <img src="../assets/img/about/penarol.webp" width="1400" height="850" alt="Ramiro wearing Peñarol's kit at age 7">
+                <figcaption class="caption">Rocking Peñarol's kit (1996)</figcaption>
+            </figure>
             <div class="wrapper" data-aos="fade-in" data-aos-delay="1200" data-aos-duration="1500">
                 <p>I was born in 1989 and they called me Ramiro Andrade. I'm Uruguayan but I don't drink mate, that's why I had to exile in Barcelona. I have a bachelor's degree in <a href="https://fcd.ort.edu.uy/licenciatura-en-comunicacion-publicidad-y-marketing" target="_blank" rel="noopener noreferrer">Advertising Communication</a> from ORT University and a master's degree in <a href="https://www.baued.es/en/studies/masters-and-postgraduate-degrees/master-in-digital-experiences-design" target="_blank" rel="noopener noreferrer"> Digital Experiences Design</a> from BAU.</p>
                 <p>On the way to becoming an advertising creative I came across UX/UI design and found another way to live on creativity. Thus, for the past 15 years I've been creating all kinds of digital experiences with special focus on usability and accessibility.</p>
@@ -33,62 +37,88 @@ description: "Based in Barcelona but from a flat land very far away"
                         <h2>Two truths and a lie, three times</h2>
                         <p>Catch me every time and you'll get a surprise.</p>
                     </div>
-                    <div class="about__list__wrapper" data-aos="fade-up" data-aos-duration="1500">
-                        <h2><svg class="about__icon" viewBox="2.35 2 19.3 19.3" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7-4.2-7-9.3a3.7 3.7 0 0 1 7-1.7 3.7 3.7 0 0 1 7 1.7c0 5.1-7 9.3-7 9.3z"/><path d="M7.4 11.4a1.9 1.9 0 0 1 1.5-1.8"/><path d="M12 2.8v2.2M7.6 3.6l.9 1.6M16.4 3.6l-.9 1.6"/></svg>I love</h2>
+                    <!-- One round at a time. The script (_includes/scripts/lies-game.html) turns each option into a card that flips -->
+                    <div class="lies-stage" data-aos="fade-up" data-aos-duration="1500">
                         <div class="ttal" data-right="Right! I avoid Microsoft products whenever I can.">
-                            <p class="ttal__prompt">Spot the lie</p>
-                            <div class="ttal__options">
-                                <button type="button" class="ttal__option" data-wrong="Nope, that one&#39;s true: sci-fi in all its forms. The lie is Microsoft products, I avoid them whenever I can.">Science fiction in all its forms</button>
-                                <button type="button" class="ttal__option" data-lie>Using Microsoft products</button>
-                                <button type="button" class="ttal__option" data-wrong="Nope, that one&#39;s true: the weirder the drink, the better. The lie is Microsoft products, I avoid them whenever I can.">Sugary drinks, the weirder the better</button>
+                            <div class="ttal__head">
+                                <h3 class="ttal__title" tabindex="-1"><svg class="about__icon" viewBox="2.35 2 19.3 19.3" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7-4.2-7-9.3a3.7 3.7 0 0 1 7-1.7 3.7 3.7 0 0 1 7 1.7c0 5.1-7 9.3-7 9.3z"/><path d="M7.4 11.4a1.9 1.9 0 0 1 1.5-1.8"/><path d="M12 2.8v2.2M7.6 3.6l.9 1.6M16.4 3.6l-.9 1.6"/></svg>Things I love</h3>
+                                <div class="ttal__progress">
+                                    <span class="label-caps">1 of 3</span>
+                                    <ol class="ttal__score" aria-hidden="true"><li></li><li></li><li></li></ol>
+                                </div>
+                                <p class="ttal__prompt">Spot the lie</p>
                             </div>
-                            <p class="ttal__result" aria-live="polite"></p>
-                            <div class="ttal__bonus" hidden>
+                            <div class="ttal__options">
+                                <button type="button" class="ttal__option" data-wrong="Nope, that one&#39;s true: sci&#8288;-&#8288;fi in all its forms. The lie is Microsoft products, I avoid them whenever I can.">Science fiction in all its forms</button>
+                                <button type="button" class="ttal__option" data-wrong="Nope, that one&#39;s true: the weirder the drink, the better. The lie is Microsoft products, I avoid them whenever I can.">Sugary drinks, the weirder the better</button>
+                                <button type="button" class="ttal__option" data-lie>Using Microsoft products</button>
+                            </div>
+                            <div class="ttal__foot">
+                                    <p class="ttal__result" aria-live="polite"></p>
+                                    <div class="ttal__bonus" hidden>
                                 <p class="ttal__bonus-title">Bonus true fact</p>
                                 <ul class="about__list">
                                     <li><span>The music of Tame Impala, Daft Punk, Arcade Fire, Röyksopp, Groove Armada, Massive Attack and Phoenix among many others</span></li>
                                     <!-- Hidden: it gave away the answer to the next card. <li><span>Making people laugh with bad jokes</span></li> -->
                                 </ul>
                             </div>
+                                <button type="button" class="btn-outline ttal__next" hidden>Next round</button>
+                            </div>
                         </div>
-                    </div>
-
-                    <div class="about__list__wrapper" data-aos="fade-up" data-aos-duration="1500">
-                        <h2><svg class="about__icon" viewBox="2.2 2.42 18.95 18.95" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3.5" width="3.5" height="10" rx="1"/><path d="M6.5 5c1.6-1 3.2-1.5 5-1.5h5.3a2 2 0 0 1 1.95 1.55l1.55 6.5a2 2 0 0 1-1.95 2.45H14.2l.75 3.4a2.4 2.4 0 0 1-2.35 2.9h-.15l-3.5-5.9a2 2 0 0 0-1.7-.95H6.5"/><path d="M14.3 7.2h4.75M14.6 10.6h5.25"/></svg>I can&#39;t stand</h2>
-                        <div class="ttal" data-right="Right! I&#39;m the one making the bad jokes.">
-                            <p class="ttal__prompt">Spot the lie</p>
+                        <div class="ttal" data-right="Right! I&#39;m the one making the bad jokes." hidden>
+                            <div class="ttal__head">
+                                <h3 class="ttal__title" tabindex="-1"><svg class="about__icon" viewBox="2.2 2.42 18.95 18.95" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3.5" width="3.5" height="10" rx="1"/><path d="M6.5 5c1.6-1 3.2-1.5 5-1.5h5.3a2 2 0 0 1 1.95 1.55l1.55 6.5a2 2 0 0 1-1.95 2.45H14.2l.75 3.4a2.4 2.4 0 0 1-2.35 2.9h-.15l-3.5-5.9a2 2 0 0 0-1.7-.95H6.5"/><path d="M14.3 7.2h4.75M14.6 10.6h5.25"/></svg>Things I can&#39;t stand</h3>
+                                <div class="ttal__progress">
+                                    <span class="label-caps">2 of 3</span>
+                                    <ol class="ttal__score" aria-hidden="true"><li></li><li></li><li></li></ol>
+                                </div>
+                                <p class="ttal__prompt">Spot the lie</p>
+                            </div>
                             <div class="ttal__options">
-                                <button type="button" class="ttal__option" data-wrong="Nope, that one&#39;s true: raisins, hearts of palm and cherries in syrup, no thanks. The lie is bad jokes, I make most of them.">Raisins, hearts of palm and cherries in syrup</button>
                                 <button type="button" class="ttal__option" data-lie>Bad jokes</button>
+                                <button type="button" class="ttal__option" data-wrong="Nope, that one&#39;s true: raisins, hearts of palm and cherries in syrup, no thanks. The lie is bad jokes, I make most of them.">Raisins, hearts of palm and cherries in syrup</button>
                                 <button type="button" class="ttal__option" data-wrong="Nope, that one&#39;s true: please, eat before the film starts. The lie is bad jokes, I make most of them.">People eating at the cinema</button>
                             </div>
-                            <p class="ttal__result" aria-live="polite"></p>
-                            <div class="ttal__bonus" hidden>
+                            <div class="ttal__foot">
+                                    <p class="ttal__result" aria-live="polite"></p>
+                                    <div class="ttal__bonus" hidden>
                                 <p class="ttal__bonus-title">Bonus true fact</p>
                                 <ul class="about__list">
                                     <li><span>Peñarol&#39;s hires and Arsenal&#39;s continued failures since 2004</span></li>
                                 </ul>
                             </div>
-                        </div>
-                    </div>
-
-                    <div class="about__list__wrapper" data-aos="fade-up" data-aos-duration="1500">
-                        <h2><svg class="about__icon" viewBox="2.7 2.7 18.6 18.6" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7.5 4v9l-7.5 4-7.5-4v-9z"/><path d="M4.5 7.5l7.5 4 7.5-4M12 11.5v9"/><path d="M12 7.5h.01M6.7 11.7h.01M9.8 16.3h.01M14.2 16.5h.01M15.75 14h.01M17.3 11.5h.01" stroke-width="2.6"/></svg>Random facts</h2>
-                        <div class="ttal" data-right="You got it! Science fiction in all its forms, remember?">
-                            <p class="ttal__prompt">Spot the lie</p>
-                            <div class="ttal__options">
-                                <button type="button" class="ttal__option" data-wrong="Nope, that one&#39;s true: I still can&#39;t make gum balloons. The lie is Star Wars, I watch all things sci-fi.">I don&#39;t know how to make gum balloons</button>
-                                <button type="button" class="ttal__option" data-lie>I&#39;ve never watched a single Star Wars movie</button>
-                                <button type="button" class="ttal__option" data-wrong="Nope, that one&#39;s true: both Robben and Davids really did ignore me. The lie is Star Wars, I watch all things sci-fi.">I was totally ignored by Arjen Robben and Edgar Davids (separate occasions)</button>
+                                <button type="button" class="btn-outline ttal__next" hidden>Next round</button>
                             </div>
-                            <p class="ttal__result" aria-live="polite"></p>
-                            <div class="ttal__bonus" hidden>
+                        </div>
+                        <div class="ttal" data-right="You got it! Science fiction in all its forms, remember?" hidden>
+                            <div class="ttal__head">
+                                <h3 class="ttal__title" tabindex="-1"><svg class="about__icon" viewBox="2.7 2.7 18.6 18.6" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7.5 4v9l-7.5 4-7.5-4v-9z"/><path d="M4.5 7.5l7.5 4 7.5-4M12 11.5v9"/><path d="M12 7.5h.01M6.7 11.7h.01M9.8 16.3h.01M14.2 16.5h.01M15.75 14h.01M17.3 11.5h.01" stroke-width="2.6"/></svg>Random facts</h3>
+                                <div class="ttal__progress">
+                                    <span class="label-caps">3 of 3</span>
+                                    <ol class="ttal__score" aria-hidden="true"><li></li><li></li><li></li></ol>
+                                </div>
+                                <p class="ttal__prompt">Spot the lie</p>
+                            </div>
+                            <div class="ttal__options">
+                                <button type="button" class="ttal__option" data-wrong="Nope, that one&#39;s true: I still can&#39;t make gum balloons. The lie is Star Wars, I watch all things sci&#8288;-&#8288;fi.">I don&#39;t know how to make gum balloons</button>
+                                <button type="button" class="ttal__option" data-lie>I&#39;ve never watched a single Star Wars movie</button>
+                                <button type="button" class="ttal__option" data-wrong="Nope, that one&#39;s true: both Robben and Davids really did ignore me. The lie is Star Wars, I watch all things sci&#8288;-&#8288;fi.">I was totally ignored by Arjen Robben and Edgar Davids (separate occasions)</button>
+                            </div>
+                            <div class="ttal__foot">
+                                    <p class="ttal__result" aria-live="polite"></p>
+                                    <div class="ttal__bonus" hidden>
                                 <p class="ttal__bonus-title">Bonus true fact</p>
                                 <ul class="about__list">
                                     <!-- Hidden: one bonus fact per card. <li><span>I am an only child, an only nephew and an only grandson</span></li> -->
                                     <li><span>I have a scar on my forehead, but I&#39;m not a wizard</span></li>
                                 </ul>
                             </div>
+                            </div>
+                        </div>
+                        <!-- The final score: the script moves it into the last round's results -->
+                        <div class="lies-end" hidden>
+                            <p class="lies-end__text" aria-live="polite"></p>
+                            <button type="button" class="btn-outline lies-end__button"></button>
                         </div>
                     </div>
 {% include lies-game.html %}
