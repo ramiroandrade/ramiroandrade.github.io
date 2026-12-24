@@ -692,23 +692,21 @@ html {
 .case-hero--work + picture .shot__cover {
     box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .5);
 }
-/* Covers made from a cut-out image (transparent background): it fills a box in the case's colour.
+/* Work covers made from a cut-out image (transparent background): it fills the same neutral box as the
+   images inside the cases (.img-wrapper), light or dark with the theme.
    --focus is the side the image bleeds off, so its cropped edge always meets the box's edge */
 .shot__cover--art {
     aspect-ratio: 1060 / 660;
     object-fit: cover;
     object-position: var(--focus, center bottom);
-    background: linear-gradient(120deg, #131313 10%, var(--tint) 100%);
+    background: #F0F2F5;
 }
-.shot__cover--art.gubuy    { --tint: #71369F; --focus: left top; }
-.shot__cover--art.devoto   { --tint: #8B3248; object-fit: contain; padding-top: 5%; }
-.shot__cover--art.dgi      { --tint: #409376; --focus: left top; }
-.shot__cover--art.nextbus  { --tint: #2E7D5B; padding-top: 4%; }
-.shot__cover--art.onboard  { --tint: #F07A2E; }
-.shot__cover--art.seatback { --tint: #243E8F; --focus: right bottom; }
-/* Ground: the same neutral box as the images inside the cases (.img-wrapper), light or dark with the theme */
-.shot__cover--art.ground           { background: #F0F2F5; }
-.dark-mode .shot__cover--art.ground { background: #23262A; }
+.dark-mode .shot__cover--art { background: #23262A; }
+.shot__cover--art.gubuy,
+.shot__cover--art.dgi      { --focus: left top; }
+.shot__cover--art.seatback { --focus: right bottom; }
+.shot__cover--art.nextbus  { padding-top: 4%; }
+.shot__cover--art.devoto   { padding-top: 5%; object-fit: contain; }
 /* Emochi: the whole phone, on Emochi's own gradient (styles.css) */
 .shot__cover.emochi {
     aspect-ratio: 2120 / 1400;
