@@ -1198,18 +1198,26 @@ a.next-project {
         justify-content: center;
         gap: 80px;
     }
-    /* Real phone size, so the game plays at its mobile size */
+    /* 700px tall: a real phone (375 x 780) at 90%. The game inside is scaled with it, so it still
+       lays out at a real phone's width */
     .device {
-        width: 375px;
-        padding: 12px;
-        border-radius: 56px;
+        --phone: .897;
+        width: calc(375px * var(--phone));
+        padding: calc(12px * var(--phone));
+        border-radius: calc(56px * var(--phone));
     }
     .device__island {
-        top: 24px;
-        height: 30px;
+        top: calc(24px * var(--phone));
+        height: calc(30px * var(--phone));
     }
     .device__screen {
-        border-radius: 44px;
+        border-radius: calc(44px * var(--phone));
+    }
+    .device__frame {
+        width: calc(100% / var(--phone));
+        height: calc(100% / var(--phone));
+        transform: scale(var(--phone));
+        transform-origin: 0 0;
     }
     .game-stage__info {
         flex: 1;
