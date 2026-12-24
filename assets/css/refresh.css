@@ -789,6 +789,16 @@ html {
 .card.art-crush .project__img--phone img {
     object-position: 58% 0;      /* the tilted phone leans right of the image's centre */
 }
+@media screen and (max-width: 767px) {
+    .card.playground .project__img--phone { overflow: hidden; }
+    .card.payme .project__img--phone img,
+    .card.emochi .project__img--phone img {
+        flex: none;
+        width: auto;
+        max-width: none;
+        height: 131%;            /* same crop as the home tiles */
+    }
+}
 @media screen and (min-width: 768px) {
     .card.playground {
         overflow: hidden;
@@ -996,11 +1006,21 @@ a.next-project {
     object-fit: cover;
     object-position: center top;
 }
-/* Banking: the phone sits right of the image's centre; widen and shift the image so the phone is centred */
+/* Emochi and PayMe: size the phone by the box height, so the robots and the amount always show */
+.grid-item.vt-emochi img,
 .grid-item.vt-banking img {
-    width: 107.6%;
+    position: absolute;          /* out of the flow, so it can't widen the grid */
+    top: 0;
+    left: 50%;
+    width: auto;
     max-width: none;
-    margin-left: -7.6%;
+    height: 131%;
+    margin: 0;
+    translate: -50% 0;
+}
+.grid-item.vt-emochi .tile__media,
+.grid-item.vt-banking .tile__media {
+    position: relative;
 }
 /* Phone screenshot: centred and bleeding off the bottom of the box */
 .tile__media--phone {
@@ -2655,8 +2675,8 @@ body:not(.dark-mode) .has-line img {
    layer during the transition, so an <img> would spill outside the tile until it ends. */
 .grid-item.vt-emochi .tile__media                                       { view-transition-name: project-emochi; }
 .grid-item.vt-restaurant .tile__media, .shot__cover.vt-restaurant       { view-transition-name: shot-restaurant; }
-.grid-item.vt-banking .tile__media,    .shot__cover.vt-banking          { view-transition-name: shot-banking; }
-.grid-item.vt-art-crush .tile__media, .game-stage.vt-art-crush      { view-transition-name: shot-art-crush; }
+.grid-item.vt-banking .tile__media, .card.payme .project__img, .shot__cover.vt-banking          { view-transition-name: shot-banking; }
+.grid-item.vt-art-crush .tile__media, .card.art-crush .project__img, .game-stage.vt-art-crush      { view-transition-name: shot-art-crush; }
 .card .project__img,
 .tile__media,
 .shot__cover,
