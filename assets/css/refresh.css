@@ -1933,6 +1933,35 @@ main:has(#about-me) ~ .site-footer {
     content: none;
 }
 
+/* Links inside running text (cases, Playground pages, About): a soft blue highlight with a thin line
+   at its base instead of an underline. The line is what makes it clear it's a link: keep both */
+:root {
+    --link-bg: #DFE9FF;
+    --link-bg-hover: #C7D8FF;
+    --link-line: #3B6FE0;
+}
+.dark-mode {
+    --link-bg: #232D43;
+    --link-bg-hover: #31415F;
+    --link-line: #6C9DFF;
+}
+:is(#case-study, #shot-page, #about) :is(p, li) a {
+    display: inline;          /* lets a long link wrap (styles.css makes them inline-block on desktop) */
+    transform: none;
+    padding: 1px 4px;
+    margin: 0 1px;
+    border-radius: 3px 3px 0 0;
+    -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
+    background: var(--link-bg);
+    box-shadow: inset 0 -1px 0 var(--link-line);
+    text-decoration: none;
+    transition: background-color .2s ease;
+}
+:is(#case-study, #shot-page, #about) :is(p, li) a:hover {
+    background: var(--link-bg-hover);
+}
+
 /* About page: resume download, below the bio. A link card with a thumbnail of the PDF's first page */
 #about a.about__resume {
     margin: 48px 0 0;
