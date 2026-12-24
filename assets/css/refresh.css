@@ -1087,6 +1087,7 @@ a.next-project {
 .dark-mode .game-stage {
     background: radial-gradient(120% 90% at 20% 10%, #201F1D 0%, #181716 60%, #121111 100%);
     color: #f1ede4;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);   /* thin edge, like the quote and results cards */
 }
 .game-stage__info {
     width: 100%;
