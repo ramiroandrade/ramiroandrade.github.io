@@ -53,6 +53,7 @@ assets/img/<project>/ Images and .mov videos per project
 
 - Paths in the includes are root-absolute (`/assets/...`, `/about/`). Paths inside page content are still relative to the page's folder.
 - Home hero "Currently working on" pill (`_includes/now.html`): its text, company and link are the `now` keys in `_config.yml`. Restart `jekyll serve` after editing `_config.yml`; it isn't reloaded live.
+- Home hero moving light: WebGL on the `.hero-light` canvas, script in `_includes/scripts/home-hero.html` (`SPEED` and `LIGHT` at the top; the brightness limit in the shader keeps white text readable, don't remove it). Drawn at half size, 30 times a second, paused off screen. `--hero-bg` in `refresh.css` is the still version for reduced motion or no WebGL.
 - Analytics: set `ga4_id` in `_config.yml` (GA4 measurement ID, `G-...`). Empty = no analytics tag.
 - Pages still on the old self-contained design (no front matter): `work/dni/`, `work/siicex/`, `blog/`. They keep their own copies of head/menu/footer.
 - Don't write `{{` or `{%` in page content: Jekyll treats it as Liquid. Wrap it in `{% raw %}...{% endraw %}` if it's ever needed.

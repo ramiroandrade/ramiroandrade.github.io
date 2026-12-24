@@ -35,7 +35,7 @@
                 '  c += mix(green, blue, hue) * pull * .3;',
                 // Soft brightness limit, so white text always reads: strict behind the title and menu, looser at the sides
                 '  c *= light;',
-                '  float text = size.x < 768. ? 1. : 1. - smoothstep(.34, .5, abs(uv.x - .5));',
+                '  float text = size.x < 384. ? 1. : 1. - smoothstep(.34, .5, abs(uv.x - .5));',
                 '  float most = mix(.27, .135, text);',
                 '  float lum = dot(c * c, vec3(.2126, .7152, .0722)) + .0001;',
                 '  c *= sqrt(most * (1. - exp(-lum / most)) / lum);',
@@ -66,15 +66,17 @@
             var at = {};
             ['size', 'time', 'mouse', 'near', 'light'].forEach(function (n) { at[n] = gl.getUniformLocation(program, n); });
 
-            function resize() {   // soft shapes: no need for more than one pixel per CSS pixel
-                canvas.width = canvas.clientWidth;
-                canvas.height = canvas.clientHeight;
+            // Light on the computer: drawn at half size (soft shapes, it doesn't show) and about 30 times a second
+            function resize() {
+                canvas.width = Math.ceil(canvas.clientWidth / 2);
+                canvas.height = Math.ceil(canvas.clientHeight / 2);
                 gl.viewport(0, 0, canvas.width, canvas.height);
             }
             var mouse = { x: .5, y: .6 }, target = { x: .5, y: .6 }, near = 0, inside = 0;
             var visible = true, frame = 0, last = 0, clock = 6;
             function draw(now) {
                 frame = 0;
+                if (now - last < 30) return run();
                 var step = Math.min((now - last) / 1000, .05);
                 last = now;
                 clock += step * SPEED * 1.6;
