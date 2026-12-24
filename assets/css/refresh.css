@@ -1782,6 +1782,11 @@ body:not(.dark-mode) .has-line img {
 /* Playable flow: screens stacked in a grey box, buttons over the tappable areas.
    Markup: div.proto[data-proto] > .proto__stage > .proto__screen.screen[data-screen][data-hint] (img + button.proto__hot[data-go]),
    with p.proto__hint above the stage and ol.proto__dots below it. Script: _includes/scripts/banking-proto.html */
+/* PayMe: the loan and illustrations boxes have the same corners as the image boxes */
+#shot-page .scrolly__stage,
+#shot-page .ill-strip {
+    border-radius: 6px;
+}
 /* PayMe: every phone screen is as wide, and so as tall, as the ones in the loan story */
 #shot-page {
     --screen-w: 290px;
