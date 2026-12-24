@@ -2,6 +2,7 @@
 :root {
     --font: 'Satoshi', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --body-weight: 350;   /* Open Sans body text: between Light (300) and Regular (400); needs the variable font from head.html */
+    --img-radius: 16px;   /* corners of every image, video and image box in the Work and Playground cases */
 }
 /* Normalize */
 * {
@@ -816,7 +817,7 @@ opacity: .8;
     background-color: #F0F2F5;
     max-width: 780px;
     margin: 0 auto;
-    border-radius: 6px;
+    border-radius: var(--img-radius);
     overflow: hidden;
     padding: 30px 30px 0 30px;
 }
@@ -824,24 +825,24 @@ opacity: .8;
     background-color: #F0F2F5;
     max-width: 780px;
     margin: 0 auto;
-    border-radius: 6px;
+    border-radius: var(--img-radius);
     overflow: hidden;
     padding: 0;
 }
 .case-study__img {
     max-width: 780px;
     margin: 0 auto;
-    border-radius: 6px;
+    border-radius: var(--img-radius);
 }
 .case-study__vid {
     max-width: 780px;
     margin: 0 auto;
-    border-radius: 6px;
+    border-radius: var(--img-radius);
 }
 .vid-wrapper {
     background: #F0F2F5;
     overflow: hidden;
-    border-radius: 10px;
+    border-radius: var(--img-radius);
     max-width: 780px;
     margin: 0 auto;
 }
@@ -859,7 +860,7 @@ opacity: .8;
     width: 100%;
     margin: 0 auto;
     display: block;
-    border-radius: 10px;
+    border-radius: var(--img-radius);
 }
 .caption {
     text-align: center;
@@ -984,12 +985,9 @@ opacity: .8;
     grid-row: span 8;
     grid-column: span 1;
 }
-.case-study__shots .grid picture img {
-    border-radius: 10px;
-}
 .case-study__shots img {
     background-color: #f0f2f5;
-    border-radius: 6px;
+    border-radius: var(--img-radius);
     -webkit-transition: all .6s;
     -o-transition: all .6s;
     transition: all .6s;
@@ -1083,7 +1081,6 @@ opacity: .8;
     background-color: #F0F2F5;
     max-width: 1060px;
     margin: 0 auto;
-    border-radius: 16px;
     overflow: hidden;
     padding: 30px 30px 0 30px;
 }
@@ -1091,7 +1088,6 @@ opacity: .8;
     background-color: #F0F2F5;
     max-width: 1060px;
     margin: 0 auto;
-    border-radius: 16px;
     overflow: hidden;
     padding: 0;
 }
@@ -1475,15 +1471,6 @@ body.no-scroll main {
     }
     .img-wrapper {
         padding: 80px 80px 0 80px;
-    }
-    .case-study__img {
-        border-radius: 10px;
-    }
-    .img-wrapper {
-        border-radius: 10px;
-    }
-    .img-wrapper__no-padding {
-        border-radius: 10px;
     }
     .case-study__shots .grid {
         grid-template-columns: repeat(2, 1fr);

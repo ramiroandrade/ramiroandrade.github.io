@@ -695,7 +695,7 @@ html {
     max-width: 1060px;
     height: auto;
     margin: -120px auto 60px;
-    border-radius: 6px;
+    border-radius: var(--img-radius);
 }
 .case-hero--work + picture .shot__cover {
     box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .5);
@@ -743,7 +743,6 @@ html {
     }
     .shot__cover {
         margin: -280px auto 80px;
-        border-radius: 16px;
     }
 }
 
@@ -1096,7 +1095,7 @@ a.next-project {
     width: calc(100% - 40px);
     margin: -120px auto 60px;
     padding: 40px 24px;
-    border-radius: 6px;
+    border-radius: var(--img-radius);
     background: radial-gradient(120% 90% at 20% 10%, #F6F7F9 0%, #F0F2F5 55%, #E4E7EB 100%);
     color: #1c1b19;
     display: flex;
@@ -1243,7 +1242,6 @@ a.next-project {
         max-width: 1060px;
         margin: -280px auto 80px;
         padding: 64px 72px;
-        border-radius: 16px;
         flex-direction: row;
         justify-content: center;
         gap: 80px;
@@ -1574,7 +1572,7 @@ body:not(.dark-mode) .site-footer__links a:is(:hover, :focus-visible) {
 /* Light theme: a thin edge for images whose own background is white */
 body:not(.dark-mode) .has-line img {
     border: 1px solid rgba(0, 0, 0, .12);
-    border-radius: inherit;
+    border-radius: var(--img-radius);
 }
 
 /* Highlights: an outlined card with a small sparkle, a title and one line of text (the title is optional) */
@@ -1667,11 +1665,10 @@ body:not(.dark-mode) .has-line img {
 .dark-mode #shot-page .img-wrapper {
     background-color: #23262A;
 }
-/* Same box as in the case studies (styles.css .img-wrapper): 780px wide, 6px corners.
-   The old UI shots rule made it 1060px with 16px corners on playground pages. */
+/* Same box as in the case studies (styles.css .img-wrapper): 780px wide.
+   The old UI shots rule made it 1060px on playground pages. */
 #shot-page .img-wrapper {
     max-width: 780px;
-    border-radius: 6px;
 }
 #shot-page .img-wrapper.screens {
     padding: 32px 20px;
@@ -1782,11 +1779,6 @@ body:not(.dark-mode) .has-line img {
 /* Playable flow: screens stacked in a grey box, buttons over the tappable areas.
    Markup: div.proto[data-proto] > .proto__stage > .proto__screen.screen[data-screen][data-hint] (img + button.proto__hot[data-go]),
    with p.proto__hint above the stage and ol.proto__dots below it. Script: _includes/scripts/banking-proto.html */
-/* PayMe: the loan and illustrations boxes have the same corners as the image boxes */
-#shot-page .scrolly__stage,
-#shot-page .ill-strip {
-    border-radius: 6px;
-}
 /* PayMe: every phone screen is as wide, and so as tall, as the ones in the loan story */
 #shot-page {
     --screen-w: 290px;
@@ -1801,7 +1793,6 @@ body:not(.dark-mode) .has-line img {
     gap: 20px;
     padding: 32px 20px 24px;
     max-width: 780px;            /* same box as .img-wrapper.screens */
-    border-radius: 6px;
 }
 .proto__stage {
     display: grid;
@@ -1978,6 +1969,7 @@ body:not(.dark-mode) .has-line img {
         width: auto;
         height: min(50svh, 420px);
         margin: 0 0 16px;
+        border-radius: var(--img-radius);       /* no box around it on mobile, so the screen itself is rounded */
     }
 }
 @media (min-width: 900px) {
