@@ -1077,7 +1077,7 @@ a.next-project {
     margin: -120px auto 60px;
     padding: 40px 24px;
     border-radius: 6px;
-    background: radial-gradient(120% 90% at 20% 10%, #f6f1e7 0%, #ebe4d6 55%, #ddd3c1 100%);
+    background: radial-gradient(120% 90% at 20% 10%, #F6F7F9 0%, #F0F2F5 55%, #E4E7EB 100%);
     color: #1c1b19;
     display: flex;
     flex-direction: column;
@@ -1085,7 +1085,7 @@ a.next-project {
     gap: 36px;
 }
 .dark-mode .game-stage {
-    background: radial-gradient(120% 90% at 20% 10%, #2b2a27 0%, #1f1e1c 60%, #171615 100%);
+    background: radial-gradient(120% 90% at 20% 10%, #201F1D 0%, #181716 60%, #121111 100%);
     color: #f1ede4;
 }
 .game-stage__info {
@@ -1510,10 +1510,10 @@ main:has(#about-me) ~ .site-footer {
 #case-study .case-study__quote p {
     color: #333;
     font-family: var(--font);
-    font-size: 1.25rem !important;   /* beats the old !important in styles.css */
+    font-size: 1.125rem !important;  /* same as the paragraphs; beats the old !important in styles.css */
     font-style: italic;
     font-weight: 300;
-    line-height: 1.5;
+    line-height: 1.7;
 }
 .dark-mode #case-study .case-study__quote {
     border-color: rgba(255, 255, 255, .08);
@@ -1527,7 +1527,20 @@ main:has(#about-me) ~ .site-footer {
 }
 @media (min-width: 768px) {
     #case-study .case-study__quote { padding: 32px; }
-    #case-study .case-study__quote p { font-size: 1.375rem !important; }
+}
+
+/* Lists in the cases (Emochi) keep their bullets; the About page hides them */
+#case-study .about__list li::before {
+    display: block;
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin: .7rem 14px 0 2px;
+    border-radius: 50%;
+    background: currentColor;
+}
+.dark-mode #case-study .about__list li::before {
+    background: #E3E3E3;
 }
 
 /* Light theme: small faded text needs a bit more strength on white (4.5:1) */
@@ -1572,7 +1585,7 @@ body:not(.dark-mode) .has-line img {
 #case-study .case-study__highlight p {
     margin: 0;
     color: #4A4D52;
-    font-size: 1rem;
+    font-size: 1.125rem;
     font-weight: var(--body-weight);
     line-height: 1.6;
 }
