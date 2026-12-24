@@ -1,7 +1,9 @@
     <script>
         // Spot the lie (About page): pick one option per card, then reveal which one is made up.
-        // All three right: blue screen > "Just kidding" > initials > Hall of Fame (list in _data/hall_of_fame.yml).
-        // The visitor's own initials are kept on their device only; nothing is sent anywhere.
+        // All three right: blue screen > "Just kidding" > initials > Hall of Fame.
+        // The list: people pinned in _data/hall_of_fame.yml, then the latest from Firebase. Only the initials and
+        // the time are sent. If Firebase can't be reached, the visitor still sees the pinned people and themselves.
+        // Entries are only sent from ramiroandrade.com, so local previews never add test names.
         // To test it again from zero, open /about/?lies=reset
         (function () {
             var games = [].slice.call(document.querySelectorAll('.ttal'));
@@ -18,7 +20,7 @@
                 try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
             }
             if (/[?&]lies=reset/.test(location.search)) { try { localStorage.removeItem(KEY); } catch (e) {} }
-            var saved = load();   // { missed: true } after a wrong round, { name, date } once in the Hall of Fame
+            var saved = load();   // { missed: true } after a wrong round, { name, date, id } once in the Hall of Fame (id = saved in the public list)
 
             /* ---- The three cards ---- */
             var svg = '<svg class="ttal__result-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/>';
@@ -120,7 +122,7 @@
                 if (name === 'kidding') timer = setTimeout(function () { go(afterJoke()); }, 1800);
                 if (name === 'name') input.focus();
                 if (name === 'hall') {
-                    drawHall();
+                    showHall();
                     dialog.querySelector('[data-close]').focus();
                 }
             }
@@ -166,15 +168,51 @@
                     : name === 'MOM' ? "There's only one MOM"
                     : blocked.indexOf(name) >= 0 ? 'My mom reads this. Try another' : '';
                 if (error.textContent) { input.focus(); return; }
-                var d = new Date();
-                save({ name: name, date: d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase() });
+                save({ name: name, date: shortDate(Date.now()) });
                 go('hall');
             });
             form.querySelector('[data-skip]').addEventListener('click', function () { go('hall'); });
 
             /* ---- Hall of Fame ---- */
+            var LATEST = 9;
+            var url = dialog.dataset.list;
+            var canSend = /^(www\.)?ramiroandrade\.com$/.test(location.hostname);
             var list = dialog.querySelector('.lies__list');
-            var people = [].slice.call(list.children);
+            var pinned = [].slice.call(list.children);
+            var latest = [];   // from Firebase, newest first: { id, name, at }
+            var sending = false;
+
+            function shortDate(time) {
+                return new Date(time).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+            }
+            function request(address, options) {
+                var stop = new AbortController();
+                var limit = setTimeout(function () { stop.abort(); }, 6000);
+                return fetch(address, Object.assign({ signal: stop.signal }, options)).then(function (r) {
+                    if (!r.ok) throw new Error(r.status);
+                    return r.json();
+                }).finally(function () { clearTimeout(limit); });
+            }
+            function loadLatest() {
+                return request(url + '?orderBy="at"&limitToLast=' + LATEST).then(function (data) {
+                    latest = Object.keys(data || {}).map(function (id) {
+                        return { id: id, name: String(data[id].name), at: Number(data[id].at) };
+                    }).filter(function (p) { return /^[A-Z]{3}$/.test(p.name); })
+                      .sort(function (a, b) { return b.at - a.at; });
+                });
+            }
+            function send() {
+                if (!canSend || !saved.name || saved.id || sending) return Promise.resolve();
+                sending = true;
+                return request(url, { method: 'POST', body: JSON.stringify({ name: saved.name, at: { '.sv': 'timestamp' } }) })
+                    .then(function (r) { save({ id: r.name }); })
+                    .finally(function () { sending = false; });
+            }
+            // Draws what is known now, then again once Firebase answers
+            function showHall() {
+                drawHall();
+                send().catch(function () {}).then(loadLatest).then(drawHall).catch(function () {});
+            }
             function row(rank, name, date, cls) {
                 var li = document.createElement('li');
                 li.className = cls;
@@ -186,14 +224,16 @@
                 list.appendChild(li);
             }
             function drawHall() {
-                list.replaceChildren.apply(list, people);
-                // Once the visitor is on the public list, don't show them twice
-                var listed = people.some(function (li) {
-                    return li.children[1].textContent === saved.name && li.children[2].textContent === saved.date;
+                var listed = saved.id && latest.some(function (p) { return p.id === saved.id; });
+                list.replaceChildren.apply(list, pinned);
+                // Not in the latest (just added, offline, or many came after): the visitor always sees their own row
+                if (saved.name && !listed && !saved.id) row(list.children.length + 1, saved.name, saved.date, 'is-you');
+                latest.forEach(function (p) {
+                    row(list.children.length + 1, p.name, shortDate(p.at), p.id === saved.id ? 'is-you' : '');
                 });
-                if (saved.name && !listed) row(list.children.length + 1, saved.name, saved.date, 'is-you');
+                if (saved.id && !listed) row(latest.length ? '..' : list.children.length + 1, saved.name, saved.date, 'is-you');
                 while (list.children.length < 5) row(list.children.length + 1, '---', '', 'is-empty');
-                dialog.querySelector('.lies__note').textContent =
+                dialog.querySelector('[data-stage="hall"] .lies__note').textContent =
                     !saved.name && saved.missed ? 'Nice memory. But only first tries get in.' : '';
             }
 

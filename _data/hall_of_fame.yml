@@ -1,4 +1,5 @@
-# Hall of Fame of the "spot the lie" game (About page). MOM stays first; add people below her, oldest first.
-# Three letters and a short date, both in quotes. The screen always shows at least 5 rows.
+# Hall of Fame of the "spot the lie" game (About page): people pinned at the top, always shown.
+# Everyone else comes from the public list in Firebase (see "About page game" in CLAUDE.md).
+# Three letters and a short date, both in quotes.
 - name: "MOM"
   date: "SINCE 1989"

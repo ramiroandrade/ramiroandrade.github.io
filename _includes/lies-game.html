@@ -3,7 +3,7 @@
                 <p class="lies-end__text" aria-live="polite"></p>
                 <button type="button" class="btn-outline lies-end__button"></button>
             </div>
-            <dialog class="lies" aria-label="You found all three lies">
+            <dialog class="lies" data-list="https://museum-game-2a7ef-default-rtdb.europe-west1.firebasedatabase.app/hallOfFame.json" aria-label="You found all three lies">
                 <div class="lies__crash" data-stage="crash">
                     <div class="lies__crash-text">
                         <p class="lies__crash-title"><span>Ramiro</span></p>
@@ -22,12 +22,13 @@
                 <form class="lies__arcade" data-stage="name" novalidate>
                     <h2>Well done, congratulations!</h2>
                     <label for="lies-name">Enter your initials</label>
-                    <input id="lies-name" class="lies__input" type="text" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="lies-error">
+                    <input id="lies-name" class="lies__input" type="text" maxlength="3" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="lies-error lies-public">
                     <p id="lies-error" class="lies__error" role="alert"></p>
                     <div class="lies__actions">
                         <button type="submit" class="lies__button">OK</button>
                         <button type="button" class="lies__button lies__button--quiet" data-skip>Skip</button>
                     </div>
+                    <p id="lies-public" class="lies__note">Everyone will see your initials and today's date</p>
                 </form>
                 <div class="lies__arcade" data-stage="hall">
                     <h2>Hall of Fame</h2>

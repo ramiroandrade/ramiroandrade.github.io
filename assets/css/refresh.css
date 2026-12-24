@@ -2416,7 +2416,7 @@ main:has(#about-me) ~ .site-footer {
 @media screen and (max-width: 480px) {
     .lies__crash  { font-size: 1.25rem; }
     .lies__arcade { font-size: .75rem; }
-    #about .lies .lies__list li { grid-template-columns: 2em 4em 1fr; }
+    #about .lies .lies__list li { grid-template-columns: 2.5em 4em 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
     .lies__cursor,
