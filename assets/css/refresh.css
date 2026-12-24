@@ -673,6 +673,14 @@ html {
     font-size: 1rem;
     line-height: 1.4;
 }
+.facts .todo {   /* a value still missing: fill it in and remove the class before publishing */
+    display: inline-block;
+    padding: 0 8px;
+    border: 1px dashed #F5A25D;
+    border-radius: 4px;
+    background: rgba(19, 19, 19, .55);
+    color: #F5A25D;
+}
 .shot__cover {
     display: block;
     width: calc(100% - 40px);
@@ -698,6 +706,9 @@ html {
 .shot__cover--art.nextbus  { --tint: #2E7D5B; padding-top: 4%; }
 .shot__cover--art.onboard  { --tint: #F07A2E; }
 .shot__cover--art.seatback { --tint: #243E8F; --focus: right bottom; }
+/* Ground: the same neutral box as the images inside the cases (.img-wrapper), light or dark with the theme */
+.shot__cover--art.ground           { background: #F0F2F5; }
+.dark-mode .shot__cover--art.ground { background: #23262A; }
 /* Emochi: the whole phone, on Emochi's own gradient (styles.css) */
 .shot__cover.emochi {
     aspect-ratio: 2120 / 1400;
@@ -716,8 +727,6 @@ html {
     .case-hero h1 {
         font-size: 3.5rem;
         letter-spacing: -2px;
-        /* May run past the text column, up to the cover's right edge, so most titles fit on one line */
-        margin-right: calc(-1 * clamp(0px, (100vw - 780px) / 2, 160px));
     }
     .case-hero p {
         font-size: 1.2rem;
