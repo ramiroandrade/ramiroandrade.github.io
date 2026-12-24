@@ -1,6 +1,9 @@
 {%- assign is_home = false -%}
 {%- if page.url == '/' or page.url == '/index.html' -%}{%- assign is_home = true -%}{%- endif -%}
-    <header class="site-header{% if page.case_study %} site-header--case{% else %} is-plain{% endif %}">
+{%- assign has_toggle = false -%}
+{%- if page.case_study -%}{%- assign has_toggle = true -%}{%- endif -%}
+{%- if page.url contains '/playground/' and page.url != '/playground/' -%}{%- assign has_toggle = true -%}{%- endif -%}
+    <header class="site-header{% if has_toggle %} site-header--case{% else %} is-plain{% endif %}">
         <nav class="site-header__nav" aria-label="Main">
 {%- if is_home %}
             <a href="#hero" data-section="hero" aria-current="true"><span data-label="Home">Home</span></a>
@@ -15,8 +18,8 @@
 {%- endif %}
             <span class="site-header__indicator" aria-hidden="true"></span>
         </nav>
-        {%- comment -%} Light/dark toggle: shown on case studies. Every page has it so the header can grow or shrink smoothly between pages {%- endcomment %}
-        <button class="site-header__mode" type="button" onclick="myFunction()" aria-label="Toggle light and dark mode"{% unless page.case_study %} tabindex="-1" aria-hidden="true"{% endunless %}></button>
+        {%- comment -%} Light/dark toggle: shown on case studies and on each Playground project. Every page has it so the header can grow or shrink smoothly between pages {%- endcomment %}
+        <button class="site-header__mode" type="button" onclick="myFunction()" aria-label="Toggle light and dark mode"{% unless has_toggle %} tabindex="-1" aria-hidden="true"{% endunless %}></button>
     </header>
     <script>
         // Active-item underline: sits at the bottom of the header, as wide as the active label.

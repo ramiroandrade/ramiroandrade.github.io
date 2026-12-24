@@ -1472,6 +1472,135 @@ main:has(#about-me) ~ .site-footer {
     #case-study .stats span { font-size: 1rem; }
 }
 
+/* Quotes: same quiet card as the results, with a small quotation mark and who said it above the text */
+#case-study .case-study__quote {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 24px;
+    border: 1px solid rgba(0, 0, 0, .08);
+    border-radius: 8px;
+    background: #F7F7F8;
+}
+#case-study .case-study__quote.u-mt0 {
+    margin-top: 0;
+}
+#case-study .case-study__quote::before {
+    content: none;             /* the old blue badge */
+}
+#case-study .case-study__quote .label-caps {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    color: #5F6368;
+    opacity: 1;
+}
+#case-study .case-study__quote .label-caps::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background: #3B6FE0;
+    -webkit-mask: var(--quote-mark) center / contain no-repeat;
+            mask: var(--quote-mark) center / contain no-repeat;
+    --quote-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 5.5c-4 1.2-7 4.3-7 9v4h7v-7H5.2M21 5.5c-4 1.2-7 4.3-7 9v4h7v-7h-4.8'/%3E%3C/svg%3E");
+}
+#case-study .case-study__quote blockquote {
+    margin: 0;
+}
+#case-study .case-study__quote p {
+    color: #333;
+    font-family: var(--font);
+    font-size: 1.25rem !important;   /* beats the old !important in styles.css */
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.5;
+}
+.dark-mode #case-study .case-study__quote {
+    border-color: rgba(255, 255, 255, .08);
+    background: #181818;
+}
+.dark-mode #case-study .case-study__quote .label-caps {
+    color: #A3A7AD;
+}
+.dark-mode #case-study .case-study__quote .label-caps::before {
+    background: #6C9DFF;
+}
+@media (min-width: 768px) {
+    #case-study .case-study__quote { padding: 32px; }
+    #case-study .case-study__quote p { font-size: 1.375rem !important; }
+}
+
+/* Light theme: small faded text needs a bit more strength on white (4.5:1) */
+body:not(.dark-mode) :is(.label-caps, .site-footer p.site-footer__name, .site-footer__links a) {
+    opacity: .75;
+}
+body:not(.dark-mode) .site-footer__links a:is(:hover, :focus-visible) {
+    opacity: 1;
+}
+/* Light theme: a thin edge for images whose own background is white */
+body:not(.dark-mode) .has-line img {
+    border: 1px solid rgba(0, 0, 0, .12);
+    border-radius: inherit;
+}
+
+/* Highlights: an outlined card with a small sparkle, a title and one line of text (the title is optional) */
+#case-study .case-study__highlight {
+    position: relative;
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 24px 24px 24px 56px;
+    border: 1px solid rgba(0, 0, 0, .1);
+    border-radius: 8px;
+    background: none;
+    text-align: left;
+}
+#case-study .case-study__highlight + .case-study__highlight {
+    margin-top: -24px;         /* two in a row sit 16px apart */
+}
+#case-study .case-study__highlight::before {
+    content: "";
+    position: absolute;
+    left: 24px;
+    top: 27px;
+    width: 20px;
+    height: 20px;
+    background: #3B6FE0;
+    -webkit-mask: var(--sparkle) center / contain no-repeat;
+            mask: var(--sparkle) center / contain no-repeat;
+    --sparkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M10 2.5c.7 4.6 2.4 6.3 7 7-4.600.7-6.300 2.400-7 7-.7-4.600-2.400-6.300-7-7 4.600-.7 6.300-2.400 7-7z'/%3E%3Cpath d='M19 15c.3 2 1 2.700 3 3-2 .3-2.700 1-3 3-.3-2-1-2.700-3-3 2-.3 2.700-1 3-3z' fill='%23000' stroke-width='.8'/%3E%3C/svg%3E");
+}
+#case-study .case-study__highlight p {
+    margin: 0;
+    color: #4A4D52;
+    font-size: 1rem;
+    font-weight: var(--body-weight);
+    line-height: 1.6;
+}
+#case-study .case-study__highlight .case-study__highlight-title {
+    margin-bottom: 4px;
+    color: #1C1C1C;
+    font-family: var(--font);
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.45;
+}
+.dark-mode #case-study .case-study__highlight {
+    border-color: rgba(255, 255, 255, .14);
+}
+.dark-mode #case-study .case-study__highlight::before {
+    background: #6C9DFF;
+}
+.dark-mode #case-study .case-study__highlight p {
+    color: #C4C7CC;
+}
+.dark-mode #case-study .case-study__highlight .case-study__highlight-title {
+    color: #F2F2F2;
+}
+@media (min-width: 768px) {
+    #case-study .case-study__highlight { padding: 28px 32px 28px 68px; }
+    #case-study .case-study__highlight::before { left: 32px; top: 31px; }
+}
+
 /* Reserve the bold width so labels don't shift when they become active (header menu, before/after toggle).
    Markup: <span data-label="Same text">Same text</span> */
 .site-header__nav a span,
