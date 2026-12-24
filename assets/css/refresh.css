@@ -1782,16 +1782,25 @@ body:not(.dark-mode) .has-line img {
 /* Playable flow: screens stacked in a grey box, buttons over the tappable areas.
    Markup: div.proto[data-proto] > .proto__stage > .proto__screen.screen[data-screen][data-hint] (img + button.proto__hot[data-go]),
    with p.proto__hint above the stage and ol.proto__dots below it. Script: _includes/scripts/banking-proto.html */
+/* PayMe: every phone screen is as wide, and so as tall, as the ones in the loan story */
+#shot-page {
+    --screen-w: 290px;
+}
+.screens--payme picture {
+    flex-basis: var(--screen-w);
+}
 #shot-page .proto {        /* #shot-page: beats the page's .img-wrapper__no-padding padding */
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 20px;
     padding: 32px 20px 24px;
+    max-width: 780px;            /* same box as .img-wrapper.screens */
+    border-radius: 6px;
 }
 .proto__stage {
     display: grid;
-    width: min(100%, 300px);
+    width: min(100%, var(--screen-w));
 }
 .proto__screen {
     grid-area: 1 / 1;
@@ -1982,7 +1991,7 @@ body:not(.dark-mode) .has-line img {
         padding: 40px;
     }
     .scrolly__stage .screen {
-        width: 290px;
+        width: var(--screen-w);
     }
     /* A plain crossfade: the new screen fades in on top while the old one waits underneath,
        so they never mix. No slide, so screens that share a layout (sign → fingerprint) don't jump. */
