@@ -1198,10 +1198,10 @@ a.next-project {
         justify-content: center;
         gap: 80px;
     }
-    /* 700px tall: a real phone (375 x 780) at 90%. The game inside is scaled with it, so it still
+    /* 600px tall: a real phone (375 x 780) at 77%. The game inside is scaled with it, so it still
        lays out at a real phone's width */
     .device {
-        --phone: .897;
+        --phone: .769;
         width: calc(375px * var(--phone));
         padding: calc(12px * var(--phone));
         border-radius: calc(56px * var(--phone));
