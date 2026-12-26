@@ -3,7 +3,7 @@ layout: default
 title: "Art Crush"
 noindex: true
 description: "A two-player game to find out how well you know each other's taste in art and design, made to be played at a museum or gallery."
-image: /assets/img/playground/art-crush-start.png
+image: /assets/img/playground/art-crush-start-screen.png
 wait_for: ac-phone
 ---
     <main>
@@ -21,10 +21,10 @@ wait_for: ac-phone
                 <div class="device" id="ac-phone">
                     <span class="device__island" aria-hidden="true"></span>
                     <div class="device__screen">
-                        <img class="device__poster" src="../../assets/img/playground/art-crush-start.png" alt="Art Crush start screen: enter your name to create a room, or join one with a 4-letter code">
+                        <img class="device__poster" src="../../assets/img/playground/art-crush-start-screen.png" alt="Art Crush start screen: enter your name to create a room, or join one with a 4-letter code">
                     </div>
                 </div>
-                <button type="button" class="btn-outline btn-outline--s game-stage__reset" hidden>Reset game</button>
+                <button type="button" class="btn-outline btn-outline--s game-stage__reset">Reset game</button>
             </div>
             <div class="game-stage__info">
                 <h2 class="game-stage__title">How to play</h2>
@@ -80,16 +80,24 @@ wait_for: ac-phone
             frame.title = 'Art Crush, playable';
             frame.allow = 'clipboard-write; web-share';
             frame.className = 'device__frame';
-            // The start-screen image stays on top until the game has loaded, so the phone is never blank
+            // The game loads once the phone has landed (page transition), under the start-screen image,
+            // which then fades out: nothing changes on the screen while the phone is moving.
+            requestAnimationFrame(function () {
+                Promise.resolve(window.pageArrived).then(function () { screen.prepend(frame); });
+            });
             frame.addEventListener('load', function () {
                 var poster = screen.querySelector('.device__poster');
-                if (poster) setTimeout(function () { poster.remove(); }, 400);
+                if (!poster) return;
+                frame.contentDocument.fonts.ready.then(function () {
+                    setTimeout(function () {
+                        poster.classList.add('is-leaving');
+                        setTimeout(function () { poster.remove(); }, 400);
+                    }, 300);
+                });
             });
-            screen.prepend(frame);
 
             // Reset: forget the room this browser was in and load the start screen again
             var reset = document.querySelector('.game-stage__reset');
-            reset.hidden = false;
             reset.addEventListener('click', function () {
                 try { localStorage.removeItem('artCrush.session'); } catch (e) {}
                 frame.src = '/art-crush/?framed&reset=' + Date.now();

@@ -56,6 +56,10 @@
                 document.documentElement.classList.toggle('vt-no-morph',
                     !!(e.viewTransition && to && isList(to.url) && isList(location.href)));
             });
+            // Resolves when the transition into this page has ended (pages can wait for it before heavy work)
+            window.addEventListener('pagereveal', function (e) {
+                window.pageArrived = e.viewTransition ? e.viewTransition.finished.catch(function () {}) : null;
+            });
             // Coming back to this page from the cache: names on again
             window.addEventListener('pageshow', function () {
                 document.documentElement.classList.remove('vt-no-morph');

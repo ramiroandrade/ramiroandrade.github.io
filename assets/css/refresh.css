@@ -1207,17 +1207,19 @@ a.next-project {
     gap: 20px;
 }
 .game-stage__reset {
+    display: none;               /* mobile has no game inside the phone */
     background: none;
     cursor: pointer;
 }
 
 /* Realistic phone: dark body with a metal edge, side buttons, a Dynamic Island and a rounded screen */
 .device {
+    --phone: .6667;              /* size against a real phone (375 x 780): 250px wide */
     position: relative;
-    width: 250px;
+    width: calc(375px * var(--phone));
     aspect-ratio: 375 / 780;
-    padding: 11px;
-    border-radius: 46px;
+    padding: calc(12px * var(--phone));
+    border-radius: calc(56px * var(--phone));
     background: #0d0d0e;
     box-shadow:
         inset 0 0 0 2px #3a3a3d,
@@ -1250,10 +1252,10 @@ a.next-project {
 .device__island {
     position: absolute;
     z-index: 2;
-    top: 20px;
+    top: calc(24px * var(--phone));
     left: 50%;
     width: 30%;
-    height: 22px;
+    height: calc(30px * var(--phone));
     transform: translateX(-50%);
     border-radius: 999px;
     background: #000;
@@ -1263,7 +1265,7 @@ a.next-project {
     width: 100%;
     height: 100%;
     overflow: hidden;
-    border-radius: 36px;
+    border-radius: calc(44px * var(--phone));
     background: #f1ede4;
 }
 .device__poster,
@@ -1278,6 +1280,11 @@ a.next-project {
     inset: 0;
     object-fit: cover;
     object-position: top;
+}
+.device__poster.is-leaving {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease;
 }
 
 @media screen and (min-width: 768px) {
@@ -1294,16 +1301,9 @@ a.next-project {
        lays out at a real phone's width */
     .device {
         --phone: .769;
-        width: calc(375px * var(--phone));
-        padding: calc(12px * var(--phone));
-        border-radius: calc(56px * var(--phone));
     }
-    .device__island {
-        top: calc(24px * var(--phone));
-        height: calc(30px * var(--phone));
-    }
-    .device__screen {
-        border-radius: calc(44px * var(--phone));
+    .game-stage__reset {
+        display: inline-block;
     }
     .device__frame {
         width: calc(100% / var(--phone));
@@ -2979,47 +2979,55 @@ body:not(.dark-mode) .has-line img {
 #ac-phone {
     view-transition-name: art-crush-phone;
 }
+:root {
+    --phone-move: .65s cubic-bezier(.45, .05, .15, 1);   /* travel, turn and box: one movement, same start and end */
+}
+::view-transition-group(art-crush-phone),
+::view-transition-group(shot-art-crush) {
+    animation-duration: .65s;
+    animation-timing-function: cubic-bezier(.45, .05, .15, 1);
+}
 ::view-transition-group(art-crush-phone) {
-    animation-duration: .5s;
-    animation-timing-function: cubic-bezier(.3, .8, .2, 1);
     z-index: 1;
 }
 /* The card cuts the phone at the bottom: that cut opens on the way in and closes on the way back */
 ::view-transition-image-pair(art-crush-phone) {
-    animation: vt-phone-cut .5s cubic-bezier(.3, .8, .2, 1) both;
+    animation: vt-phone-cut var(--phone-move) both;
 }
+/* Only the game's phone turns. It swaps with the card's image while it is in the image's exact pose
+   (--tilted), so nothing shifts or changes size: at the start on the way in, at the end on the way back. */
 ::view-transition-old(art-crush-phone),
 ::view-transition-new(art-crush-phone) {
-    --tilted: translate(2.6%, 4%) perspective(2100px) rotateZ(1deg) rotateX(11deg) rotateY(29deg) scale(1.06);
-    --untilted: translate(-2.6%, -4%) matrix(1.0784, -.1185, .0188, .9591, 0, 0);   /* the same turn, undone */
+    --tilted: translate(5.8%, 3.5%) perspective(2300px) rotateZ(1deg) rotateX(11deg) rotateY(29deg) scale(1.068, 1.054);
     width: 100%;
     height: auto;
-    aspect-ratio: 375 / 780;     /* both turn around the same centre, also when the card has cut the phone */
+    aspect-ratio: 375 / 780;     /* same box for both, also when the card has cut the phone */
     object-fit: contain;
     object-position: top;
     mix-blend-mode: normal;
 }
-/* Back to the card: the straight phone turns away */
+/* Back to the card */
 ::view-transition-old(art-crush-phone) {
-    animation: vt-turn-to .5s cubic-bezier(.3, .8, .2, 1) both, vt-fade-out .1s linear .16s both;
-    --to: var(--tilted);
+    animation: vt-phone-tilt var(--phone-move) both, vt-fade-out .06s linear .56s both;
 }
 ::view-transition-new(art-crush-phone) {
-    animation: vt-turn-from .5s cubic-bezier(.3, .8, .2, 1) both, vt-fade-in .16s linear both;
-    --from: var(--untilted);
-    transform-origin: 52.6% 54%;     /* the middle of the phone in the tilted image */
+    animation: vt-fade-in .1s linear .46s both;
 }
-/* Into the game page: the tilted phone turns to face you */
+/* Into the game page */
 html:has(#ac-phone)::view-transition-image-pair(art-crush-phone) {
     animation-name: vt-phone-uncut;
 }
-html:has(#ac-phone)::view-transition-old(art-crush-phone) { --to: var(--untilted); transform-origin: 52.6% 54%; }
-html:has(#ac-phone)::view-transition-new(art-crush-phone) { --from: var(--tilted); transform-origin: 50% 50%; }
+html:has(#ac-phone)::view-transition-old(art-crush-phone) {
+    animation: vt-fade-out .06s linear .08s both;
+}
+html:has(#ac-phone)::view-transition-new(art-crush-phone) {
+    animation: vt-phone-face var(--phone-move) both, vt-fade-in .08s linear both;
+}
 /* From or to any other page there is no pair: just fade */
-::view-transition-old(art-crush-phone):only-child { animation: vt-fade-out .12s ease-in both; }
-::view-transition-new(art-crush-phone):only-child { animation: vt-fade-in .2s ease-out .05s both; }
-@keyframes vt-turn-to   { to   { transform: var(--to); } }
-@keyframes vt-turn-from { from { transform: var(--from); } }
+html:root::view-transition-old(art-crush-phone):only-child { animation: vt-fade-out .12s ease-in both; }
+html:root::view-transition-new(art-crush-phone):only-child { animation: vt-fade-in .2s ease-out .05s both; }
+@keyframes vt-phone-face { from { transform: var(--tilted); } }
+@keyframes vt-phone-tilt { to   { transform: var(--tilted); } }
 @keyframes vt-phone-cut {
     from { clip-path: inset(-100px); }
     25%, to { clip-path: inset(-100px -100px 0); }
