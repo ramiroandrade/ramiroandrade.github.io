@@ -38,6 +38,10 @@
     <link rel="icon" type="image/png" href="/assets/img/favicon-32x32.png" sizes="32x32">
     <link rel="icon" type="image/png" href="/assets/img/favicon-16x16.png" sizes="16x16">
     <meta name="theme-color" content="#131313" />
+    {%- if page.wait_for %}
+    <!-- Page transitions: don't show the page until this element exists, so there is something to morph into -->
+    <link rel="expect" href="#{{ page.wait_for }}" blocking="render">
+    {%- endif %}
     <script>
         // Page transitions: project images morph only between a list and that project's own page.
         // Between two list pages (Home, Work, Playground) the same project would morph from a home

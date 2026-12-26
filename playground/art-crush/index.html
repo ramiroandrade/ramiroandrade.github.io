@@ -4,6 +4,7 @@ title: "Art Crush"
 noindex: true
 description: "A two-player game to find out how well you know each other's taste in art and design, made to be played at a museum or gallery."
 image: /assets/img/playground/art-crush-start.png
+wait_for: ac-phone
 ---
     <main>
         <section class="case-hero">
@@ -79,7 +80,12 @@ image: /assets/img/playground/art-crush-start.png
             frame.title = 'Art Crush, playable';
             frame.allow = 'clipboard-write; web-share';
             frame.className = 'device__frame';
-            screen.replaceChildren(frame);
+            // The start-screen image stays on top until the game has loaded, so the phone is never blank
+            frame.addEventListener('load', function () {
+                var poster = screen.querySelector('.device__poster');
+                if (poster) setTimeout(function () { poster.remove(); }, 400);
+            });
+            screen.prepend(frame);
 
             // Reset: forget the room this browser was in and load the start screen again
             var reset = document.querySelector('.game-stage__reset');

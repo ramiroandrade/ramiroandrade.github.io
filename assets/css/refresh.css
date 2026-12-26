@@ -770,8 +770,7 @@ html {
     margin: 0;
 }
 .card.payme .project__img--phone img,    /* landscape shots: crop around the phone */
-.card.emochi .project__img--phone img,
-.card.art-crush .project__img--phone img {
+.card.emochi .project__img--phone img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -779,9 +778,6 @@ html {
 }
 .card.emochi .project__img--phone img {
     object-position: 50% 0;      /* the phone sits in the middle of this image */
-}
-.card.art-crush .project__img--phone img {
-    object-position: 58% 0;      /* the tilted phone leans right of the image's centre */
 }
 @media screen and (max-width: 767px) {
     .card.playground .project__img--phone { overflow: hidden; }
@@ -1016,6 +1012,56 @@ a.next-project {
 .grid-item.vt-banking .tile__media {
     position: relative;
 }
+/* Art Crush card and home tile: the tilted 3D phone and its shadow, two images placed in millimetres of the
+   real phone (--mm). The phone's box is cut where the card ends; it's what travels to the game page. */
+.card.art-crush .project__img,
+.grid-item.vt-art-crush .tile__media {
+    position: relative;
+}
+.ac-mockup {
+    position: absolute;
+    inset: 0;
+    container-type: size;
+    transition: transform .6s var(--ease-out);
+}
+.ac-mockup > * {
+    --mm: max(100cqh / 120.6, 100cqw / 100.5);
+    --x: 50%;
+    position: absolute;
+}
+.card.art-crush .ac-mockup > * {
+    --mm: calc(100cqh / 104);
+    --x: calc(58% - 13.7 * var(--mm));
+}
+.ac-mockup__phone {
+    top: calc(8.2 * var(--mm));
+    bottom: 0;
+    left: calc(var(--x) - 33 * var(--mm));
+    width: calc(66.6 * var(--mm));
+    overflow: hidden;
+}
+.ac-mockup .ac-mockup__shadow {
+    top: calc(5.7 * var(--mm));
+    left: calc(var(--x) - 51 * var(--mm));
+    width: calc(112.8 * var(--mm));
+    max-width: none;
+    height: auto;
+    margin: 0;
+}
+.ac-mockup .ac-mockup__phone img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    margin: 0;
+}
+.card:hover .ac-mockup img,
+.tile:hover > .card .ac-mockup img {
+    transform: none;             /* the whole mockup zooms, not each image */
+}
+.tile:hover > .card .ac-mockup {
+    transform: scale(1.03);
+}
 /* Phone screenshot: centred and bleeding off the bottom of the box */
 .tile__media--phone {
     align-items: flex-start;
@@ -1213,6 +1259,7 @@ a.next-project {
     background: #000;
 }
 .device__screen {
+    position: relative;
     width: 100%;
     height: 100%;
     overflow: hidden;
@@ -1227,6 +1274,8 @@ a.next-project {
     border: 0;
 }
 .device__poster {
+    position: absolute;          /* over the game until it has loaded */
+    inset: 0;
     object-fit: cover;
     object-position: top;
 }
@@ -2903,7 +2952,8 @@ body:not(.dark-mode) .has-line img {
 }
 /* Between two list pages nothing morphs (set by the script in head.html) */
 .vt-no-morph .card .project__img,
-.vt-no-morph .grid-item .tile__media {
+.vt-no-morph .grid-item .tile__media,
+.vt-no-morph .ac-mockup__phone {
     view-transition-name: none;
 }
 ::view-transition-group(.project) {
@@ -2921,6 +2971,62 @@ body:not(.dark-mode) .has-line img {
 }
 ::view-transition-new(.project) {
     animation: vt-fade-in .2s ease-out .05s both;
+}
+
+/* Art Crush: the phone travels on its own, over the box. It turns from tilted (card) to facing you
+   (game page) and back; the angles are the ones the 3D phone was drawn with. */
+.ac-mockup__phone,
+#ac-phone {
+    view-transition-name: art-crush-phone;
+}
+::view-transition-group(art-crush-phone) {
+    animation-duration: .5s;
+    animation-timing-function: cubic-bezier(.3, .8, .2, 1);
+    z-index: 1;
+}
+/* The card cuts the phone at the bottom: that cut opens on the way in and closes on the way back */
+::view-transition-image-pair(art-crush-phone) {
+    animation: vt-phone-cut .5s cubic-bezier(.3, .8, .2, 1) both;
+}
+::view-transition-old(art-crush-phone),
+::view-transition-new(art-crush-phone) {
+    --tilted: translate(2.6%, 4%) perspective(2100px) rotateZ(1deg) rotateX(11deg) rotateY(29deg) scale(1.06);
+    --untilted: translate(-2.6%, -4%) matrix(1.0784, -.1185, .0188, .9591, 0, 0);   /* the same turn, undone */
+    width: 100%;
+    height: auto;
+    aspect-ratio: 375 / 780;     /* both turn around the same centre, also when the card has cut the phone */
+    object-fit: contain;
+    object-position: top;
+    mix-blend-mode: normal;
+}
+/* Back to the card: the straight phone turns away */
+::view-transition-old(art-crush-phone) {
+    animation: vt-turn-to .5s cubic-bezier(.3, .8, .2, 1) both, vt-fade-out .1s linear .16s both;
+    --to: var(--tilted);
+}
+::view-transition-new(art-crush-phone) {
+    animation: vt-turn-from .5s cubic-bezier(.3, .8, .2, 1) both, vt-fade-in .16s linear both;
+    --from: var(--untilted);
+    transform-origin: 52.6% 54%;     /* the middle of the phone in the tilted image */
+}
+/* Into the game page: the tilted phone turns to face you */
+html:has(#ac-phone)::view-transition-image-pair(art-crush-phone) {
+    animation-name: vt-phone-uncut;
+}
+html:has(#ac-phone)::view-transition-old(art-crush-phone) { --to: var(--untilted); transform-origin: 52.6% 54%; }
+html:has(#ac-phone)::view-transition-new(art-crush-phone) { --from: var(--tilted); transform-origin: 50% 50%; }
+/* From or to any other page there is no pair: just fade */
+::view-transition-old(art-crush-phone):only-child { animation: vt-fade-out .12s ease-in both; }
+::view-transition-new(art-crush-phone):only-child { animation: vt-fade-in .2s ease-out .05s both; }
+@keyframes vt-turn-to   { to   { transform: var(--to); } }
+@keyframes vt-turn-from { from { transform: var(--from); } }
+@keyframes vt-phone-cut {
+    from { clip-path: inset(-100px); }
+    25%, to { clip-path: inset(-100px -100px 0); }
+}
+@keyframes vt-phone-uncut {
+    from { clip-path: inset(-100px -100px 0); }
+    to   { clip-path: inset(-100px); }
 }
 
 /* --------------------------------------------------------------------------
@@ -2943,6 +3049,7 @@ body:not(.dark-mode) .has-line img {
         transform: none;
     }
     ::view-transition-group(*),
+    ::view-transition-image-pair(*),
     ::view-transition-old(*),
     ::view-transition-new(*) {
         animation: none !important;

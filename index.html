@@ -147,8 +147,11 @@ description: "Ramiro is a product designer who enjoys creating solutions that si
                 </div>
                 <div class="grid">
                     <a href="playground/art-crush/" class="grid-item large tile vt-art-crush" data-aos="fade-up" data-aos-duration="1500">
-                        <div class="tile__media card tile__media--fill">
-                            <img loading="lazy" decoding="async" src="assets/img/playground/art-crush-tile.webp" alt="">
+                        <div class="tile__media card">
+                            <div class="ac-mockup">   <!-- the phone is its own layer, so it can travel to the game page -->
+                                <img class="ac-mockup__shadow" loading="lazy" decoding="async" src="assets/img/playground/art-crush-phone-shadow.webp" width="345" height="587" alt="">
+                                <div class="ac-mockup__phone"><img loading="lazy" decoding="async" src="assets/img/playground/art-crush-phone.webp" width="740" height="1667" alt=""></div>
+                            </div>
                         </div>
                         <p class="tile__caption">Art Crush <span class="label-caps">Date game</span></p>
                     </a>
