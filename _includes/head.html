@@ -43,9 +43,9 @@
     <link rel="expect" href="#{{ page.wait_for }}" blocking="render">
     {%- endif %}
     <script>
-        // Page transitions: project images morph only between a list and that project's own page.
-        // Between two list pages (Home, Work, Playground) the same project would morph from a home
-        // tile into a Playground card, so the leaving page drops its names: with no pair, nothing morphs.
+        // Page transitions: project images morph only from a list (Home, Work, Playground) into the project's page.
+        // Going to a list, the leaving page drops its names, so nothing morphs: coming back from a project its
+        // cover is usually far above the screen, and between two lists the same project would jump around.
         (function () {
             function isList(url) {
                 var p = new URL(url, location.href).pathname.replace(/index\.html$/, '');
@@ -54,7 +54,7 @@
             window.addEventListener('pageswap', function (e) {
                 var to = e.activation && e.activation.entry;
                 document.documentElement.classList.toggle('vt-no-morph',
-                    !!(e.viewTransition && to && isList(to.url) && isList(location.href)));
+                    !!(e.viewTransition && to && isList(to.url)));
             });
             // Resolves when the transition into this page has ended (pages can wait for it before heavy work)
             window.addEventListener('pagereveal', function (e) {

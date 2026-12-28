@@ -1,0 +1,21 @@
+    <script>
+        // Play button over videos that haven't been played: <video data-play controls poster aria-label="what it shows">.
+        // Case studies get it from case-study.html; other pages load it with scripts: [video-play]
+        // Without this script the video simply shows its own controls.
+        document.querySelectorAll('video[data-play]').forEach(function (video) {
+            var button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'video-play';
+            button.setAttribute('aria-label', 'Play video: ' + (video.getAttribute('aria-label') || ''));
+            button.innerHTML = '<span class="video-play__icon"><svg viewBox="-14 -14 28 28" aria-hidden="true"><path d="M-4.7-9.3V9.3L9.9 0Z"/></svg></span>';
+            video.controls = false;
+            video.after(button);
+            button.addEventListener('click', function () {
+                video.controls = true;
+                button.classList.add('is-done');
+                video.focus({ preventScroll: true });
+                var playing = video.play();
+                if (playing) playing.catch(function () {});   // the controls are there to try again
+            }, { once: true });
+        });
+    </script>

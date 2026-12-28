@@ -21,8 +21,8 @@
     </script>
     <script>
         // Before / after (.compare): the toggle buttons or a click on the image switch versions.
-        // Markup: figure.compare[data-compare] > .compare__toggle > button.compare__btn × 2
-        //         + .compare__frame > img × 2 (same order as the buttons; the visible one has aria-pressed="true")
+        // Markup: figure.compare[data-compare] > .compare__toggle > button.compare__btn × 2 (or more, for steps)
+        //         + .compare__frame > img × as many (same order as the buttons; the visible one has aria-pressed="true")
         document.querySelectorAll('[data-compare]').forEach(function (compare) {
             var buttons = [].slice.call(compare.querySelectorAll('.compare__btn'));
             var images = [].slice.call(compare.querySelectorAll('.compare__frame img'));
@@ -53,10 +53,11 @@
                 if (b.getAttribute('aria-pressed') === 'true') current = i;
             });
             compare.querySelector('.compare__frame').addEventListener('click', function () {
-                show(current === 0 ? 1 : 0, true);
+                show((current + 1) % images.length, true);
             });
             show(current, false);
             if (document.fonts) document.fonts.ready.then(function () { place(false); });
             window.addEventListener('resize', function () { place(false); });
         });
     </script>
+{% include scripts/video-play.html %}

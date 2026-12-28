@@ -576,6 +576,38 @@ html {
         object-position: left top;
     }
 }
+/* Seatback card: the seat from the cover, cut out, on the card's blue. It bleeds off the bottom and right */
+.card.immfly.seatback .project__img { background: none; }
+.card.immfly.seatback .project__img picture {
+    display: block;
+    height: 100%;
+}
+.card.immfly.seatback .project__img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 28px 0 0 20px;
+    box-sizing: border-box;
+    object-fit: cover;
+    object-position: left top;
+}
+@media screen and (min-width: 768px) {
+    /* Sized by the box's width, standing on the card's bottom edge, so most of the screen stays in view */
+    .card.immfly.seatback .project__img picture {
+        display: flex;
+        align-items: flex-end;
+    }
+    .card.immfly.seatback .project__img img {
+        flex: none;
+        width: 118%;
+        max-width: none;
+        height: auto;
+        padding: 0;
+    }
+}
+@media screen and (min-width: 1200px) {
+    .card.immfly.seatback .project__img img { width: 135%; }
+}
 /* Case heroes that match their Work card: Seatback in the card's blue (#243E8F),
    Ground in Immfly's pink (#E12B56), with the same multi-colour mesh as the other heroes */
 .case-hero.immfly.seatback {
@@ -620,7 +652,14 @@ html {
 }
 .case-hero--work {
     color: #FFF;
+    /* One dark layer over every case gradient (an inset shadow is painted above the background and
+       below the text). --dim is how dark: raise or lower it here, or per case below */
+    --dim: .42;
+    box-shadow: inset 0 0 0 100vmax rgba(10, 10, 12, var(--dim));
 }
+.case-hero--work.dgi { --dim: .56; }      /* the brightest greens */
+.case-hero--work.devoto { --dim: .52; }
+.case-hero--work.onboard { --dim: .2; }   /* already darker than the rest */
 .case-hero .wrapper {
     max-width: 780px;
     margin: 0 auto;
@@ -707,7 +746,6 @@ html {
 .dark-mode .shot__cover--art { background: #23262A; }
 .shot__cover--art.gubuy,
 .shot__cover--art.dgi      { --focus: left top; }
-.shot__cover--art.seatback { --focus: right bottom; }
 .shot__cover--art.nextbus  { padding-top: 4%; }
 .shot__cover--art.devoto   { padding-top: 5%; object-fit: contain; }
 /* Emochi: the whole phone, on Emochi's own gradient (styles.css) */
@@ -1125,6 +1163,24 @@ a.next-project {
 }
 .dark-mode #shot-page .case-study__paragraph {
     color: #e3e3e3;
+}
+/* Numbered lists: the number sits in a small square with the fill and border of the next-project box */
+.case-study__ol li::before {
+    box-sizing: border-box;
+    width: 32px;
+    height: 32px;
+    min-width: 0;
+    padding: 0;
+    border: 1px solid #DFDFDF;
+    border-radius: 4px;
+    background: #F6F6F6;
+    color: #333;
+    line-height: 30px;
+}
+.dark-mode .case-study__ol li::before {
+    border-color: rgba(255, 255, 255, .08);
+    background: #181818;
+    color: #E3E3E3;
 }
 /* Art Crush "How to play" list uses the case-study numbered list; space it like a paragraph */
 #shot-page .case-study__ol {
@@ -1739,6 +1795,105 @@ body:not(.dark-mode) .has-line img {
     flex: 1 1 auto;
 }
 
+/* One interface component (a control, a widget) instead of a whole screen: small, centred in the box */
+.screens--component picture { flex-basis: 400px; }
+/* A single interface component with its own background, straight on the page */
+.component-shot {
+    max-width: 534px;
+    margin: 32px auto 0;
+}
+.component-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+.component-shot .is-compact { width: 49.6%; }    /* same scale as the full version */
+.component-shot + .caption { margin-top: 16px; }
+
+/* Play button over a video that hasn't been played (video[data-play], script in case-study.html).
+   It covers the whole video; once pressed it goes away and the browser's own controls take over */
+.video-play {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--img-radius);
+    background: rgba(0, 0, 0, .35);
+    cursor: pointer;
+    transition: background-color var(--fast) ease, opacity var(--fast) ease, visibility var(--fast);
+}
+.video-play__icon {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 999px;
+    background: #fff;
+    color: #131313;
+    transition: transform var(--medium) var(--ease-out);
+}
+.video-play__icon svg {
+    width: 28px;
+    height: 28px;
+    fill: currentColor;         /* rounded corners; the drawing is centred by the triangle's weight, not its box */
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+}
+@media (hover: hover) {
+    .video-play:hover { background: rgba(0, 0, 0, .2); }
+    .video-play:hover .video-play__icon { transform: scale(1.08); }
+}
+.video-play:focus-visible {
+    outline: 3px solid #6C9DFF;
+    outline-offset: 3px;
+}
+.video-play.is-done {
+    opacity: 0;
+    visibility: hidden;
+}
+@media (max-width: 479px) {
+    .video-play__icon { width: 48px; height: 48px; }
+    .video-play__icon svg { width: 22px; height: 22px; }
+}
+.vid-wrapper__full:has(> .video-play),
+.vid-wrapper:has(> .video-play) { position: relative; }
+.vid-wrapper > .video-play {     /* phone recordings: only over the video, centred in its box */
+    width: 100%;
+    max-width: 308px;
+    margin: 0 auto;
+    border-radius: 0;
+}
+
+/* Videos of the seatback platform play inside a rendered seatback screen (seatback-device-slim.webp, transparent
+   around it), as wide as the case images. Its screen is a flat 16:9 area placed in % of the image (34.1 x 22.54) */
+.seatback-frame {
+    position: relative;
+    max-width: 780px;
+    margin: 0 auto;
+    aspect-ratio: 34.1 / 22.54;
+    background: url(../img/immfly-seatback/seatback-device-slim.webp) center / 100% 100% no-repeat;
+}
+.seatback-frame > video,
+.seatback-frame > .video-play {
+    position: absolute;
+    left: 6.012%;
+    top: 10.037%;
+    width: 87.977%;
+    height: 74.867%;
+}
+.seatback-frame > video {
+    display: block;
+    object-fit: cover;
+    clip-path: none;
+    background: #000;
+}
+.seatback-frame > .video-play { border-radius: 0; }
+
 /* A single app screen, square corners (plain screenshot, not a device mockup).
    Used by the banking prototype and loan story. */
 .screen {
@@ -2145,6 +2300,10 @@ body:not(.dark-mode) .has-line img {
 }
 .compare__toggle.has-thumb .compare__btn[aria-pressed="true"] {
     background: none;
+}
+/* More than two options: tighter, so they fit on a phone */
+@media (max-width: 479px) {
+    .compare__toggle--many .compare__btn { padding: 8px 12px; }
 }
 .compare__btn:focus-visible {
     outline: 2px solid #6C9DFF;
@@ -2937,6 +3096,7 @@ body:not(.dark-mode) .has-line img {
 .card.nextbus .project__img, .shot__cover.vt-nextbus { view-transition-name: project-nextbus; }
 .card.immfly.onboard .project__img, .shot__cover.vt-immfly-onboard { view-transition-name: project-immfly-onboard; }
 .card.immfly.ground .project__img, .shot__cover.vt-immfly-ground { view-transition-name: project-immfly-ground; }
+.card.immfly.seatback .project__img, .shot__cover.vt-immfly-seatback { view-transition-name: project-immfly-seatback; }
 /* Playground tiles <-> their page cover.
    The name goes on the tile's clipped image box, not the <img>: a named element is drawn on its own
    layer during the transition, so an <img> would spill outside the tile until it ends. */
@@ -2953,7 +3113,10 @@ body:not(.dark-mode) .has-line img {
 /* Between two list pages nothing morphs (set by the script in head.html) */
 .vt-no-morph .card .project__img,
 .vt-no-morph .grid-item .tile__media,
-.vt-no-morph .ac-mockup__phone {
+.vt-no-morph .ac-mockup__phone,
+.vt-no-morph .shot__cover,
+.vt-no-morph .game-stage,
+.vt-no-morph #ac-phone {
     view-transition-name: none;
 }
 ::view-transition-group(.project) {

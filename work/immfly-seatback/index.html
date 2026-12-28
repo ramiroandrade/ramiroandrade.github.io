@@ -4,7 +4,7 @@ title: "Immfly · Seatback products"
 case_study: true
 noindex: true   # draft: remove this line when the TODO notes are done
 description: "Designing the in-flight entertainment passengers use on the screens built into the back of each seat."
-image: /assets/img/immfly/img-immfly.png
+image: /assets/img/immfly-seatback/cover-dark-og.jpg   # the cover, 1200 × 630
 ---
     <main>
         <div class="case-study__header">
@@ -23,54 +23,223 @@ image: /assets/img/immfly/img-immfly.png
                     <div><dt>Role</dt><dd>Product Designer</dd></div>
                     <div><dt>Tasks</dt><dd>UX / UI Design</dd></div>
                     <div><dt>Duration</dt><dd class="todo">X months</dd></div>
-                    <div><dt>Key figure</dt><dd class="todo">Any number</dd></div>
+                    <div><dt>Key figure</dt><dd>2.4m users monthly</dd></div>
                 </dl>
             </div>
         </section>
         <picture>
-            <img class="shot__cover shot__cover--art seatback" src="../../assets/img/immfly/IFE-3.png" alt="">
+            <img class="shot__cover vt-immfly-seatback" src="../../assets/img/immfly-seatback/cover-dark.webp" width="2120" height="1400" alt="">
         </picture>
         <section id="case-study" class="scroll-point">
             <div class="wrapper">
-                <div class="todo-note">
-                    Replace the cover image above (a cut-out from this page, for now) with a seatback screen mockup, and use the same image on this project's card in work/index.html.
-                </div>
-
                 <p class="case-study__chapter">Introduction</p>
                 <h3 class="case-study__h3">Client</h3>
-                <p class="case-study__paragraph">Immfly designs and builds in-flight entertainment (IFE) solutions and connected digital services for airlines such as British Airways, Iberia, LEVEL and Vueling, as well as its own white-label products.</p>
+                <p class="case-study__paragraph">As part of our contract with the IAG group, I worked on their in-flight entertainment (IFE) solutions, mainly for British Airways and Iberia.</p>
                 <h3 class="case-study__h3">Challenge</h3>
-                <p class="case-study__paragraph">Seatback screens are fixed to the seat in front, at arm's length, and passengers use them for hours. The interface has to be easy to use by touch or with a remote, readable in a dark cabin, and work for many airlines, each with its own brand and content.</p>
-                <div class="todo-note">
-                    Check the challenge above and make it specific to this project:
-                    <ul>
-                        <li>Which airline(s) and aircraft it's for, and whether it's a new platform or a redesign</li>
-                        <li>The hardware: screen sizes, touch only or also a handset/remote, anything unusual about the devices</li>
-                        <li>Anything that made it hard: content licensing, many languages, pairing with the passenger's phone, offline</li>
-                    </ul>
-                </div>
+                <p class="case-study__paragraph">This IFE platform offers movies, TV shows, audio, games, shopping and the controls of the seat itself, all in one place. Passengers use it for hours, by touch, often in a dark cabin and sometimes under turbulence.</p>
                 <h3 class="case-study__h3">My role</h3>
-                <div class="todo-note">
-                    Add your role: what you owned (flows, UI, components, testing), who you worked with, and the timeline.
-                </div>
+                <p class="case-study__paragraph">I was the sole designer while working on this project. I worked closely with the product owner and the technical manager to follow the business requirements and understand the technical limitations.</p>
+                <p class="case-study__paragraph">In this case I will show 3 pieces of work on that platform: a new feature to watch a movie together with other passengers; creating a favourites list; and a proposal to redesign the whole platform.</p>
 
-                <p class="case-study__chapter">The experience</p>
-                <h2 class="case-study__h2">TODO: a headline about the main problem you solved</h2>
-                <div class="todo-note">
-                    Show the core of the product: the home screen and how passengers browse and start a movie, series, music or game. Add 2–3 screens with captions, and explain the main design decisions (navigation, layout for a big fixed screen, how it works with a remote).
+                <p class="case-study__chapter">Watch Party</p>
+                <h2 class="case-study__h2">Watching together, a few rows apart</h2>
+                <p class="case-study__paragraph">Families and friends don't always get seats together. Watch Party is a new feature that lets one passenger invite up to five others to watch the same movie at the same time, each on their own screen, and even send reactions to what's happening on screen.</p>
+                <p class="case-study__paragraph">The host invites people by seat number, follows who has joined from a lobby, and starts a 10-second countdown for everyone.</p>
+                <div class="seatback-frame">
+                    <video data-play controls muted playsinline preload="metadata" poster="../../assets/img/immfly-seatback/watch-party-poster.webp" aria-label="The host opens Watch Party from a movie, invites four seats, waits in the lobby and starts the countdown">
+                        <source src="../../assets/img/immfly-seatback/watch-party-fast.mp4" type="video/mp4">
+                    </video>
                 </div>
+                <p class="caption">The host's Watch Party flow, from the movie page to the countdown</p>
+                <h3 class="case-study__h3">Being invited</h3>
+                <p class="case-study__paragraph">The invitation shows who it's from and which movie it is, so guests can decide without leaving what they're doing. They can accept, decline, or decline all invitations if they'd rather not be disturbed.</p>
+                <p class="case-study__paragraph">Originally, the idea was to let the host input their name so the invitation could be clearer and more personal. There was a worry from the airline that this could be abused to write obscenities so we opted to go with just the seat.</p>
+                <div class="img-wrapper__no-padding">
+                    <picture>
+                        <img loading="lazy" decoding="async" src="../../assets/img/immfly-seatback/watch-party-invite.webp" alt="An invitation from seat 11A to watch The Worst Person in the World, with buttons to accept, decline or decline all invitations">
+                    </picture>
+                </div>
+                <p class="caption">The invitation, on the guest&#39;s screen</p>
+                <h3 class="case-study__h3">Keeping it friendly</h3>
+                <p class="case-study__paragraph">Anyone can type any seat number, so the feature had to protect passengers from unwanted invitations. Hosts see a reminder to use it responsibly, invitations expire, and someone who said no can only be invited once more.</p>
+                <div class="img-wrapper__no-padding">
+                    <picture>
+                        <img loading="lazy" decoding="async" src="../../assets/img/immfly-seatback/watch-party-invite-again.webp" alt="A message asking the host to confirm a second invitation to seat 21C, which already rejected the first one">
+                    </picture>
+                </div>
+                <p class="caption">Inviting someone who already said no asks for confirmation, and it only works once</p>
+                <h3 class="case-study__h3">Reacting together</h3>
+                <p class="case-study__paragraph">Passengers in different rows can't look at each other or whisper. Reactions let them share a moment without pausing the movie or covering it for long: pick one of five emojis and it floats up over the screen, then fades away.</p>
+                <div class="seatback-frame">
+                    <video data-play controls muted playsinline preload="metadata" poster="../../assets/img/immfly-seatback/watch-party-reactions-poster.webp" aria-label="A guest opens the reactions while the movie plays and picks the crying face: the controls disappear and four crying faces float up over the movie and fade away">
+                        <source src="../../assets/img/immfly-seatback/watch-party-reactions.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <p class="caption">A guest sends a reaction during the movie</p>
 
-                <p class="case-study__chapter">A key flow</p>
-                <h2 class="case-study__h2">TODO: a headline about one flow in detail</h2>
-                <div class="todo-note">
-                    Tell one design decision in detail: the options you considered, what you tested, and why you chose this one. For example: resuming what you were watching, the flight map, ordering food from the seat, or pairing your phone.
+                <p class="case-study__chapter">Favourites</p>
+                <h2 class="case-study__h2">A list for the whole flight</h2>
+                <p class="case-study__paragraph">On a long flight you find more than one thing you'd like to watch. Favourites lets passengers save movies, TV shows and audio as they browse, and come back to them later.</p>
+                <div class="seatback-frame">
+                    <video data-play controls muted playsinline preload="metadata" poster="../../assets/img/immfly-seatback/favourites-poster.webp" aria-label="A movie is added to favourites: a message covers the poster to confirm it, and then a heart appears on the poster">
+                        <source src="../../assets/img/immfly-seatback/favourites-add.mp4" type="video/mp4">
+                    </video>
                 </div>
+                <p class="caption">Adding a movie to Favourites</p>
+                <p class="case-study__paragraph">From then on, you would find your added media when accessing My Favourites from any of the content sections. You would be shown first the favourites from that category but you would also be able to navigate through categories inside your favourites.</p>
+                <div class="img-wrapper__no-padding">
+                    <picture>
+                        <img loading="lazy" decoding="async" src="../../assets/img/immfly-seatback/favourites-list-three.webp" alt="The My Favourites page, with tabs for movies, TV shows and audio. Three movies are saved, Tenet, Bill &amp; Ted Face the Music and The Wolf of Snow Hollow, each with a button to remove it">
+                    </picture>
+                </div>
+                <p class="caption">My Favourites, opened from the movies section</p>
+                <p class="case-study__paragraph">Back on the movies page, a heart icon in the top left corner of the poster makes your favourites easy to spot.</p>
+                <div class="img-wrapper__no-padding">
+                    <picture>
+                        <img loading="lazy" decoding="async" src="../../assets/img/immfly-seatback/favourites-grid-three.webp" alt="The movies page, where the posters of Bill &amp; Ted Face the Music, The Wolf of Snow Hollow and Tenet have a heart icon in their top left corner">
+                    </picture>
+                </div>
+                <p class="caption">Favourites marked with a heart in the grid</p>
 
-                <p class="case-study__chapter">Results</p>
-                <h2 class="case-study__h2">What changed for passengers and airlines</h2>
-                <div class="todo-note">
-                    Add whatever results you can share, even approximate: airlines or aircraft now using it, engagement, test results, or what was reused across airlines. If numbers are under NDA, use qualitative results.
+                <p class="case-study__chapter">The redesign</p>
+                <h2 class="case-study__h2">A calmer screen, with the content first</h2>
+                <p class="case-study__paragraph">The current design puts every movie inside its own box, and the logo and flight details take up the top of the screen. The proposal removes the boxes, darkens the background and lets the posters do the work.</p>
+                <figure class="compare" data-compare>
+                    <div class="compare__box img-wrapper__no-padding">
+                        <div class="compare__bar">
+                            <div class="compare__toggle" role="group" aria-label="Show version">
+                                <button type="button" class="compare__btn" aria-pressed="false"><span data-label="Before">Before</span></button>
+                                <button type="button" class="compare__btn" aria-pressed="true"><span data-label="After">After</span></button>
+                            </div>
+                        </div>
+                        <div class="compare__frame">
+                            <img loading="lazy" decoding="async" src="../../assets/img/immfly-seatback/grid-old.webp" alt="Before: the movies page, with each poster inside a blue box and the flight details as text in the header">
+                            <img loading="lazy" decoding="async" src="../../assets/img/immfly-seatback/grid-new.webp" alt="After: the movies page on a darker background, with larger posters without boxes, a page title and the flight progress in the header">
+                        </div>
+                    </div>
+                    <figcaption class="caption">The movies page. Click the image or the buttons to compare.</figcaption>
+                </figure>
+                <ol class="case-study__ol">
+                    <li><span><strong>Larger posters:</strong> without the boxes around them, they gain space on the same screen.</span></li>
+                    <li><span><strong>Genre and duration together:</strong> what you need to choose a movie, right above its title.</span></li>
+                    <li><span><strong>Volume and brightness in the header:</strong> one tap away, without opening the menu.</span></li>
+                </ol>
+                <h3 class="case-study__h3">How long until we land?</h3>
+                <p class="case-study__paragraph">The flight time was two lines of text. I turned it into a small component that shows the progress of the flight at a glance and opens the map. It also has a compressed version for when there's less room, which keeps only the time left and the map.</p>
+                <div class="component-shot">
+                    <picture>
+                        <img loading="lazy" decoding="async" width="1068" height="160" src="../../assets/img/immfly-seatback/flight-time-full.webp" alt="The flight time component: a plane moving along a line from BCN to LHR, the time left, 01:34hs, and a Map button">
+                    </picture>
                 </div>
+                <p class="caption">The full version, with the route</p>
+                <div class="component-shot">
+                    <picture>
+                        <img loading="lazy" decoding="async" width="530" height="160" class="is-compact" src="../../assets/img/immfly-seatback/flight-time-compact.webp" alt="The compressed flight time component: a plane icon, the time left, 01:34hs, and a Map button">
+                    </picture>
+                </div>
+                <p class="caption">The compressed version</p>
+                <h2 class="case-study__h2">Settings: a page of their own</h2>
+                <p class="case-study__paragraph">Settings used to share a panel with the main menu: eight sections, three sliders and eight buttons at once. In the proposal they get their own page, with fewer and larger controls, and each row shows its current state, such as the headphones you're connected to.</p>
+                <figure class="compare" data-compare>
+                    <div class="compare__box img-wrapper__no-padding">
+                        <div class="compare__bar">
+                            <div class="compare__toggle" role="group" aria-label="Show version">
+                                <button type="button" class="compare__btn" aria-pressed="false"><span data-label="Before">Before</span></button>
+                                <button type="button" class="compare__btn" aria-pressed="true"><span data-label="After">After</span></button>
+                            </div>
+                        </div>
+                        <div class="compare__frame">
+                            <img loading="lazy" decoding="async" src="../../assets/img/immfly-seatback/settings-old.webp" alt="Before: a panel with the eight menu sections, three sliders and eight settings buttons">
+                            <img loading="lazy" decoding="async" src="../../assets/img/immfly-seatback/settings-new.webp" alt="After: a settings page with switches for the reading light and cabin crew, and four rows for headphones, language, accessibility and parental controls">
+                        </div>
+                    </div>
+                    <figcaption class="caption">The settings, before and after</figcaption>
+                </figure>
+                <h3 class="case-study__h3">Headphones, step by step</h3>
+                <p class="case-study__paragraph">Connecting headphones used to happen in a small area at the bottom of the menu. In the proposal it's a page that lists the devices nearby, shows which one is connecting, and confirms when it's done.</p>
+                <figure class="compare" data-compare>
+                    <div class="compare__box img-wrapper__no-padding">
+                        <div class="compare__bar">
+                            <div class="compare__toggle compare__toggle--many" role="group" aria-label="Show version">
+                                <button type="button" class="compare__btn" aria-pressed="false"><span data-label="Before">Before</span></button>
+                                <button type="button" class="compare__btn" aria-pressed="true"><span data-label="Choose">Choose</span></button>
+                                <button type="button" class="compare__btn" aria-pressed="false"><span data-label="Connect">Connect</span></button>
+                                <button type="button" class="compare__btn" aria-pressed="false"><span data-label="Done">Done</span></button>
+                            </div>
+                        </div>
+                        <div class="compare__frame">
+                            <img loading="lazy" decoding="async" src="../../assets/img/immfly-seatback/headphones-old.webp" alt="Before: the headphones option open at the bottom of the menu panel, with a button to discover more devices">
+                            <img loading="lazy" decoding="async" src="../../assets/img/immfly-seatback/headphones-choose.webp" alt="After, step 1: a list of nearby headphones, each with a Connect button">
+                            <img loading="lazy" decoding="async" src="../../assets/img/immfly-seatback/headphones-connecting.webp" alt="After, step 2: the chosen headphones show Connecting and the others fade">
+                            <img loading="lazy" decoding="async" src="../../assets/img/immfly-seatback/headphones-connected.webp" alt="After, step 3: a message confirms the headphones are connected, with a button to disconnect">
+                        </div>
+                    </div>
+                    <figcaption class="caption">Before, and the three steps of the new flow</figcaption>
+                </figure>
+                <h3 class="case-study__h3">Parental controls, spelled out</h3>
+                <p class="case-study__paragraph">The old control asked parents to pick one rating code and work out what it allowed. The new one describes each rating and lets them show or hide it on its own.</p>
+                <figure class="compare" data-compare>
+                    <div class="compare__box img-wrapper__no-padding">
+                        <div class="compare__bar">
+                            <div class="compare__toggle" role="group" aria-label="Show version">
+                                <button type="button" class="compare__btn" aria-pressed="false"><span data-label="Before">Before</span></button>
+                                <button type="button" class="compare__btn" aria-pressed="true"><span data-label="After">After</span></button>
+                            </div>
+                        </div>
+                        <div class="compare__frame">
+                            <img loading="lazy" decoding="async" src="../../assets/img/immfly-seatback/parental-old.webp" alt="Before: five small buttons with rating codes, from None to NC-17">
+                            <img loading="lazy" decoding="async" src="../../assets/img/immfly-seatback/parental-new.webp" alt="After: a list with each rating and its description, with a switch to show or hide it">
+                        </div>
+                    </div>
+                    <figcaption class="caption">Parental controls, before and after</figcaption>
+                </figure>
+                <h3 class="case-study__h3">Controls made for fingers</h3>
+                <p class="case-study__paragraph">From the header, volume and brightness open in a panel of their own, and both work the same way. The first version is a classic slider with a button at each end.</p>
+                <div class="img-wrapper screens screens--component">
+                    <picture>
+                        <img loading="lazy" decoding="async" src="../../assets/img/immfly-seatback/volume-slider.webp" alt="The volume panel at 50%, with a thin slider between two buttons and a mute option">
+                    </picture>
+                </div>
+                <p class="caption">First version: a slider with two buttons</p>
+                <p class="case-study__paragraph">The second turns the whole bar into the control, so there's a much larger area to touch.</p>
+                <div class="img-wrapper screens screens--component">
+                    <picture>
+                        <img loading="lazy" decoding="async" src="../../assets/img/immfly-seatback/volume-bar.webp" alt="The volume panel at 50%, with a thick bar that fills up and a mute option">
+                    </picture>
+                </div>
+                <p class="caption">Second version: the whole bar is the control</p>
+                <h2 class="case-study__h2">Search: finding something to watch, not just a title</h2>
+                <p class="case-study__paragraph">In the current search the keyboard fills half of the screen, the text you type has no visible field, and the results are squeezed into what's left. The proposal gives the results the full width, and the keyboard only appears while you type.</p>
+                <figure class="compare" data-compare>
+                    <div class="compare__box img-wrapper__no-padding">
+                        <div class="compare__bar">
+                            <div class="compare__toggle" role="group" aria-label="Show version">
+                                <button type="button" class="compare__btn" aria-pressed="false"><span data-label="Before">Before</span></button>
+                                <button type="button" class="compare__btn" aria-pressed="true"><span data-label="After">After</span></button>
+                            </div>
+                        </div>
+                        <div class="compare__frame">
+                            <img loading="lazy" decoding="async" src="../../assets/img/immfly-seatback/search-old.webp" alt="Before: a large keyboard on the left half of the screen and the results cut off on the right">
+                            <img loading="lazy" decoding="async" src="../../assets/img/immfly-seatback/search-open.webp" alt="After: a search field at the top, filters below it, movies across the full width and a compact keyboard over them">
+                        </div>
+                    </div>
+                    <figcaption class="caption">The search, before and after</figcaption>
+                </figure>
+                <p class="case-study__paragraph">Once the keyboard closes, the movies take the full width of the screen, with the same large posters as the movies page.</p>
+                <div class="img-wrapper__no-padding">
+                    <picture>
+                        <img loading="lazy" decoding="async" src="../../assets/img/immfly-seatback/search-movies.webp" alt="The search page with five movies in a row and filters for genre, mood and duration">
+                    </picture>
+                </div>
+                <p class="caption">The search, with the keyboard closed</p>
+                <h3 class="case-study__h3">Filters for the undecided</h3>
+                <p class="case-study__paragraph">Many people don't have a title in mind. Genre, mood and duration help them narrow the list without typing, and each filter opens in place, so the results stay in view.</p>
+                <div class="vid-wrapper__full">
+                    <video data-play controls muted playsinline preload="metadata" poster="../../assets/img/immfly-seatback/search-filters-poster.webp" aria-label="The genre filter opens in place, scrolls sideways through its options and closes again">
+                        <source src="../../assets/img/immfly-seatback/search-filters-demo.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <p class="caption">The genre filter opening in place</p>
 
                 <div class="case-study__navigator">
                     <a href="../immfly-ground/" class="card next-project">
