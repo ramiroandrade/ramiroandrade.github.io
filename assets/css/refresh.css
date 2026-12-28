@@ -579,7 +579,7 @@ html {
 /* gub.uy card: the page from the cover, cut out, on the card's blue. It bleeds off the right and bottom */
 #last-projects .card.gubuy .project__img,
 #work .card.gubuy .project__img {
-    background: url(../img/gubuy/card-culture.webp) left top / cover no-repeat;
+    background: url(../img/gubuy/card-stage.webp) left top / cover no-repeat;
 }
 /* Seatback card: the seat from the cover, cut out, on the card's purple. It bleeds off the bottom and right */
 .card.immfly.seatback .project__img { background: none; }
@@ -1909,22 +1909,22 @@ body:not(.dark-mode) .has-line img {
 .browser__url {
     display: block;
     overflow: hidden;
-    height: 22px;
+    height: 26px;
     padding: 0 14px;
     border-radius: 999px;
     background: var(--address);
     font-family: "Open Sans", sans-serif;
     font-size: .6875rem;
-    line-height: 22px;
+    line-height: 26px;
     text-align: center;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 @media (max-width: 767px) {
-    .browser__bar { grid-template-columns: auto minmax(0, 1fr); gap: 12px; height: 30px; padding: 0 8px 0 12px; }
+    .browser__bar { grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding: 0 8px 0 12px; }
     .browser__lights { gap: 6px; }
     .browser__lights i { width: 9px; height: 9px; }
-    .browser__url { height: 18px; padding: 0 8px; font-size: .625rem; line-height: 18px; }
+    .browser__url { padding: 0 8px; }
 }
 /* The switch sits below the window, on the same line as the caption (stacked on mobile) */
 .compare.compare--bare {
@@ -1940,7 +1940,7 @@ body:not(.dark-mode) .has-line img {
 .compare--bare .caption { margin: 0; }
 @media (min-width: 768px) {
     .compare--bare { grid-template-columns: 1fr auto; align-items: center; }
-    .compare--bare .browser { grid-column: 1 / -1; }
+    .compare--bare :is(.browser, .phone-box) { grid-column: 1 / -1; }
     .compare--bare .compare__bar { grid-area: 2 / 2; }
     .compare--bare .caption { grid-area: 2 / 1; justify-self: start; text-align: left; }
 }
@@ -2097,6 +2097,39 @@ body:not(.dark-mode) .has-line img {
     border-radius: 9.5% / 4.3%;
 }
 .phone .screen { box-shadow: none; }
+/* The phone of the Emochi cover, seen from the front: a 3D render with a hole (emochi/pixel-phone-front.webp, 932×1699).
+   A 360×640 screen or recording fits the hole:
+   div.phone.phone--pixel > div > img|video */
+.phone--pixel { aspect-ratio: 932 / 1699; }
+.phone--pixel::before { background: #060607; border-radius: 13% / 7.1%; box-shadow: 0 4px 10px rgba(0, 0, 0, .35), 0 24px 48px rgba(0, 0, 0, .35); }
+.phone--pixel::after { background-image: url(../img/emochi/pixel-phone-front.webp); }
+.phone--pixel > * { inset: 7.475% 6.87% 7.475% 5.9%; border-radius: 0; }
+.phone--pixel :is(img, video) { display: block; width: 100%; height: 100%; object-fit: fill; }   /* all of the screen shows, up to the frame */
+.phone--pixel .compare__frame { width: auto; background: #F5F5F5; }
+.phone--pixel .video-play { border-radius: 0; }
+/* The box behind those phones, in the same grey as the other case images. In a switch (.compare--bare) it takes the
+   place of .browser */
+.phone-box {
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 780px;
+    margin: 32px auto 0;
+    padding: 40px 20px;
+    overflow: hidden;           /* keeps the phone's shadow inside */
+    border-radius: var(--img-radius);
+    background: #F0F2F5;
+}
+.dark-mode .phone-box { background: #23262A; }
+.phone-box .phone { --phone-w: 290px; }
+.compare--bare .phone-box { margin: 0; }
+/* A phone on its own (a video, not a switch): straight on the page, no box */
+.phone-box--bare, .dark-mode .phone-box--bare { padding: 0; overflow: visible; background: none; }
+.phone-box--bare + .caption { margin-top: 36px; }   /* clear of the phone's shadow */
+@media (max-width: 767px) {
+    .phone-box .phone { --phone-w: 240px; }
+}
 .phone > .screen { aspect-ratio: auto; }
 
 /* Layers over a screen, placed in % of the 360×800 Figma frame. They play when a parent
