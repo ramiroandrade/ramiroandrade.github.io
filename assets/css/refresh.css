@@ -1456,7 +1456,7 @@ a.next-project {
         inset: 0;
     }
 }
-/* Site footer: one quiet row. Name on the left, small links on the right; stacks on mobile.
+/* Site footer: one quiet row. City on the left, small links on the right; stacks on mobile.
    (#mini-footer in styles.css is the old footer, still used by the pages on the old design.) */
 .site-footer {
     margin-top: 120px;
@@ -1474,7 +1474,7 @@ a.next-project {
     padding-top: 28px;
     padding-bottom: 32px;
 }
-.site-footer p.site-footer__name {
+.site-footer p.site-footer__place {
     margin: 0;
     font-size: inherit;
     line-height: 1.5;
@@ -1494,6 +1494,12 @@ a.next-project {
     text-decoration: none;
     opacity: .6;
     transition: opacity var(--fast) ease;
+}
+/* Same download icon as the resume card in About */
+.site-footer__links a.site-footer__resume {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
 }
 .site-footer__links a:hover,
 .site-footer__links a:focus-visible {
@@ -1574,6 +1580,11 @@ main:has(#about-me) ~ .site-footer {
     border-top-color: rgba(0, 0, 0, .08);
     border-radius: 8px;
     background: #F7F7F8;
+}
+/* An odd number of cards: the last one fills the row, with its text centred */
+#case-study .stats > div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    text-align: center;
 }
 #case-study .stats strong {
     margin: 0;
@@ -1664,7 +1675,7 @@ main:has(#about-me) ~ .site-footer {
 }
 
 /* Light theme: small faded text needs a bit more strength on white (4.5:1) */
-body:not(.dark-mode) :is(.label-caps, .site-footer p.site-footer__name, .site-footer__links a) {
+body:not(.dark-mode) :is(.label-caps, .site-footer p.site-footer__place, .site-footer__links a) {
     opacity: .75;
 }
 body:not(.dark-mode) .site-footer__links a:is(:hover, :focus-visible) {
@@ -1855,7 +1866,7 @@ body:not(.dark-mode) .has-line img {
 }
 .thin-strip img { display: block; width: 100%; min-width: 760px; height: auto; }
 
-/* Play button over a video that hasn't been played (video[data-play], script in case-study.html).
+/* Play button over a video that hasn't been played (video[data-play], script in video-play.html).
    It covers the whole video; once pressed it goes away and the browser's own controls take over */
 .video-play {
     position: absolute;
@@ -1956,6 +1967,38 @@ body:not(.dark-mode) .has-line img {
     object-position: top;
 }
 
+/* A phone around a screen: div.phone > .screen (or .proto__stage). The frame is a 3D render with a hole for the
+   screen (phone-frame.webp, 713×1443), the same phone as the PayMe cover and card. Set the width; the height follows. */
+.phone {
+    position: relative;
+    width: min(100%, var(--phone-w, 330px));
+    aspect-ratio: 713 / 1443;
+}
+.phone::before {                /* soft shadow behind the body */
+    content: "";
+    position: absolute;
+    inset: 1% 2%;
+    border-radius: 15% / 7.4%;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .28);
+}
+.phone::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: url(../img/uishots/banking/phone-frame.webp) center / 100% 100% no-repeat;
+    pointer-events: none;
+}
+.phone > * {                    /* a hair larger than the hole, so no gap shows */
+    position: absolute;
+    inset: 2.77% 6.9%;
+    width: auto;
+    overflow: hidden;
+    border-radius: 9.5% / 4.3%;
+}
+.phone .screen { box-shadow: none; }
+.phone > .screen { aspect-ratio: auto; }
+
 /* Layers over a screen, placed in % of the 360×800 Figma frame. They play when a parent
    .is-active appears (the prototype's current screen, the story's current step) and rest
    on their final look otherwise, so a screen fading out never jumps. */
@@ -2023,13 +2066,6 @@ body:not(.dark-mode) .has-line img {
 /* Playable flow: screens stacked in a grey box, buttons over the tappable areas.
    Markup: div.proto[data-proto] > .proto__stage > .proto__screen.screen[data-screen][data-hint] (img + button.proto__hot[data-go]),
    with p.proto__hint above the stage and ol.proto__dots below it. Script: _includes/scripts/banking-proto.html */
-/* PayMe: every phone screen is as wide, and so as tall, as the ones in the loan story */
-#shot-page {
-    --screen-w: 290px;
-}
-.screens--payme picture {
-    flex-basis: var(--screen-w);
-}
 #shot-page .proto {        /* #shot-page: beats the page's .img-wrapper__no-padding padding */
     display: flex;
     flex-direction: column;
@@ -2040,7 +2076,6 @@ body:not(.dark-mode) .has-line img {
 }
 .proto__stage {
     display: grid;
-    width: min(100%, var(--screen-w));
 }
 .proto__screen {
     grid-area: 1 / 1;
@@ -2207,13 +2242,12 @@ body:not(.dark-mode) .has-line img {
     }
     .scrolly__step.is-active { opacity: 1; }
     .scrolly__step .case-study__paragraph { margin-bottom: 0; }
-    .scrolly__img.screen {
+    .scrolly__img.phone {
         order: -1;                   /* screen first, so the screens line up across cards */
         align-self: flex-start;      /* keep the screen's own proportions instead of stretching */
         width: auto;
-        height: min(50svh, 420px);
-        margin: 0 0 16px;
-        border-radius: var(--img-radius);       /* no box around it on mobile, so the screen itself is rounded */
+        height: min(54svh, 460px);
+        margin: 0 0 24px;
     }
 }
 @media (min-width: 900px) {
@@ -2227,12 +2261,10 @@ body:not(.dark-mode) .has-line img {
         display: flex;
         justify-content: center;
         position: sticky;
-        top: max(88px, calc(50vh - 330px));
-        margin: 0;                /* fill the column instead of shrinking to the screen */
-        padding: 40px;
-    }
-    .scrolly__stage .screen {
-        width: var(--screen-w);
+        --phone-w: clamp(240px, calc((100vh - 168px) * .494), 330px);   /* the whole phone fits below the menu */
+        top: max(88px, calc(50vh - var(--phone-w) - 28px));             /* centred: the phone is about twice as tall as wide */
+        margin: 0;                /* fill the column instead of shrinking to the phone */
+        padding: 28px;
     }
     /* A plain crossfade: the new screen fades in on top while the old one waits underneath,
        so they never mix. No slide, so screens that share a layout (sign → fingerprint) don't jump. */
@@ -2268,7 +2300,7 @@ body:not(.dark-mode) .has-line img {
 
 /* Before / after: one box with a toggle bar on top and two images below, switched with the toggle
    or by clicking the image. The box reuses .img-wrapper__no-padding (same width, background and
-   corners as the other case images). Script: _includes/scripts/case-study.html */
+   corners as the other case images). Script: _includes/scripts/compare.html */
 .compare {
     margin: 0;
 }
@@ -2365,6 +2397,21 @@ body:not(.dark-mode) .has-line img {
 }
 .compare__frame img[aria-hidden="true"] {
     opacity: 0;
+}
+/* The images inside a phone (.compare__device > .phone > .compare__frame) */
+.compare__device {
+    display: flex;
+    justify-content: center;
+    padding: 32px 20px 40px;
+}
+#shot-page .compare__box:has(.compare__device) {
+    max-width: 780px;           /* same box as the playable flow */
+    margin-left: auto;
+    margin-right: auto;
+}
+.compare__device .compare__frame {
+    width: auto;                /* the phone sets it */
+    background: #F5F5F5;        /* so the phone's background doesn't show through the crossfade */
 }
 
 /* Text links: no hover animation. Turns off the old blue bar that slid in under links on desktop. */
