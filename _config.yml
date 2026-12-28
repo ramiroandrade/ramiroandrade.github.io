@@ -21,6 +21,7 @@ defaults:
 
 exclude:
   - CLAUDE.md
+  - preview.command
   - Gemfile
   - Gemfile.lock
   - vendor
