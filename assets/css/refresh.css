@@ -1815,10 +1815,10 @@ body:not(.dark-mode) .has-line img {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0 12px;
-    max-width: 780px;
+    max-width: 534px;
     margin: 32px auto 0;
 }
-.palettes .label-caps { margin: 0 0 12px; }
+.palettes .label-caps { margin: 0 0 12px; text-align: center; }
 .palettes ul {
     margin: 0;
     padding: 0;
@@ -1844,16 +1844,16 @@ body:not(.dark-mode) .has-line img {
 .palettes .caption { grid-column: 1 / -1; }
 @media (min-width: 768px) {
     .palettes { gap: 0 24px; }
-    .palettes li { padding: 20px 24px; }
+    .palettes li { padding: 16px 20px; }
 }
-/* A long, thin crop of a screen (a header): wider than the text, and swiped sideways on mobile */
-.wide-strip {
-    max-width: 1060px;
+/* A long, thin crop of a screen (a header): as wide as the other images, and swiped sideways on mobile */
+.thin-strip {
+    max-width: 780px;
     margin: 32px auto 0;
     overflow-x: auto;
     border-radius: var(--img-radius);
 }
-.wide-strip img { display: block; width: 100%; min-width: 760px; height: auto; }
+.thin-strip img { display: block; width: 100%; min-width: 760px; height: auto; }
 
 /* Play button over a video that hasn't been played (video[data-play], script in case-study.html).
    It covers the whole video; once pressed it goes away and the browser's own controls take over */
