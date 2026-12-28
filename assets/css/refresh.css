@@ -515,12 +515,12 @@ html {
     }
 }
 
-/* Work card colours: Nextbus uses DGI's green, Seatback uses Devoto's blue */
+/* Work card colours: Nextbus uses DGI's green, Seatback uses Emochi's purple (gub.uy has Devoto's blue, in styles.css) */
 .card.nextbus {
     background-image: linear-gradient(0deg, #131313 50%, #409376 100%);
 }
 .card.immfly.seatback {
-    background-image: linear-gradient(0deg, #131313 50%, #243E8F 100%);
+    background-image: linear-gradient(0deg, #131313 50%, #71369F 100%);
 }
 .card.immfly.onboard {          /* the orange of its case hero */
     background-image: linear-gradient(0deg, #131313 50%, #F07A2E 100%);
@@ -530,7 +530,7 @@ html {
         background-image: linear-gradient(90deg, #131313 50%, #409376 100%);
     }
     .card.immfly.seatback {
-        background-image: linear-gradient(90deg, #131313 50%, #243E8F 100%);
+        background-image: linear-gradient(90deg, #131313 50%, #71369F 100%);
     }
     .card.immfly.onboard {
         background-image: linear-gradient(90deg, #131313 50%, #F07A2E 100%);
@@ -576,12 +576,12 @@ html {
         object-position: left top;
     }
 }
-/* gub.uy card: the page from the cover, cut out, on the card's purple. It bleeds off the right and bottom */
+/* gub.uy card: the page from the cover, cut out, on the card's blue. It bleeds off the right and bottom */
 #last-projects .card.gubuy .project__img,
 #work .card.gubuy .project__img {
     background: url(../img/gubuy/card-culture.webp) left top / cover no-repeat;
 }
-/* Seatback card: the seat from the cover, cut out, on the card's blue. It bleeds off the bottom and right */
+/* Seatback card: the seat from the cover, cut out, on the card's purple. It bleeds off the bottom and right */
 .card.immfly.seatback .project__img { background: none; }
 .card.immfly.seatback .project__img picture {
     display: block;
@@ -613,15 +613,15 @@ html {
 @media screen and (min-width: 1200px) {
     .card.immfly.seatback .project__img img { width: 135%; }
 }
-/* Case heroes that match their Work card: Seatback in the card's blue (#243E8F),
+/* Case heroes that match their Work card: Seatback in the card's purple (#71369F),
    Ground in Immfly's pink (#E12B56), with the same multi-colour mesh as the other heroes */
 .case-hero.immfly.seatback {
     background-color: #131313;
     background-image:
-    radial-gradient(at 88% 12%, hsla(222, 60%, 48%, 1) 0, transparent 55%),
-    radial-gradient(at 28% 28%, hsla(208, 70%, 38%, 1) 0, transparent 60%),
-    radial-gradient(at 86% 86%, hsla(244, 50%, 30%, 1) 0, transparent 78%),
-    radial-gradient(at 0% 96%, hsla(196, 62%, 46%, 1) 0, transparent 68%);
+    radial-gradient(at 88% 12%, hsla(274, 49%, 42%, 1) 0, transparent 55%),
+    radial-gradient(at 28% 28%, hsla(262, 42%, 32%, 1) 0, transparent 60%),
+    radial-gradient(at 86% 86%, hsla(286, 45%, 36%, 1) 0, transparent 78%),
+    radial-gradient(at 0% 96%, hsla(274, 49%, 42%, 1) 0, transparent 68%);
 }
 /* Onboard: the card's orange (#F07A2E) stays top right; it's deeper behind the text, so white reads well on it */
 .case-hero.immfly.onboard {
@@ -1875,19 +1875,18 @@ body:not(.dark-mode) .has-line img {
    .compare__frame when it sits in a switch (figure.compare.compare--bare, no grey box). There, an image's data-url
    changes the address when it is shown (compare.html) */
 .browser {
-    --bar: #E9EBEF;
+    --bar: #D3D6DC;
     --address: #fff;
     --ink: #3C4043;
     max-width: 780px;
     margin: 32px auto 0;
     overflow: hidden;
     border-radius: var(--img-radius);
-    background: #fff;
     box-shadow: 0 0 0 1px rgba(0, 0, 0, .14), 0 24px 48px -24px rgba(0, 0, 0, .35);
 }
 .dark-mode .browser {
-    --bar: #2B2C2F;
-    --address: #1B1C1E;
+    --bar: #1D1E20;
+    --address: #303134;
     --ink: #DADCE0;
     box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 24px 48px -24px rgba(0, 0, 0, .6);
 }
@@ -1898,7 +1897,7 @@ body:not(.dark-mode) .has-line img {
     grid-template-columns: 1fr minmax(0, 420px) 1fr;    /* the address stays centred in the window */
     align-items: center;
     gap: 16px;
-    height: 44px;
+    height: 36px;
     padding: 0 16px;
     background: var(--bar);
     color: var(--ink);
@@ -1908,22 +1907,24 @@ body:not(.dark-mode) .has-line img {
 .browser__lights i:nth-child(2) { background: #FEBC2E; }
 .browser__lights i:nth-child(3) { background: #28C840; }
 .browser__url {
+    display: block;
     overflow: hidden;
+    height: 22px;
     padding: 0 14px;
-    border-radius: 6px;
+    border-radius: 999px;
     background: var(--address);
     font-family: "Open Sans", sans-serif;
-    font-size: .75rem;
-    line-height: 28px;
+    font-size: .6875rem;
+    line-height: 22px;
     text-align: center;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 @media (max-width: 767px) {
-    .browser__bar { grid-template-columns: auto minmax(0, 1fr); gap: 12px; height: 34px; padding: 0 8px 0 12px; }
+    .browser__bar { grid-template-columns: auto minmax(0, 1fr); gap: 12px; height: 30px; padding: 0 8px 0 12px; }
     .browser__lights { gap: 6px; }
     .browser__lights i { width: 9px; height: 9px; }
-    .browser__url { padding: 0 8px; font-size: .6875rem; line-height: 22px; }
+    .browser__url { height: 18px; padding: 0 8px; font-size: .625rem; line-height: 18px; }
 }
 /* The switch sits below the window, on the same line as the caption (stacked on mobile) */
 .compare.compare--bare {
