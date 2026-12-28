@@ -22,7 +22,7 @@ image: /assets/img/immfly-seatback/cover-dark-og.jpg   # the cover, 1200 × 630
                 <dl class="facts">
                     <div><dt>Role</dt><dd>Product Designer</dd></div>
                     <div><dt>Tasks</dt><dd>UX / UI Design</dd></div>
-                    <div><dt>Duration</dt><dd class="todo">X months</dd></div>
+                    <div><dt>Duration</dt><dd>8 months</dd></div>
                     <div><dt>Key figure</dt><dd>2.4m users monthly</dd></div>
                 </dl>
             </div>
@@ -36,7 +36,7 @@ image: /assets/img/immfly-seatback/cover-dark-og.jpg   # the cover, 1200 × 630
                 <h3 class="case-study__h3">Client</h3>
                 <p class="case-study__paragraph">As part of our contract with the IAG group, I worked on their in-flight entertainment (IFE) solutions, mainly for British Airways and Iberia.</p>
                 <h3 class="case-study__h3">Challenge</h3>
-                <p class="case-study__paragraph">This IFE platform offers movies, TV shows, audio, games, shopping and the controls of the seat itself, all in one place. Passengers use it for hours, by touch, often in a dark cabin and sometimes under turbulence.</p>
+                <p class="case-study__paragraph">This IFE platform offers movies, TV shows, audio, games, shopping and the controls of the seat itself, all in one place. Passengers use it for hours, by touch, often in a dark cabin and sometimes under turbulence. The biggest challenge might be the hardware where it lives, due to its limited processing power.</p>
                 <h3 class="case-study__h3">My role</h3>
                 <p class="case-study__paragraph">I was the sole designer while working on this project. I worked closely with the product owner and the technical manager to follow the business requirements and understand the technical limitations.</p>
                 <p class="case-study__paragraph">In this case I will show 3 pieces of work on that platform: a new feature to watch a movie together with other passengers; creating a favourites list; and a proposal to redesign the whole platform.</p>
@@ -103,7 +103,39 @@ image: /assets/img/immfly-seatback/cover-dark-og.jpg   # the cover, 1200 × 630
 
                 <p class="case-study__chapter">The redesign</p>
                 <h2 class="case-study__h2">A calmer screen, with the content first</h2>
-                <p class="case-study__paragraph">The current design puts every movie inside its own box, and the logo and flight details take up the top of the screen. The proposal removes the boxes, darkens the background and lets the posters do the work.</p>
+                <p class="case-study__paragraph">The redesign proposal responds to the need of decluttering the platform, especially the menu, and to make it more easy to use. This is why I proposed to separate menu from settings, create new components and give more space for elements and flows.</p>
+                <h3 class="case-study__h3">Color palette</h3>
+                <p class="case-study__paragraph">This is a change that I had already done on the onboard portal. Change to darker blues, part of their brand identity, for contrast (readability) and context of use (the platform is often used in dark environments).</p>
+                <figure class="palettes">
+                    <div class="palettes__set">
+                        <p class="label-caps">Old</p>
+                        <ul>
+                            <li style="--color: #021B41"><strong>Background</strong><span>#021B41</span><span>16.9:1</span></li>
+                            <li style="--color: #162D50"><strong>Surfaces</strong><span>#162D50</span><span>13.7:1</span></li>
+                            <li style="--color: #2671D3"><strong>Buttons</strong><span>#2671D3</span><span>4.7:1</span></li>
+                        </ul>
+                    </div>
+                    <div class="palettes__set">
+                        <p class="label-caps">New</p>
+                        <ul>
+                            <li style="--color: #021129"><strong>Background</strong><span>#021129</span><span>18.8:1</span></li>
+                            <li style="--color: #16243A"><strong>Surfaces</strong><span>#16243A</span><span>15.5:1</span></li>
+                            <li style="--color: #2E5C99"><strong>Buttons</strong><span>#2E5C99</span><span>6.7:1</span></li>
+                        </ul>
+                    </div>
+                    <figcaption class="caption">The main colors, with the contrast of white text on each one</figcaption>
+                </figure>
+                <h3 class="case-study__h3">The header</h3>
+                <p class="case-study__paragraph">The navigation (Menu) is now separated from the platform's settings (Settings) and I also brought the two most used ones, volume and brightness, one step step before with a direct access to them.</p>
+                <div class="wide-strip">
+                    <picture>
+                        <img loading="lazy" decoding="async" width="2400" height="175" src="../../assets/img/immfly-seatback/header-new.webp" alt="The new header: the Menu button on the left, the flight progress with the map in the center, and volume, brightness and Settings on the right">
+                    </picture>
+                </div>
+                <p class="caption">The new header</p>
+                <p class="case-study__paragraph">I also combined the text indicating the time remaining to destination and the map access into a unique and more visual component. It shows the progress of the flight at a glance and offers the access to the map visualizer. It also has a compressed version for when there's less room.</p>
+                <h3 class="case-study__h3">Media pages</h3>
+                <p class="case-study__paragraph">I made some changes to the grid with decluttering in mind.</p>
                 <figure class="compare" data-compare>
                     <div class="compare__box img-wrapper__no-padding">
                         <div class="compare__bar">
@@ -117,15 +149,17 @@ image: /assets/img/immfly-seatback/cover-dark-og.jpg   # the cover, 1200 × 630
                             <img loading="lazy" decoding="async" src="../../assets/img/immfly-seatback/grid-new.webp" alt="After: the movies page on a darker background, with larger posters without boxes, a page title and the flight progress in the header">
                         </div>
                     </div>
-                    <figcaption class="caption">The movies page. Click the image or the buttons to compare.</figcaption>
+                    <figcaption class="caption">The Movies page</figcaption>
                 </figure>
                 <ol class="case-study__ol">
-                    <li><span><strong>Larger posters:</strong> without the boxes around them, they gain space on the same screen.</span></li>
-                    <li><span><strong>Genre and duration together:</strong> what you need to choose a movie, right above its title.</span></li>
-                    <li><span><strong>Volume and brightness in the header:</strong> one tap away, without opening the menu.</span></li>
+                    <li><span><strong>Bigger posters:</strong> without the boxes around them, they gain space on the same screen.</span></li>
+                    <li><span><strong>Genre (new) and duration together:</strong> what you need to choose a movie, right above its title.</span></li>
+                    <li><span><strong>Horizontal scroll:</strong> changed the vertical crowded grid for an horizontal scrollable row, more airy and visually appealing.</span></li>
+                    <li><span><strong>Title:</strong> the grid screen now has a title to make it clear where you are.</span></li>
                 </ol>
+
+                <p class="case-study__chapter">SETTINGS</p>
                 <h3 class="case-study__h3">How long until we land?</h3>
-                <p class="case-study__paragraph">The flight time was two lines of text. I turned it into a small component that shows the progress of the flight at a glance and opens the map. It also has a compressed version for when there's less room, which keeps only the time left and the map.</p>
                 <div class="component-shot">
                     <picture>
                         <img loading="lazy" decoding="async" width="1068" height="160" src="../../assets/img/immfly-seatback/flight-time-full.webp" alt="The flight time component: a plane moving along a line from BCN to LHR, the time left, 01:34hs, and a Map button">
@@ -138,8 +172,8 @@ image: /assets/img/immfly-seatback/cover-dark-og.jpg   # the cover, 1200 × 630
                     </picture>
                 </div>
                 <p class="caption">The compressed version</p>
-                <h2 class="case-study__h2">Settings: a page of their own</h2>
-                <p class="case-study__paragraph">Settings used to share a panel with the main menu: eight sections, three sliders and eight buttons at once. In the proposal they get their own page, with fewer and larger controls, and each row shows its current state, such as the headphones you're connected to.</p>
+                <h2 class="case-study__h2">The space they deserve</h2>
+                <p class="case-study__paragraph">Settings used to share a panel with the navigation menu: eight sections, three sliders and eight buttons at once. In the proposal they get their own page, with fewer and larger controls, and each row shows its current state, such as the headphones you're connected to.</p>
                 <figure class="compare" data-compare>
                     <div class="compare__box img-wrapper__no-padding">
                         <div class="compare__bar">
@@ -155,8 +189,9 @@ image: /assets/img/immfly-seatback/cover-dark-og.jpg   # the cover, 1200 × 630
                     </div>
                     <figcaption class="caption">The settings, before and after</figcaption>
                 </figure>
-                <h3 class="case-study__h3">Headphones, step by step</h3>
-                <p class="case-study__paragraph">Connecting headphones used to happen in a small area at the bottom of the menu. In the proposal it's a page that lists the devices nearby, shows which one is connecting, and confirms when it's done.</p>
+                <p class="case-study__paragraph">Every settings flow (the last 4 options) in the old menu used to happen in a small and tight area at the bottom of the menu. In the proposal, they all have it's own dedicated page to make it easier for the passenger. Below there are 2 of those flows redesigns:</p>
+                <h3 class="case-study__h3">Connecting Headphones</h3>
+                <p class="case-study__paragraph">The dedicated page lists the devices nearby, shows which one is connecting, and confirms when it's done. All done with clear and big buttons.</p>
                 <figure class="compare" data-compare>
                     <div class="compare__box img-wrapper__no-padding">
                         <div class="compare__bar">
@@ -177,7 +212,7 @@ image: /assets/img/immfly-seatback/cover-dark-og.jpg   # the cover, 1200 × 630
                     <figcaption class="caption">Before, and the three steps of the new flow</figcaption>
                 </figure>
                 <h3 class="case-study__h3">Parental controls, spelled out</h3>
-                <p class="case-study__paragraph">The old control asked parents to pick one rating code and work out what it allowed. The new one describes each rating and lets them show or hide it on its own.</p>
+                <p class="case-study__paragraph">The old control asked parents to pick one rating code and work out what it allowed. The new one describes each rating and lets them understand better what it is they are filtering.</p>
                 <figure class="compare" data-compare>
                     <div class="compare__box img-wrapper__no-padding">
                         <div class="compare__bar">
@@ -194,21 +229,23 @@ image: /assets/img/immfly-seatback/cover-dark-og.jpg   # the cover, 1200 × 630
                     <figcaption class="caption">Parental controls, before and after</figcaption>
                 </figure>
                 <h3 class="case-study__h3">Controls made for fingers</h3>
-                <p class="case-study__paragraph">From the header, volume and brightness open in a panel of their own, and both work the same way. The first version is a classic slider with a button at each end.</p>
+                <p class="case-study__paragraph">From the header, volume and brightness open in a panel of their own, and both work the same way.</p>
                 <div class="img-wrapper screens screens--component">
                     <picture>
                         <img loading="lazy" decoding="async" src="../../assets/img/immfly-seatback/volume-slider.webp" alt="The volume panel at 50%, with a thin slider between two buttons and a mute option">
                     </picture>
                 </div>
                 <p class="caption">First version: a slider with two buttons</p>
-                <p class="case-study__paragraph">The second turns the whole bar into the control, so there's a much larger area to touch.</p>
+                <p class="case-study__paragraph">The second turns the whole bar into the control, so there's a much larger area to touch. The icons at the ends of the bar also work as buttons, so you don't loose the finer control.</p>
                 <div class="img-wrapper screens screens--component">
                     <picture>
                         <img loading="lazy" decoding="async" src="../../assets/img/immfly-seatback/volume-bar.webp" alt="The volume panel at 50%, with a thick bar that fills up and a mute option">
                     </picture>
                 </div>
                 <p class="caption">Second version: the whole bar is the control</p>
-                <h2 class="case-study__h2">Search: finding something to watch, not just a title</h2>
+
+                <p class="case-study__chapter">SEARCH</p>
+                <h2 class="case-study__h2">Finding something to watch, not just a title</h2>
                 <p class="case-study__paragraph">In the current search the keyboard fills half of the screen, the text you type has no visible field, and the results are squeezed into what's left. The proposal gives the results the full width, and the keyboard only appears while you type.</p>
                 <figure class="compare" data-compare>
                     <div class="compare__box img-wrapper__no-padding">
