@@ -19,8 +19,14 @@
                 thumb.style.width = b.offsetWidth + 'px';
                 thumb.style.transform = 'translateX(' + b.offsetLeft + 'px)';
             }
+            // In a browser window (.browser), the address follows the image shown
+            function address(img) {
+                var url = compare.querySelector('.browser__url');
+                if (url && img.dataset.url) url.textContent = img.dataset.url;
+            }
             function show(i, animate) {
                 current = i;
+                address(images[i]);
                 place(animate);
                 buttons.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
                 images.forEach(function (img, j) {

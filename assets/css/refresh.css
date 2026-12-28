@@ -576,6 +576,11 @@ html {
         object-position: left top;
     }
 }
+/* gub.uy card: the page from the cover, cut out, on the card's purple. It bleeds off the right and bottom */
+#last-projects .card.gubuy .project__img,
+#work .card.gubuy .project__img {
+    background: url(../img/gubuy/card-culture.webp) left top / cover no-repeat;
+}
 /* Seatback card: the seat from the cover, cut out, on the card's blue. It bleeds off the bottom and right */
 .card.immfly.seatback .project__img { background: none; }
 .card.immfly.seatback .project__img picture {
@@ -1865,6 +1870,100 @@ body:not(.dark-mode) .has-line img {
     border-radius: var(--img-radius);
 }
 .thin-strip img { display: block; width: 100%; min-width: 760px; height: auto; }
+
+/* A browser window around a page screenshot: div.browser > {% include browser-bar.html url="" %} + the image, or a
+   .compare__frame when it sits in a switch (figure.compare.compare--bare, no grey box). There, an image's data-url
+   changes the address when it is shown (compare.html) */
+.browser {
+    --bar: #E9EBEF;
+    --address: #fff;
+    --ink: #3C4043;
+    max-width: 780px;
+    margin: 32px auto 0;
+    overflow: hidden;
+    border-radius: var(--img-radius);
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .14), 0 24px 48px -24px rgba(0, 0, 0, .35);
+}
+.dark-mode .browser {
+    --bar: #2B2C2F;
+    --address: #1B1C1E;
+    --ink: #DADCE0;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 24px 48px -24px rgba(0, 0, 0, .6);
+}
+.browser > img { display: block; width: 100%; height: auto; }
+.browser + .caption { margin-top: 16px; }
+.browser__bar {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 420px) 1fr;    /* the address stays centred in the window */
+    align-items: center;
+    gap: 16px;
+    height: 44px;
+    padding: 0 16px;
+    background: var(--bar);
+    color: var(--ink);
+}
+.browser__lights { display: flex; gap: 8px; }
+.browser__lights i { width: 12px; height: 12px; border-radius: 50%; background: #FF5F57; }
+.browser__lights i:nth-child(2) { background: #FEBC2E; }
+.browser__lights i:nth-child(3) { background: #28C840; }
+.browser__url {
+    overflow: hidden;
+    padding: 0 14px;
+    border-radius: 6px;
+    background: var(--address);
+    font-family: "Open Sans", sans-serif;
+    font-size: .75rem;
+    line-height: 28px;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+@media (max-width: 767px) {
+    .browser__bar { grid-template-columns: auto minmax(0, 1fr); gap: 12px; height: 34px; padding: 0 8px 0 12px; }
+    .browser__lights { gap: 6px; }
+    .browser__lights i { width: 9px; height: 9px; }
+    .browser__url { padding: 0 8px; font-size: .6875rem; line-height: 22px; }
+}
+/* The switch sits below the window, on the same line as the caption (stacked on mobile) */
+.compare.compare--bare {
+    display: grid;
+    justify-items: center;
+    gap: 16px 24px;
+    max-width: 780px;
+    margin: 32px auto 48px;
+}
+.compare--bare .compare__box { display: contents; }
+.compare--bare .browser { width: 100%; margin: 0; }
+.compare--bare .compare__bar { padding: 0; border: 0; }
+.compare--bare .caption { margin: 0; }
+@media (min-width: 768px) {
+    .compare--bare { grid-template-columns: 1fr auto; align-items: center; }
+    .compare--bare .browser { grid-column: 1 / -1; }
+    .compare--bare .compare__bar { grid-area: 2 / 2; }
+    .compare--bare .caption { grid-area: 2 / 1; justify-self: start; text-align: left; }
+}
+@media (max-width: 479px) {
+    .compare--bare .compare__toggle--many { gap: 2px; padding: 4px; }
+    .compare--bare .compare__toggle--many .compare__btn { padding: 8px 10px; }
+    .compare--bare .compare__toggle--many .compare__thumb { top: 4px; bottom: 4px; }
+}
+
+/* As wide as the other images (780px), for groups of components */
+.component-shot--full { max-width: 780px; }
+/* An image as wide as the text column: picture.text-width */
+.text-width { display: block; max-width: 650px; margin: 0 auto; }
+
+/* A design system's palette: more colors, in a grid of swatches */
+.palettes--grid { grid-template-columns: minmax(0, 1fr); gap: 24px 0; max-width: 780px; }
+.palettes--grid .label-caps { text-align: left; }
+.palettes--grid ul { display: grid; grid-template-columns: 1fr 1fr; }
+.palettes--grid li,
+.palettes--grid li:first-child { min-height: 128px; }
+.palettes li.is-light { color: #131313; }
+@media (min-width: 768px) {
+    .palettes--grid ul { grid-template-columns: repeat(4, 1fr); }
+}
 
 /* Play button over a video that hasn't been played (video[data-play], script in video-play.html).
    It covers the whole video; once pressed it goes away and the browser's own controls take over */
