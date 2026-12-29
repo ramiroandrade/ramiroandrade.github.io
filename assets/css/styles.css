@@ -2,6 +2,8 @@
 :root {
     --font: 'Satoshi', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --body-weight: 350;   /* Open Sans body text: between Light (300) and Regular (400); needs the variable font from head.html */
+    --card-dark: #181818; /* dark theme: background of the cards and of every image box, phone box and game stage */
+    --card-radius: 16px;  /* large cards and cards that open a page: projects, Playground, Next project, resume, the home photo */
     --img-radius: 8px;    /* corners of every image, video and image box in the Work and Playground cases */
 }
 /* Normalize */
@@ -281,12 +283,12 @@ opacity: .8;
     padding: 20px 20px 40px 20px;
     display: block;
     
-    border-radius: 20px;
+    border-radius: var(--card-radius);
     margin: 30px 0;
     border: solid 1px #363636; */
     text-decoration: none;
     padding: 0 0 40px 0;
-    border-radius: 20px;
+    border-radius: var(--card-radius);
     margin: 30px 0;
     border: solid 1px #dfdfdf;
     background: #f6f6f6;
@@ -1783,7 +1785,7 @@ body.dark-mode {
     font-weight: 400;
 }*/
 .dark-mode .img-wrapper, .dark-mode .img-wrapper__no-padding, .dark-mode .case-study__shots img, .dark-mode .vid-wrapper {
-    background-color: #23262A;
+    background-color: var(--card-dark);
 }
 .dark-mode .no-bgn {
  background-color: transparent;
@@ -1820,7 +1822,7 @@ body.dark-mode {
     color: #e3e3e3;
 }
 .dark-mode .case-study__highlight {
-    background: #23262A;
+    background: var(--card-dark);
 }
 .dark-mode .case-study__quote {
     background: rgba(0, 45, 202, 0.34);
@@ -1831,7 +1833,7 @@ video {
 
 /* Shots */
 .dark-mode #shot-page .img-wrapper__no-padding {
-    background-color: #23262A;
+    background-color: var(--card-dark);
 }
 .dark-mode #shot-page .caption {
     color: #E3E3E3;

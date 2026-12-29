@@ -748,7 +748,7 @@ html {
     object-position: var(--focus, center bottom);
     background: #F0F2F5;
 }
-.dark-mode .shot__cover--art { background: #23262A; }
+.dark-mode .shot__cover--art { background: var(--card-dark); }
 .shot__cover--art.gubuy,
 .shot__cover--art.dgi      { --focus: left top; }
 .shot__cover--art.nextbus  { padding-top: 4%; }
@@ -788,7 +788,7 @@ html {
    on a solid fill instead of a colour gradient so they read as secondary to client work.
    Art Crush and PayMe show a phone screen rising from the bottom of the image area. */
 #work .card.playground {
-    background: #181818;
+    background: var(--card-dark);
 }
 .project__img--screen {
     display: flex;
@@ -865,7 +865,7 @@ html {
 }
 .case-study__navigator a.next-project,
 a.next-project {
-    border-radius: 8px;          /* small card radius */
+    border-radius: var(--card-radius);
     display: flex;
     align-items: center;
     gap: 24px;
@@ -878,7 +878,7 @@ a.next-project {
 .dark-mode a.next-project {
     color: #E3E3E3;
     border-color: rgba(255, 255, 255, .08);
-    background-color: #181818;   /* same fill as the Playground tiles and results cards */
+    background-color: var(--card-dark);   /* same fill as the Playground tiles and results cards */
 }
 .next-project .next-project__text {
     flex: 1;
@@ -989,7 +989,7 @@ a.next-project {
     margin: 0;
 }
 .dark-mode .tile__media {
-    background-color: #181818;
+    background-color: var(--card-dark);
     border-color: rgba(255, 255, 255, .08);   /* same fill and border as the results cards */
 }
 
@@ -1184,7 +1184,7 @@ a.next-project {
 }
 .dark-mode .case-study__ol li::before {
     border-color: rgba(255, 255, 255, .08);
-    background: #181818;
+    background: var(--card-dark);
     color: #E3E3E3;
 }
 /* Art Crush "How to play" list uses the case-study numbered list; space it like a paragraph */
@@ -1198,7 +1198,7 @@ a.next-project {
     margin: -120px auto 60px;
     padding: 40px 24px;
     border-radius: var(--img-radius);
-    background: radial-gradient(120% 90% at 20% 10%, #F6F7F9 0%, #F0F2F5 55%, #E4E7EB 100%);
+    background: #F0F2F5;
     color: #1c1b19;
     display: flex;
     flex-direction: column;
@@ -1206,7 +1206,7 @@ a.next-project {
     gap: 36px;
 }
 .dark-mode .game-stage {
-    background: radial-gradient(120% 90% at 20% 10%, #201F1D 0%, #181716 60%, #121111 100%);
+    background: var(--card-dark);
     color: #f1ede4;
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);   /* thin edge, like the quote and results cards */
 }
@@ -1422,7 +1422,7 @@ a.next-project {
 /* Outlined, all-caps CTA with the same lift as the cards */
 .about-me__photo {
     aspect-ratio: 1 / 1;
-    border-radius: 20px;
+    border-radius: var(--card-radius);
     overflow: hidden;
 }
 .about-me__photo img {
@@ -1601,7 +1601,7 @@ main:has(#about-me) ~ .site-footer {
 }
 .dark-mode #case-study .stats > div {
     border-color: rgba(255, 255, 255, .08);
-    background: #181818;
+    background: var(--card-dark);
 }
 @media (min-width: 768px) {
     #case-study .stats > div { padding: 24px; }
@@ -1653,7 +1653,7 @@ main:has(#about-me) ~ .site-footer {
 }
 .dark-mode #case-study .case-study__quote {
     border-color: rgba(255, 255, 255, .08);
-    background: #181818;
+    background: var(--card-dark);
 }
 .dark-mode #case-study .case-study__quote .label-caps {
     color: #A3A7AD;
@@ -1780,7 +1780,7 @@ body:not(.dark-mode) .has-line img {
 /* UI shot pages set .img-wrapper to a light grey with an ID selector, which beats the
    dark-mode rule in styles.css: give them the same dark box as every other image */
 .dark-mode #shot-page .img-wrapper {
-    background-color: #23262A;
+    background-color: var(--card-dark);
 }
 /* Same box as in the case studies (styles.css .img-wrapper): 780px wide.
    The old UI shots rule made it 1060px on playground pages. */
@@ -2121,7 +2121,7 @@ body:not(.dark-mode) .has-line img {
     border-radius: var(--img-radius);
     background: #F0F2F5;
 }
-.dark-mode .phone-box { background: #23262A; }
+.dark-mode .phone-box { background: var(--card-dark); }
 .phone-box .phone { --phone-w: 290px; }
 .compare--bare .phone-box { margin: 0; }
 /* A phone on its own (a video, not a switch): straight on the page, no box */
@@ -2196,16 +2196,16 @@ body:not(.dark-mode) .has-line img {
     .screen__ring { animation: none !important; }
 }
 
-/* Playable flow: screens stacked in a grey box, buttons over the tappable areas.
+/* Playable flow: screens stacked in a phone, straight on the page (no box), buttons over the tappable areas.
    Markup: div.proto[data-proto] > .proto__stage > .proto__screen.screen[data-screen][data-hint] (img + button.proto__hot[data-go]),
    with p.proto__hint above the stage and ol.proto__dots below it. Script: _includes/scripts/banking-proto.html */
-#shot-page .proto {        /* #shot-page: beats the page's .img-wrapper__no-padding padding */
+.proto {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 20px;
-    padding: 32px 20px 24px;
-    max-width: 780px;            /* same box as .img-wrapper.screens */
+    gap: 24px;
+    max-width: 780px;
+    margin: 32px auto 0;
 }
 .proto__stage {
     display: grid;
@@ -2273,7 +2273,7 @@ body:not(.dark-mode) .has-line img {
 .proto__dots {
     display: flex;
     gap: 6px;
-    margin: 0;
+    margin: 12px 0 0;           /* clear of the phone's shadow */
     padding: 0;
     list-style: none;
 }
@@ -2390,13 +2390,12 @@ body:not(.dark-mode) .has-line img {
         gap: 64px;
         align-items: start;
     }
-    #shot-page .scrolly__stage {
+    .scrolly__stage {
         display: flex;
         justify-content: center;
         position: sticky;
         --phone-w: clamp(240px, calc((100vh - 168px) * .494), 330px);   /* the whole phone fits below the menu */
         top: max(88px, calc(50vh - var(--phone-w) - 28px));             /* centred: the phone is about twice as tall as wide */
-        margin: 0;                /* fill the column instead of shrinking to the phone */
         padding: 28px;
     }
     /* A plain crossfade: the new screen fades in on top while the old one waits underneath,
@@ -2705,7 +2704,7 @@ body:not(.dark-mode) .has-line img {
 .lies-stage {
     padding: 28px 20px;
     border-radius: var(--img-radius);
-    background: radial-gradient(120% 90% at 20% 10%, #22242A 0%, #191A1E 60%, #131317 100%);
+    background: var(--card-dark);
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
     color: #fff;
     scroll-margin: 90px 0 24px;
@@ -2776,7 +2775,7 @@ body:not(.dark-mode) .has-line img {
     display: grid;
     padding: 0;
     border: 0;
-    border-radius: 12px;
+    border-radius: 8px;
     background: none;
     color: inherit;
     font-family: var(--font);
@@ -2816,7 +2815,7 @@ body:not(.dark-mode) .has-line img {
     gap: 16px;
     min-height: 76px;
     padding: 12px 18px;
-    border-radius: 12px;
+    border-radius: 8px;
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
 }
@@ -2871,7 +2870,7 @@ body:not(.dark-mode) .has-line img {
     gap: 16px;
     margin-top: 20px;
     padding: 24px 20px;
-    border-radius: 12px;
+    border-radius: 8px;
     background: rgba(255, 255, 255, .05);
     text-align: center;
     animation: foot-in .5s ease .7s backwards;
