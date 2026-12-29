@@ -1,0 +1,89 @@
+---
+layout: default
+title: "Page not found"
+permalink: /404.html
+noindex: true
+---
+    <style>
+        .nf { position: relative; overflow: hidden; color: #fff; }
+        .nf__photo { position: relative; width: 150vw; margin-left: -37.5vw; aspect-ratio: 2120 / 1400; overflow: hidden;
+            -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+        .nf__photo > img { display: block; width: 100%; height: 100%; }
+        /* Drawn at the photo's own size (2120 x 1400) and scaled with it, so the screen always sits in the seat */
+        .nf__plane { position: absolute; left: 0; top: 0; width: 2120px; height: 1400px; transform-origin: 0 0; }
+        .nf__screen { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; overflow: hidden; transform-origin: 0 0; background: #050d1c;
+            transform: matrix3d(1.2308271, 0.12522408, 0, 0.00023413472, 0.032763963, 1.3518393, 0, 0.000014480414, 0, 0, 1, 0, 712, 318, 0, 1); }
+        .nf__screen svg { display: block; }
+        .nf__screen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(160, 190, 255, .07), transparent 32%); box-shadow: inset 0 0 70px 30px #07090f; }
+        .nf__trail { stroke-dasharray: 1; animation: nf-trail 7s cubic-bezier(.35, .1, .3, 1) .6s both; }
+        .nf__jet { offset-path: path("M903 639C890 545 872 480 822 430C750 360 620 372 590 460C562 545 660 590 712 520C772 432 600 300 380 262"); offset-rotate: auto; animation: nf-jet 7s cubic-bezier(.35, .1, .3, 1) .6s both; }
+        .nf__shadow { filter: drop-shadow(5px 9px 4px rgba(0, 0, 0, .55)); }
+        .nf__cities text { stroke: rgba(5, 12, 26, .75); stroke-width: 6px; stroke-linejoin: round; paint-order: stroke; }
+        @keyframes nf-trail { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+        @keyframes nf-jet { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+        @media (prefers-reduced-motion: reduce) { .nf__trail, .nf__jet { animation-duration: 1ms; animation-delay: 0s; } }
+        .nf__text { position: relative; padding: 8px 20px 0; }
+        .nf__text h1 { margin: 12px 0 20px; font-family: var(--font); font-weight: 300; font-size: 2.2rem; line-height: 1.05; letter-spacing: -1px; }
+        .nf__text p { max-width: 380px; margin: 0; color: #E3E3E3; line-height: 1.6; }
+        .nf__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+        @media (min-width: 768px) {
+            .nf { display: flex; align-items: center; min-height: min(900px, calc(100svh - 80px)); }
+            .nf__photo { position: absolute; left: 27%; top: 50%; width: min(80%, 1300px); margin: 0; translate: 0 -48%;
+                -webkit-mask-image: linear-gradient(90deg, transparent 4%, #000 34%), linear-gradient(transparent, #000 16%, #000 74%, transparent); -webkit-mask-composite: source-in;
+                mask-image: linear-gradient(90deg, transparent 4%, #000 34%), linear-gradient(transparent, #000 16%, #000 74%, transparent); mask-composite: intersect; }
+            .nf__text { width: 100%; max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+            .nf__text h1 { max-width: 400px; font-size: clamp(2.4rem, 3.9vw, 3.5rem); }
+            .nf__text p { max-width: 330px; }
+        }
+        @media (min-width: 1700px) {   /* wider than the photo: its right side fades too */
+            .nf__photo { -webkit-mask-image: linear-gradient(90deg, transparent 4%, #000 34%, #000 86%, transparent), linear-gradient(transparent, #000 16%, #000 74%, transparent); mask-image: linear-gradient(90deg, transparent 4%, #000 34%, #000 86%, transparent), linear-gradient(transparent, #000 16%, #000 74%, transparent); }
+        }
+        main:has(.nf) ~ .site-footer { margin-top: 0; }
+        @media (max-width: 767px) { main:has(.nf) ~ .site-footer { margin-top: 64px; } }
+    </style>
+    <main>
+        <section class="nf">
+            <div class="nf__photo" aria-hidden="true">
+                <img src="/assets/img/immfly-seatback/cover-dark.webp" width="2120" height="1400" alt="">
+                <div class="nf__plane">
+                    <div class="nf__screen">
+                        <!-- Map: NASA Earth Observatory (Blue Marble and Black Marble 2016), cropped to 28°W-14.7°E, 39.4-56°N.
+                             On the map, x = (longitude + 28) * 30 and y = (56 - latitude) * 43.5 -->
+                        <svg width="1280" height="720" viewBox="0 0 1280 720" fill="none" font-family="Satoshi, sans-serif">
+                        <image href="/assets/img/404/flight-map.webp" width="1280" height="720"/>
+                        <g class="nf__cities" fill="#fff" fill-opacity=".8" font-size="25"><circle cx="652" cy="115" r="3"/><text x="663" y="122">Dublin</text><circle cx="910" cy="311" r="3"/><text x="921" y="318">Paris</text><circle cx="729" cy="678" r="3"/><text x="740" y="685">Madrid</text></g>
+                        <path d="M903 639Q930 400 837 196" stroke="#fff" stroke-opacity=".9" stroke-width="4.5" stroke-dasharray=".5 12" stroke-linecap="round"/>
+                        <path class="nf__trail" pathLength="1" d="M903 639C890 545 872 480 822 430C750 360 620 372 590 460C562 545 660 590 712 520C772 432 600 300 380 262" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+                        <g class="nf__cities" fill="#fff" font-size="32" font-weight="500"><circle cx="903" cy="639" r="8"/><text x="926" y="648">Barcelona</text><circle cx="837" cy="196" r="8" stroke="#fff" stroke-width="3" fill="#0B1730"/><text x="860" y="205">Your page</text></g>
+                        <!-- Plane, seen from above. Its shading is made of flat layers: Chrome paints gradients wrong on an element with offset-path -->
+                        <g class="nf__shadow"><g class="nf__jet"><g fill="#fff" transform="scale(.52)">
+                            <path d="M18 -4L-19 -56Q-22 -59.5 -28 -58.5L-25.5 -53L-12 -21L-15 -4ZM5 -25.5H15Q19 -25.5 19 -21.5T15 -17.5H5ZM-41 -3L-57 -20Q-59 -22.5 -64 -21.5L-62 -17L-56 -2Z"/><path fill="#C2CDDD" d="M-28 -58.5L-25.5 -53L-12 -21L-15 -4H-5L-3 -20L-23 -57.5ZM-64 -21.5L-62 -17L-56 -2H-50L-58 -20Z"/>
+                            <g transform="scale(1 -1)"><path d="M18 -4L-19 -56Q-22 -59.5 -28 -58.5L-25.5 -53L-12 -21L-15 -4ZM5 -25.5H15Q19 -25.5 19 -21.5T15 -17.5H5ZM-41 -3L-57 -20Q-59 -22.5 -64 -21.5L-62 -17L-56 -2Z"/><path fill="#C2CDDD" d="M-28 -58.5L-25.5 -53L-12 -21L-15 -4H-5L-3 -20L-23 -57.5ZM-64 -21.5L-62 -17L-56 -2H-50L-58 -20Z"/></g>
+                            <path fill="#B5C1D3" d="M61 0C59 -4.5 50 -7 40 -7L-28 -6.5C-44 -5.5 -55 -3 -66 0C-55 3 -44 5.5 -28 6.5L40 7C50 7 59 4.5 61 0Z"/>
+                            <path fill="#DFE6EF" d="M60 0C57 -3.7 49 -5.7 40 -5.7L-28 -5.2C-43 -4.4 -54 -2.2 -63 0C-54 2.2 -43 4.4 -28 5.2L40 5.7C49 5.7 57 3.7 60 0Z"/>
+                            <path d="M59 0C55 -2.8 48 -4 40 -4L-28 -3.6C-42 -3 -52 -1.4 -60 0C-52 1.4 -42 3 -28 3.6L40 4C48 4 55 2.8 59 0Z"/>
+                        </g></g></g>
+                        <text x="84" y="640" fill="#fff" font-size="210" font-weight="300" letter-spacing="-10">404</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            <div class="nf__text">
+                <span class="label-caps">Error 404</span>
+                <h1>This page isn’t on our route</h1>
+                <p>It may have moved, or it never took off. Let’s get you to a destination that exists.</p>
+                <div class="nf__actions">
+                    <a class="btn-outline" href="/">Home</a>
+                    <a class="btn-outline" href="/work/">See my work</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        (function () {
+            var photo = document.querySelector('.nf__photo'), plane = document.querySelector('.nf__plane');
+            function fit() { plane.style.transform = 'scale(' + photo.offsetWidth / 2120 + ')'; }
+            fit();
+            new ResizeObserver(fit).observe(photo);
+        })();
+    </script>

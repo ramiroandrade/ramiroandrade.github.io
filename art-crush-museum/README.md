@@ -26,7 +26,7 @@ Then open http://localhost:8000 (opening `index.html` directly also works).
 
 - **The Met**: public-domain works, images released under CC0 1.0 through The Met Open Access programme (https://www.metmuseum.org/about-the-met/policies-and-documents/open-access).
 - **MoMA works and most posters**: public-domain images from Wikimedia Commons (MoMA doesn't release open-access images, so these are Commons scans/photos of works in its collection). The Boccioni photo is by Wmpearl, released into the public domain.
-- **Nature study of catalan fruits**: © 2026 Kristina Kon, shared by Ramiro for this play-test. Not openly licensed: ask the artist before publishing the site.
+- **Nature study of catalan fruits**: © 2026 Kristina Kon, shown with the artist's permission (confirmed December 2026). Not openly licensed.
 
 | Technique | Title | Artist | Date | Collection | Licence | Source |
 |------|-------|--------|------|------------|---------|--------|
@@ -59,4 +59,4 @@ Then open http://localhost:8000 (opening `index.html` directly also works).
 | Color lithograph | Tournée du Chat Noir | Théophile-Alexandre Steinlen | 1896 | — | Public domain (Wikimedia Commons) | [link](https://commons.wikimedia.org/wiki/File:Th%C3%A9ophile-Alexandre_Steinlen_-_Tourn%C3%A9e_du_Chat_Noir_de_Rodolphe_Salis_(Tour_of_Rodolphe_Salis%27_Chat_Noir)_-_Google_Art_Project.jpg) |
 | Color lithograph | Gismonda | Alphonse Mucha | 1894 | — | Public domain (Wikimedia Commons) | [link](https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_1894_-_Gismonda.jpg) |
 | Color lithograph | Bières de la Meuse | Alphonse Mucha | 1897 | — | Public domain (Wikimedia Commons) | [link](https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_1897_-_Bi%C3%A8res_de_la_Meuse.jpg) |
-| Watercolor on paper | Nature study of catalan fruits | Kristina Kon | 2026 | Private collection | © 2026 Kristina Kon — shared by Ramiro for this play-test, not openly licensed | — |
+| Watercolor on paper | Nature study of catalan fruits | Kristina Kon | 2026 | Private collection | © 2026 Kristina Kon — shown with the artist's permission, not openly licensed | — |

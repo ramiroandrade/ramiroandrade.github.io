@@ -3,7 +3,7 @@
 // - The Met Open Access: public-domain works, images released under CC0 1.0
 //   (https://www.metmuseum.org/about-the-met/policies-and-documents/open-access)
 // - MoMA works and most posters: public-domain images from Wikimedia Commons (file page in `source`)
-// - "Nature study of catalan fruits": © 2026 Kristina Kon, provided by Ramiro for this play-test (not openly licensed)
+// - "Nature study of catalan fruits": © 2026 Kristina Kon, shown with the artist's permission (not openly licensed)
 // Images were resized to 1600 px on the long edge.
 
 const MET_CC0 = "CC0 1.0 — The Met Open Access (public domain)";
@@ -48,5 +48,5 @@ window.WORKS = [
   { title: "Bières de la Meuse", artist: "Alphonse Mucha", technique: "Color lithograph", date: "1897", collection: "", image: "images/bieres-de-la-meuse.jpg", source: "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_1897_-_Bi%C3%A8res_de_la_Meuse.jpg", licence: COMMONS_PD },
 
   // Watercolor
-  { title: "Nature study of catalan fruits", artist: "Kristina Kon", technique: "Watercolor on paper", date: "2026", collection: "Private collection", image: "images/nature-study-of-catalan-fruits.jpg", source: "", licence: "© 2026 Kristina Kon — shared by Ramiro for this play-test, not openly licensed" },
+  { title: "Nature study of catalan fruits", artist: "Kristina Kon", technique: "Watercolor on paper", date: "2026", collection: "Private collection", image: "images/nature-study-of-catalan-fruits.jpg", source: "", licence: "© 2026 Kristina Kon — shown with the artist's permission, not openly licensed" },
 ];

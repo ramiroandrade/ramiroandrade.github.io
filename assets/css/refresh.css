@@ -1870,6 +1870,11 @@ body:not(.dark-mode) .has-line img {
     border-radius: var(--img-radius);
 }
 .thin-strip img { display: block; width: 100%; min-width: 760px; height: auto; }
+/* A flow diagram: an a.thin-strip that opens the image full size; on mobile it's swiped at a readable size */
+.thin-strip--flow { display: block; cursor: zoom-in; }
+.thin-strip--flow:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+body:not(.dark-mode) .thin-strip--flow { box-shadow: 0 0 0 1px rgba(0, 0, 0, .1); }
+@media (max-width: 767px) { .thin-strip--flow img { min-width: 1300px; } }
 
 /* A browser window around a page screenshot: div.browser > {% include browser-bar.html url="" %} + the image, or a
    .compare__frame when it sits in a switch (figure.compare.compare--bare, no grey box). There, an image's data-url
