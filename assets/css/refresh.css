@@ -2128,6 +2128,9 @@ body:not(.dark-mode) .thin-strip--flow { box-shadow: 0 0 0 1px rgba(0, 0, 0, .1)
 }
 .dark-mode .phone-box { background: var(--card-dark); }
 .phone-box .phone { --phone-w: 290px; }
+/* The PayMe phone (no modifier) with a switch inside: 375×832 screens fill it */
+.phone-box .phone:not(.phone--pixel) .compare__frame { width: auto; background: #F5F5F5; }
+.phone-box .phone:not(.phone--pixel) .compare__frame img { width: 100%; height: 100%; object-fit: cover; }
 .compare--bare .phone-box { margin: 0; }
 /* A phone on its own (a video, not a switch): straight on the page, no box */
 .phone-box--bare, .dark-mode .phone-box--bare { padding: 0; overflow: visible; background: none; }
