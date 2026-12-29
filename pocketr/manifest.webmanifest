@@ -1,0 +1,14 @@
+{
+  "name": "Pocketr",
+  "short_name": "Pocketr",
+  "description": "Your personal reading list",
+  "id": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f5f5",
+  "theme_color": "#f5f5f5",
+  "icons": [
+    { "src": "icons/192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
