@@ -4,7 +4,9 @@ import { canonical, fold, fromInput, site } from "./urls.js";
 
 const $ = (id) => document.getElementById(id);
 const state = {
-  items: null, lists: [], listId: null, open: null, query: "",
+  items: null, lists: [], query: "",
+  /** What's on screen: "home", "lists" or "list" (then listId says which), and the article open over it. */
+  view: "home", listId: null, open: null,
   /** Links whose article text matches the search, or null when not searching. */
   matches: null,
 };
@@ -84,7 +86,7 @@ async function attempt(action) {
 }
 
 async function addLink(url) {
-  const lists = [...new Set([...(find(url)?.lists ?? []), ...(state.listId ? [state.listId] : [])])];
+  const lists = [...new Set([...(find(url)?.lists ?? []), ...(state.view === "list" ? [state.listId] : [])])];
   await upsert("items", "url", { url, deleted: false, lists, saved_at: new Date().toISOString() });
   await load();
   toast("Saved. The reading view appears after your phone syncs.");
@@ -95,7 +97,7 @@ async function deleteItem(item) {
   const [article] = await get("articles", { select: "url,title,excerpt,image_url,minutes,html,text", url: `eq.${item.url}` });
   await upsert("items", "url", { url: item.url, deleted: true, lists: [] });
   state.items = state.items.filter((other) => other.url !== item.url);
-  if (state.open === item.url) close();
+  if (state.open === item.url) closeReader();
   render();
   toast("Deleted", "Undo", () => attempt(async () => {
     await upsert("items", "url", { url: item.url, deleted: false, lists: item.lists, saved_at: item.saved_at });
@@ -148,46 +150,120 @@ function search(text) {
 
 const searchWords = () => fold(state.query).split(/\s+/).filter(Boolean).slice(0, 6);
 
+const SORTS = {
+  newest: ["Newest first", (a, b) => b.saved_at.localeCompare(a.saved_at)],
+  oldest: ["Oldest first", (a, b) => a.saved_at.localeCompare(b.saved_at)],
+  shortest: ["Shortest first", (a, b) => (a.minutes || Infinity) - (b.minutes || Infinity) || b.saved_at.localeCompare(a.saved_at)],
+  title: ["By title", (a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: "base" })],
+};
+const sortOrder = () => { const saved = localStorage.getItem("pocketr.sort"); return saved in SORTS ? saved : "newest"; };
+
 function shownItems() {
   const words = searchWords();
-  if (words.length) return state.items.filter((item) => words.every((word, i) => item.words.includes(word) || state.matches?.[i].has(item.url)));
-  return state.listId ? state.items.filter((item) => item.lists.includes(state.listId)) : state.items;
+  const items = words.length ? state.items.filter((item) => words.every((word, i) => item.words.includes(word) || state.matches?.[i].has(item.url)))
+    : state.view === "list" ? state.items.filter((item) => item.lists.includes(state.listId)) : state.items;
+  return items.toSorted(SORTS[sortOrder()][1]);
 }
 
-// ---- List
+function openSearch() {
+  $("search-field").hidden = false;
+  $("tabs").hidden = $("search-open").hidden = true;
+  $("app").classList.add("searching");
+  $("search").focus();
+}
+
+function closeSearch() {
+  if ($("search-field").hidden) return;
+  $("search-field").hidden = true;
+  $("tabs").hidden = $("search-open").hidden = false;
+  $("app").classList.remove("searching");
+  $("search").value = "";
+  search("");
+}
+
+// ---- Pages
+
+const listLink = (id) => `#list=${id}`;
+const goTo = (hash) => { if (hash) location.hash = hash; else { history.pushState(null, "", location.pathname + location.search); route(); } };
 
 function render() {
   if (!state.items) return;
-  if (state.listId && !state.lists.some((list) => list.id === state.listId)) state.listId = null;
   const searching = searchWords().length > 0;
-  const current = state.lists.find((list) => list.id === state.listId);
+  const current = state.view === "list" ? state.lists.find((list) => list.id === state.listId) : null;
+  // A list can disappear while it's open, for example when the phone deletes it.
+  if (state.view === "list" && !current) Object.assign(state, { view: "home", listId: null });
+  const view = searching ? null : state.view;
 
-  const navItem = (id, name) => h("button", {
-    className: "nav-item", "aria-current": !searching && state.listId === id ? "page" : null,
-    onclick: () => { state.listId = id; $("search").value = ""; search(""); $("items").scrollTop = 0; },
-  }, h("span", {}, name));
-  $("lists").replaceChildren(navItem(null, "All"), ...state.lists.map((list) => navItem(list.id, list.name)));
-
-  $("heading").replaceChildren(
-    h("h1", {}, searching ? "Search results" : current?.name ?? "All"),
-    ...(current && !searching ? [
-      iconButton("edit", "Rename list", () => askText("Rename list", "Name", "Rename", current.name, async (name) => {
-        await upsert("lists", "id", { id: current.id, name, deleted: false });
-        current.name = name;
-        sortLists(state.lists);
-        render();
-      })),
-      iconButton("delete", "Delete list", () => confirmDeleteList(current)),
-    ] : []),
+  for (const tab of $("tabs").children) {
+    const on = tab.dataset.view === view || (view === "list" && tab.dataset.view === "lists");
+    if (on) tab.setAttribute("aria-current", "page"); else tab.removeAttribute("aria-current");
+  }
+  const navItem = (href, image, name, on) => h("a", { className: "nav-item", href, "aria-current": on ? "page" : null, title: name }, icon(image), h("span", {}, name));
+  $("sidebar").replaceChildren(
+    navItem("#", "home", "Home", view === "home"),
+    h("h2", {}, "Lists", iconButton("add", "New list", newList)),
+    navItem("#lists", "lists", "All lists", view === "lists"),
+    ...state.lists.map((list) => navItem(listLink(list.id), "folder", list.name, view === "list" && list === current)),
   );
 
+  const showLists = view === "lists";
+  $("heading").replaceChildren(
+    h("h1", {}, searching ? "Search results" : showLists ? "Lists" : current?.name ?? "Home"),
+    ...(current && !searching ? [iconButton("more_wide", "List options", (e) => openMenu(e.currentTarget, [
+      ["edit", "Rename list", () => renameList(current)],
+      ["delete", "Delete list", () => confirmDeleteList(current)],
+    ]))] : []),
+    ...(searching ? [] : [h("button", { className: "button", onclick: newList }, icon("list_add"), "Create list")]),
+    ...(showLists ? [] : [iconButton("sort", "Sort", (e) => openMenu(e.currentTarget, Object.entries(SORTS).map(([key, [label]]) => [null, label, () => {
+      localStorage.setItem("pocketr.sort", key);
+      render();
+    }, key === sortOrder()])))]),
+  );
+
+  if (showLists) return $("items").replaceChildren(...(state.lists.length ? state.lists.map(listCard) : [empty(false, null)]));
   const shown = shownItems();
   $("items").replaceChildren(...(shown.length ? shown.map(card) : [empty(searching, current)]));
 }
 
+function listCard(list) {
+  const count = state.items.filter((item) => item.lists.includes(list.id)).length;
+  return h("article", { className: "list-card card" }, icon("folder"), h("div", {},
+    h("a", { className: "title", href: listLink(list.id) }, list.name),
+    h("p", { className: "muted" }, count === 1 ? "1 article" : `${count} articles`)));
+}
+
+const newList = () => askText("New list", "Name", "Create", "", async (name) => {
+  const list = await createList(name);
+  closeSearch();
+  goTo(listLink(list.id));
+});
+
+const renameList = (list) => askText("Rename list", "Name", "Rename", list.name, async (name) => {
+  await upsert("lists", "id", { id: list.id, name, deleted: false });
+  list.name = name;
+  sortLists(state.lists);
+  render();
+});
+
+/** Opens a small menu under a button. Each entry is [icon, label, action, ticked]. */
+function openMenu(button, entries, heading) {
+  const menu = $("menu");
+  menu.replaceChildren(...(heading ? [h("p", { className: "muted" }, heading)] : []), ...entries.map(([image, label, action, ticked]) => h("button", {
+    role: ticked === undefined ? "menuitem" : "menuitemradio", "aria-checked": ticked === undefined ? null : String(ticked),
+    onclick: () => { menu.hidePopover(); action(); },
+  }, image ? icon(image) : null, label)));
+  menu.showPopover();
+  const at = button.getBoundingClientRect();
+  const { offsetWidth: width, offsetHeight: height } = menu;
+  menu.style.left = `${Math.max(8, Math.min(at.right - width, innerWidth - width - 8))}px`;
+  menu.style.top = `${at.bottom + height + 8 > innerHeight ? Math.max(8, at.top - height - 4) : at.bottom + 4}px`;
+  menu.querySelector("button").focus({ preventScroll: true });
+}
+
 function empty(searching, list) {
   const [title, message] = searching ? (state.matches ? ["No matches", `Nothing you've saved mentions “${state.query.trim()}”.`] : ["Searching…", ""])
-    : list ? ["This list is empty", "Use the list button on an article to add it here."]
+    : list ? ["This list is empty", "Open the ⋯ menu on an article and choose Add to list."]
+    : state.view === "lists" ? ["No lists yet", "Make a list to group articles by topic, project or mood."]
     : ["Nothing to read yet", "Save a page with the browser button, or click + to paste a link."];
   return h("div", { className: "empty" }, h("h2", {}, title), h("p", { className: "muted" }, message));
 }
@@ -196,14 +272,17 @@ function card(item) {
   const image = item.image?.startsWith("https://")
     ? h("img", { src: item.image, alt: "", loading: "lazy", referrerPolicy: "no-referrer", onerror: (e) => e.target.remove() }) : null;
   const status = item.minutes ? `${item.minutes} min` : item.processed ? "web only" : "waiting for phone";
-  return h("article", { className: `item card${state.open === item.url ? " open" : ""}` },
+  return h("article", { className: "item card" },
     h("div", { className: "thumb", "aria-hidden": "true" }, h("span", {}, site(item.url)[0]?.toUpperCase() ?? ""), image),
     h("div", { className: "info" },
-      h("button", { className: "title", onclick: () => { location.hash = `read=${encodeURIComponent(item.url)}`; } }, item.title),
+      h("a", { className: "title", href: `#read=${encodeURIComponent(item.url)}` }, item.title),
       h("div", { className: "row" },
-        h("span", { className: "muted" }, `${site(item.url)}  ·  ${status}`),
-        iconButton("list-add", "Add to list", () => pickLists(item)),
-        iconButton("delete", "Delete", () => attempt(() => deleteItem(item))))));
+        h("p", { className: "muted" }, site(item.url), h("br"), status),
+        iconButton("more_wide", "More actions", (e) => openMenu(e.currentTarget, [
+          ["list_add", "Add to list", () => pickLists(item)],
+          ["open", "Open original", () => openOriginal(item.url)],
+          ["delete", "Delete", () => attempt(() => deleteItem(item))],
+        ])))));
 }
 
 // ---- Reader
@@ -218,12 +297,28 @@ const reading = {
 /** The article on screen, kept so theme and size changes don't download it again. */
 let article = null;
 
-const close = () => { history.replaceState(null, "", location.pathname + location.search); route(); };
+/** Whether the page under the article is one step back in this tab's history. */
+let cameFromPage = false;
+
+function closeReader() {
+  if (cameFromPage) return history.back();
+  history.replaceState(null, "", location.pathname + location.search + (state.view === "list" ? listLink(state.listId) : state.view === "lists" ? "#lists" : ""));
+  route();
+}
 
 function route() {
-  const target = location.hash.startsWith("#read=") ? decodeURIComponent(location.hash.slice(6)) : null;
-  state.open = target;
-  render();
+  const [, name, value = ""] = location.hash.match(/^#(\w+)=?(.*)$/) ?? [];
+  const wasReading = Boolean(state.open);
+  if (name === "read") {
+    if (!wasReading) cameFromPage = Boolean(state.items);
+    state.open = decodeURIComponent(value);
+  } else {
+    const view = name === "lists" || name === "list" ? name : "home";
+    if (view !== state.view || (view === "list" && value !== state.listId)) scrollTo(0, 0);
+    Object.assign(state, { open: null, view, listId: view === "list" ? value : null });
+    if (!wasReading) closeSearch();
+    render();
+  }
   showArticle();
 }
 
@@ -248,16 +343,20 @@ function renderReader(stage) {
   const url = state.open;
   const item = find(url);
   const dark = reading.theme === "auto" ? prefersDark.matches : reading.theme === "dark";
-  reader.className = `reader ${dark ? "dark" : "light"}${url ? " reading" : ""}`;
+  reader.className = `reader ${dark ? "dark" : "light"}`;
+  reader.hidden = !url;
+  // The page underneath keeps its place, but can't be scrolled or reached with the keyboard.
+  document.body.style.overflow = url ? "hidden" : "";
+  document.querySelector(".topbar").inert = document.querySelector(".body").inert = Boolean(url);
   document.title = item ? `${item.title} – Pocketr` : "Pocketr";
-  if (!url) return reader.replaceChildren(h("div", { className: "empty" }, h("p", { className: "muted" }, "Choose an article to read it here.")));
+  if (!url) return reader.replaceChildren();
 
-  const back = iconButton("back", "Back", close);
+  const back = iconButton("back", "Back", closeReader);
   back.classList.add("back");
   const bar = h("div", { className: "bar" }, back,
     iconButton("text", "Theme and text size", chooseDisplay),
     iconButton("open", "Open original", () => openOriginal(url)),
-    ...(item ? [iconButton("list-add", "Add to list", () => pickLists(item)), iconButton("delete", "Delete", () => attempt(() => deleteItem(item)))] : []));
+    ...(item ? [iconButton("list_add", "Add to list", () => pickLists(item)), iconButton("delete", "Delete", () => attempt(() => deleteItem(item)))] : []));
 
   const message = (title, text, retry) => h("div", { className: "empty" }, h("h2", {}, title), h("p", { className: "muted" }, text),
     retry ? h("button", { className: "text", onclick: () => showArticle() }, "Try again") : null,
@@ -277,7 +376,7 @@ function openOriginal(url) {
 /** Shows an article in a sandbox: no scripts, no access to this app, links open in a new tab. */
 function articleFrame(item, dark) {
   const c = dark ? { bg: "#121212", ink: "#eaeaea", muted: "#ababab", accent: "#7fd8b8", soft: "#2b2b2b" }
-    : { bg: "#f5f5f5", ink: "#1b1b1b", muted: "#5c5c5c", accent: "#0f7a5a", soft: "#e8e8e8" };
+    : { bg: "#ffffff", ink: "#1b1b1b", muted: "#5c5c5c", accent: "#0f7a5a", soft: "#f0f0f0" };
   const escape = (text) => text.replace(/[&<>"]/g, (char) => `&#${char.charCodeAt(0)};`);
   const title = item?.title ?? article.title ?? article.url;
   const frame = h("iframe", { title, referrerPolicy: "no-referrer" });
@@ -354,9 +453,9 @@ function confirmDeleteList(list) {
       if (!await attempt(() => upsert("lists", "id", { id: list.id, name: list.name, deleted: true }))) return;
       state.lists = state.lists.filter((other) => other.id !== list.id);
       dialog.close();
-      render();
+      goTo("#lists");
     },
-  }, h("h2", {}, `Delete “${list.name}”?`), h("p", { className: "muted" }, "Its articles stay in Pocketr, under All."),
+  }, h("h2", {}, `Delete “${list.name}”?`), h("p", { className: "muted" }, "Its articles stay in Pocketr, under Home."),
   h("div", { className: "actions" }, cancelButton(), h("button", { className: "text" }, "Delete list"))));
 }
 
@@ -385,7 +484,9 @@ const form = $("signin-form");
 
 function showSignIn(message = "") {
   if (dialog.open) dialog.close();
-  Object.assign(state, { items: null, lists: [], listId: null, matches: null });
+  $("menu").hidePopover();
+  closeSearch();
+  Object.assign(state, { items: null, lists: [], matches: null });
   article = null;
   $("app").hidden = true;
   $("signin").hidden = false;
@@ -421,17 +522,25 @@ form.addEventListener("submit", async (e) => {
   button.disabled = false;
 });
 
-$("sign-out").addEventListener("click", () => { signOut(); showSignIn(); });
+$("account").addEventListener("click", (e) => openMenu(e.currentTarget, [["out", "Sign out", () => { signOut(); showSignIn(); }]], lastProject().email));
 $("refresh").addEventListener("click", async () => {
   if (await attempt(load) && article?.missing) { article = null; showArticle(); }
 });
 $("add").addEventListener("click", () => askText("Add a link", "Link", "Save", "", addLink, fromInput));
-$("new-list").addEventListener("click", () => askText("New list", "Name", "Create", "", async (name) => {
-  state.listId = (await createList(name)).id;
-  $("search").value = "";
-  search("");
-}));
 $("search").addEventListener("input", (e) => search(e.target.value));
+$("search").addEventListener("keydown", (e) => { if (e.key === "Escape") { closeSearch(); $("search-open").focus(); } });
+$("search-open").addEventListener("click", openSearch);
+$("search-close").addEventListener("click", closeSearch);
+// Plain "#" links go Home, even when the address doesn't change.
+document.addEventListener("click", (e) => {
+  if (e.target.closest('a[href="#"]') && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); closeSearch(); goTo(""); }
+  else if (e.target.closest(".tabs a, .nav-item")) closeSearch();
+});
+// "/" jumps to search, as in many reading apps.
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && state.open && !dialog.open && !$("menu").matches(":popover-open")) closeReader();
+  if (e.key === "/" && !state.open && !dialog.open && !$("app").hidden && !e.target.closest("input")) { e.preventDefault(); openSearch(); }
+});
 window.addEventListener("hashchange", route);
 prefersDark.addEventListener("change", () => { if (state.open && article) renderReader("ready"); });
 // Signing in or out in another tab applies here too.
