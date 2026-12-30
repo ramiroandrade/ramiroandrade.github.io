@@ -4,7 +4,9 @@
         //         + .compare__frame > img × as many (same order as the buttons; the visible one has aria-pressed="true")
         document.querySelectorAll('[data-compare]').forEach(function (compare) {
             var buttons = [].slice.call(compare.querySelectorAll('.compare__btn'));
-            var images = [].slice.call(compare.querySelectorAll('.compare__frame img'));
+            var frame = compare.querySelector('.compare__frame');
+            var pages = [].slice.call(frame.querySelectorAll('.phone__page'));   // long pages that scroll inside the phone
+            var images = pages.length ? pages : [].slice.call(frame.querySelectorAll('img'));
             var current = 0;
             // Sliding pill behind the selected option (same easing as the header menu's underline)
             var toggle = compare.querySelector('.compare__toggle');
@@ -37,11 +39,42 @@
                 b.addEventListener('click', function () { show(i, true); });
                 if (b.getAttribute('aria-pressed') === 'true') current = i;
             });
-            compare.querySelector('.compare__frame').addEventListener('click', function () {
+            if (!pages.length) frame.addEventListener('click', function () {
                 show((current + 1) % images.length, true);
             });
             show(current, false);
             if (document.fonts) document.fonts.ready.then(function () { place(false); });
             window.addEventListener('resize', function () { place(false); });
+        });
+
+        // Long pages in a phone (.phone__page, in a switch or on their own): a button shows there is more below,
+        // until that page is scrolled
+        document.querySelectorAll('.compare__frame').forEach(function (frame) {
+            var pages = [].slice.call(frame.querySelectorAll('.phone__page'));
+            if (!pages.length) return;
+            var more = document.createElement('button');
+            more.type = 'button';
+            more.className = 'phone__more';
+            more.setAttribute('aria-label', 'Scroll down the page in the phone');
+            frame.appendChild(more);
+            function page() { return pages.filter(function (p) { return p.getAttribute('aria-hidden') !== 'true'; })[0]; }
+            function update() {
+                var p = page();
+                more.classList.toggle('is-hidden', p.scrollTop > 8 || p.scrollHeight - p.clientHeight < 40);
+            }
+            more.addEventListener('click', function () {
+                var p = page(), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+                p.focus({ preventScroll: true });
+                p.scrollBy({ top: p.clientHeight * .7, behavior: calm ? 'auto' : 'smooth' });
+            });
+            pages.forEach(function (p) {
+                p.setAttribute('role', 'group');
+                p.setAttribute('aria-label', 'Page in the phone, scrollable');
+                p.addEventListener('scroll', update, { passive: true });
+                p.querySelector('img').addEventListener('load', update);
+                new MutationObserver(update).observe(p, { attributes: true, attributeFilter: ['aria-hidden'] });
+            });
+            window.addEventListener('resize', update);
+            update();
         });
     </script>

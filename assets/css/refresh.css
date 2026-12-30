@@ -853,6 +853,11 @@ html {
     }
 }
 
+/* Onboard work card: the angled phone of its cover, bleeding off the right and bottom (no old store screenshot behind) */
+.card.immfly.onboard .project__img { background: none; }
+.card.immfly.onboard .project__img picture { display: block; height: 100%; }
+.card.immfly.onboard .project__img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+
 /* Nextbus work card: its old desktop image is missing; use the hero image without its red glow */
 .card.nextbus .project__img {
     background: url(../img/nextbus/nextbus-card.png) 40% center / cover no-repeat;
@@ -1813,6 +1818,29 @@ body:not(.dark-mode) .has-line img {
 
 /* One interface component (a control, a widget) instead of a whole screen: small, centred in the box */
 .screens--component picture { flex-basis: 400px; }
+/* A wall of interface cards in a grey box: div.img-wrapper.card-wall > div (a column) > picture.
+   Three columns; on mobile the first two stay side by side and the third goes below them. --pair: two columns, centred */
+.img-wrapper.card-wall {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    gap: 20px;
+    padding: 40px;
+}
+.card-wall > div { display: grid; gap: 20px; min-width: 0; }
+.card-wall img { display: block; width: 100%; height: auto; }
+.img-wrapper.card-wall--pair {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 56px;
+}
+@media (max-width: 767px) {
+    .img-wrapper.card-wall { grid-template-columns: 1fr 1fr; gap: 12px; padding: 20px; }
+    .card-wall > div { gap: 12px; }
+    .card-wall:not(.card-wall--pair) > div:nth-child(3) { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; align-items: start; }
+    .img-wrapper.card-wall--pair { grid-template-columns: minmax(0, 280px); justify-content: center; gap: 24px; padding: 32px 20px; }
+}
 /* A single interface component with its own background, straight on the page */
 .component-shot {
     max-width: 534px;
@@ -2131,6 +2159,44 @@ body:not(.dark-mode) .thin-strip--flow { box-shadow: 0 0 0 1px rgba(0, 0, 0, .1)
 /* The PayMe phone (no modifier) with a switch inside: 375×832 screens fill it */
 .phone-box .phone:not(.phone--pixel) .compare__frame { width: auto; background: #F5F5F5; }
 .phone-box .phone:not(.phone--pixel) .compare__frame img { width: 100%; height: 100%; object-fit: cover; }
+/* A long page that scrolls inside the phone: div.phone__page[tabindex="0"] around each image of the .compare__frame.
+   Its image is 750px wide, with 60px of the header's colour on top for the notch. --bar is that colour and --end the
+   one at the bottom of the page: they fill the gap when the scroll bounces past either end. The "more" button comes from compare.html. */
+.phone-box .phone:not(.phone--pixel) .compare__frame:has(.phone__page) { cursor: default; background: #111; }
+.phone__page {
+    position: absolute;
+    inset: 0;
+    overflow: hidden auto;
+    scrollbar-width: none;
+    background: linear-gradient(var(--bar) 50%, var(--end, var(--bar)) 50%);
+    transition: opacity var(--medium) ease, visibility 0s;
+}
+.phone__page::-webkit-scrollbar { display: none; }
+.phone__page[aria-hidden="true"] {
+    opacity: 0;
+    visibility: hidden;         /* out of the tab order too */
+    transition: opacity var(--medium) ease, visibility 0s var(--medium);
+}
+.phone__page:focus-visible { outline: 3px solid #4C9AFF; outline-offset: -3px; }
+.phone-box .phone:not(.phone--pixel) .compare__frame .phone__page img { display: block; height: auto; min-height: 100%; }
+.phone__more {
+    position: absolute;
+    z-index: 2;
+    bottom: 18px;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    margin-left: -22px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M6 13l6 6 6-6'/%3E%3C/svg%3E") center / 20px no-repeat;
+    cursor: pointer;
+    transition: opacity var(--medium) ease, visibility 0s;
+}
+.phone__more:hover { background-color: #000; }
+.phone__more:focus-visible { outline: 3px solid #4C9AFF; outline-offset: 2px; }
+.phone__more.is-hidden { opacity: 0; visibility: hidden; transition: opacity var(--medium) ease, visibility 0s var(--medium); }
 .compare--bare .phone-box { margin: 0; }
 /* A phone on its own (a video, not a switch): straight on the page, no box */
 .phone-box--bare, .dark-mode .phone-box--bare { padding: 0; overflow: visible; background: none; }
