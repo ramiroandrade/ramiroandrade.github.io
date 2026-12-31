@@ -63,7 +63,7 @@ function describe(item, article) {
   const title = article?.title || item.title || item.url.replace(/^https?:\/\//, "");
   const excerpt = article?.excerpt || item.excerpt || "";
   return {
-    ...item, title, excerpt, image: article?.image_url || item.image_url, minutes: article?.minutes ?? 0, processed: Boolean(article),
+    ...item, title, excerpt, image: [article?.image_url, item.image_url].find(isPicture) || article?.image_url || item.image_url, minutes: article?.minutes ?? 0, processed: Boolean(article),
     words: fold(`${title} ${excerpt} ${item.url}`),
   };
 }
@@ -266,7 +266,10 @@ function empty(searching, list) {
 
 /** The phone adds this to a picture's address when it's the site's icon, not a picture from the page. */
 const ICON_MARK = "#icon";
-const hasPicture = (item) => Boolean(item.image?.startsWith("https://") && !item.image.endsWith(ICON_MARK));
+const hasPicture = (item) => isPicture(item.image);
+/** Pictures whose address would expire arrive as a small copy instead of an address. */
+const canShow = (src) => /^(https:\/\/|data:image\/jpeg;base64,)/.test(src ?? "");
+const isPicture = (src) => canShow(src) && !src.endsWith(ICON_MARK);
 
 /** The page's picture. Without one, the site's icon, and its first letter if that's missing too. */
 function picture(item) {
@@ -274,7 +277,7 @@ function picture(item) {
   const letter = h("span", {}, name[0]?.toUpperCase() ?? "");
   const box = h("div", { className: "thumb" }, letter);
   const origin = URL.canParse(item.url) ? `https://${new URL(item.url).host}` : null;
-  const sources = [item.image, ...(origin ? [`${origin}/apple-touch-icon.png#icon`, `${origin}/favicon.ico#icon`] : [])].filter((src) => src?.startsWith("https://"));
+  const sources = [item.image, ...(origin ? [`${origin}/apple-touch-icon.png#icon`, `${origin}/favicon.ico#icon`] : [])].filter(canShow);
   const tryNext = () => {
     const src = sources.shift();
     if (!src) return;
