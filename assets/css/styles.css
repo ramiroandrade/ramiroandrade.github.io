@@ -1,7 +1,8 @@
 /* Portfolio v2.0 */
 :root {
     --font: 'Satoshi', system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --body-weight: 350;   /* Open Sans body text: between Light (300) and Regular (400); needs the variable font from head.html */
+    --text-font: 'Figtree', 'Open Sans', sans-serif;   /* body text; the old pages (blog, dni, siicex) load only Open Sans, so they keep it */
+    --body-weight: 350;   /* Figtree body text: between Light (300) and Regular (400); needs the variable font from head.html */
     --card-dark: #181818; /* dark theme: background of the cards and of every image box, phone box and game stage */
     --card-radius: 16px;  /* large cards and cards that open a page: projects, Playground, Next project, resume, the home photo */
     --img-radius: 8px;    /* corners of every image, video and image box in the Work and Playground cases */
@@ -15,7 +16,7 @@ body {
     margin: 0;
     padding: 0;
     font-size: 16px;
-    font-family: 'Open Sans', sans-serif;
+    font-family: var(--text-font);
     color: #333;
     -webkit-font-smoothing: antialiased;
     background-color: #Fff;
@@ -182,7 +183,7 @@ a {
 #hero p.work {
     font-size: 1rem;
     line-height: 1.4rem;
-    font-family: 'Open Sans', sans-serif;
+    font-family: var(--text-font);
     letter-spacing: 0;
     margin-top: 20px;
 }
@@ -329,7 +330,7 @@ opacity: .8;
     padding: 0 20px;
 }
 .project__role span {
-    font-family: 'Open Sans', sans-serif;
+    font-family: var(--text-font);
     font-weight: var(--body-weight);
     font-size: 1rem;
     display: inline-block;
@@ -791,15 +792,15 @@ opacity: .8;
     margin: 4rem auto .5rem auto;
     font-size: 1.25rem;
     font-weight: 400;
-    font-family: 'Open Sans';
-    letter-spacing: -1px;
+    font-family: var(--text-font);
+    letter-spacing: -.2px;
 }
 .case-study__h4 {
     max-width: 650px;
     margin: 3rem auto .5rem auto;
     font-size: 1.125rem;
     font-weight: 400;
-    font-family: 'Open Sans';
+    font-family: var(--text-font);
     letter-spacing: -1px;
 }
 .case-study__chapter {
@@ -963,7 +964,7 @@ opacity: .8;
 }
 .case-study__ol li span {
     color: #333;
-    font-family: 'Open Sans', sans-serif;
+    font-family: var(--text-font);
     font-size: 1.125rem;
     line-height: 2rem;
     font-weight: var(--body-weight);

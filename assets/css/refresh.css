@@ -147,7 +147,7 @@
 }
 .site-header__nav a,
 .menu__content {
-    font-family: var(--font); /* menus use Satoshi; body text is Open Sans */
+    font-family: var(--font); /* menus use Satoshi; body text is Figtree */
 }
 
 /* No square outline on mouse clicks in the header; keyboard focus gets a rounded ring */
@@ -1919,7 +1919,7 @@ body:not(.dark-mode) .thin-strip--flow { box-shadow: 0 0 0 1px rgba(0, 0, 0, .1)
     padding: 0 14px;
     border-radius: 999px;
     background: var(--address);
-    font-family: "Open Sans", sans-serif;
+    font-family: var(--text-font);
     font-size: .6875rem;
     line-height: 26px;
     text-align: center;

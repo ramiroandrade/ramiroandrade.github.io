@@ -6,7 +6,7 @@ Personal portfolio of Ramiro Andrade (product designer), served by GitHub Pages 
 
 - Static site built with **Jekyll**, which GitHub Pages runs on every push to `master`. No other build step or JS framework.
 - jQuery, AOS (scroll animations) and Owl Carousel come from CDNs; `tilt.js` and `glide.js` are vendored in `assets/js/`.
-- Fonts: Open Sans (Google Fonts) plus self-hosted Product Sans in `assets/fonts/`.
+- Fonts: Satoshi for titles and menus (Fontshare, `--font`) and Figtree for text (Google Fonts, `--text-font`), both set at the top of `styles.css` and loaded in `_includes/head.html`. `blog/`, `work/dni/` and `work/siicex/` load Open Sans themselves and keep it.
 - Google Analytics (`UA-47955547-1`) is loaded from `_includes/scripts.html`.
 
 ## Layout
