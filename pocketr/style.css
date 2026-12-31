@@ -1,9 +1,10 @@
+@font-face { font-family: Figtree; src: url(fonts/figtree.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
 :root { color-scheme: light; --bg: #fff; --card: #fff; --soft: #f0f0f0; --ink: #1b1b1b; --muted: #5c5c5c; --line: #e2e2e2; --accent: #0f7a5a; --on-accent: #fff; --tint: #e6f5ef; --on-tint: #07402e; --bad: #b3261e; }
 @media (prefers-color-scheme: dark) { :root { color-scheme: dark; --bg: #121212; --card: #1e1e1e; --soft: #2b2b2b; --ink: #eaeaea; --muted: #ababab; --line: #363636; --accent: #7fd8b8; --on-accent: #07402e; --tint: #14523f; --on-tint: #d3efe4; --bad: #ffb4ab; } }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { height: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 system-ui, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 Figtree, system-ui, sans-serif; }
 h1, h2, p { margin: 0; }
 h1 { font-size: 22px; line-height: 1.25; letter-spacing: -.3px; }
 button, input { font: inherit; color: inherit; }
