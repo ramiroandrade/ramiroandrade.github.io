@@ -8,7 +8,7 @@ ga4_id: G-YWTXQYL4MS
 
 # "Now" status pill in the home hero (_includes/now.html). Edit these lines to change it.
 now:
-  text: "Designing the onboard sales app for cabin crews at"
+  text: "the onboard sales app for cabin crews at"
   company: Immfly
   url: https://www.immfly.com/
 
