@@ -25,8 +25,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300..700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="/lab/assets/css/styles.css?v=1798676311">
-    <link rel="stylesheet" type="text/css" href="/lab/assets/css/refresh.css?v=1798676311">
+    <link rel="stylesheet" type="text/css" href="/lab/assets/css/styles.css?v=1798689855">
+    <link rel="stylesheet" type="text/css" href="/lab/assets/css/refresh.css?v=1798689855">
     <link rel="apple-touch-icon" sizes="180x180" href="/lab/assets/img/apple-touch-icon.png">
     <link rel="icon" type="image/png" href="/lab/assets/img/favicon-32x32.png" sizes="32x32">
     <link rel="icon" type="image/png" href="/lab/assets/img/favicon-16x16.png" sizes="16x16">
@@ -127,8 +127,8 @@
     </script>
 
 
-<link rel="stylesheet" href="/lab/lab.css">
-<script>(function (d) { d.hero = (/hero=([1-3])/.exec(location.search) || [0, 1])[1]; d.cards = (/cards=([bc])/.exec(location.search) || [0, 'b'])[1]; })(document.documentElement.dataset);</script>
+<link rel="stylesheet" href="/lab/lab.css?v=2">
+<script>(function (d) { d.hero = (/hero=([1-3])/.exec(location.search) || [0, 1])[1]; d.cards = (/cards=([bcd])/.exec(location.search) || [0, 'b'])[1]; })(document.documentElement.dataset);</script>
     <main>
         <section id="hero" class="lab-hero"><div class="lab-pin">
             <div class="light-box"><canvas class="hero-light" aria-hidden="true"></canvas></div>
@@ -142,7 +142,7 @@
 </a>
 
                 </div>
-                <div class="parts" aria-hidden="true"><img src="/lab/assets/img/lab/dial-1.webp" width="1100" height="990" alt="" draggable="false"><img src="/lab/assets/img/lab/dial-2.webp" width="1100" height="990" alt="" draggable="false"><img src="/lab/assets/img/lab/dial-3.webp" width="1100" height="990" alt="" draggable="false"><img src="/lab/assets/img/lab/dial-4.webp" width="1100" height="990" alt="" draggable="false"><img src="/lab/assets/img/lab/dial-5.webp" width="1100" height="990" alt="" draggable="false"><img src="/lab/assets/img/lab/dial-6.webp" width="1100" height="990" alt="" draggable="false"><img src="/lab/assets/img/lab/dial-7.webp" width="1100" height="990" alt="" draggable="false"><img src="/lab/assets/img/lab/dial-8.webp" width="1100" height="990" alt="" draggable="false"></div>
+                <canvas class="stack" aria-hidden="true"></canvas>
             </div>
         </div></section>
 
@@ -182,8 +182,9 @@
                     <div class="world__view">
                         <canvas aria-hidden="true"></canvas>
                         <div class="world__dev" data-size="663x1229" data-scale=".82"><img class="" src="/lab/assets/img/lab/device-phone.webp" width="663" height="1229" alt=""></div>
-                        <div class="world__dev" data-size="1261x943"><img class="" src="/lab/assets/img/lab/device-seat-2.webp" width="1261" height="943" alt=""></div>
-                        <div class="world__dev" data-size="1598x1433"><img class="" src="/lab/assets/img/lab/device-laptop.webp" width="1598" height="1433" alt=""></div>
+                        <div class="world__dev" data-size="1261x943"><img class="" src="/lab/assets/img/lab/device-seat-3.webp" width="1261" height="943" alt=""></div>
+                        <div class="world__dev" data-size="1619x1415"><img class="" src="/lab/assets/img/lab/device-laptop-2.webp" width="1619" height="1415" alt=""></div>
+                        <canvas class="world__cut" aria-hidden="true" hidden></canvas>
                     </div>
                     <h2 class="world__heading">Work</h2>
                     <a class="world__text" href="/work/immfly-onboard/">
@@ -248,11 +249,13 @@
             </div>
         </section>
     </main>
-    <nav class="lab-switch" aria-label="Ideas">
-        <b>Hero</b><a data-set="hero=1">Headline</a><a data-set="hero=2">Headline 2</a><a data-set="hero=3">Parts</a>
-        <b>Cards</b><a data-set="cards=b">Carousel</a><a data-set="cards=c">World</a>
-    </nav>
-    <script src="/lab/lab.js" defer></script>
+    <div class="lab-menus">
+        <nav class="lab-switch lab-switch--hero" aria-label="Hero ideas"><b>Hero</b><a data-set="hero=1">Headline</a><a data-set="hero=2">Headline, particles</a><a data-set="hero=3">Layers</a></nav>
+        <nav class="lab-switch lab-switch--cards" aria-label="Card ideas"><b>Cards</b><a data-set="cards=b">Carousel</a><a data-set="cards=c">World</a><a data-set="cards=d">World, layers</a></nav>
+    </div>
+    <script src="/lab/script.js?v=2" defer></script>
+    <script src="/lab/stack.js?v=2" defer></script>
+    <script src="/lab/lab.js?v=2" defer></script>
 
     <footer class="site-footer">
         <div class="wrapper site-footer__row">
@@ -285,7 +288,7 @@
     </div>
 
     <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
-    <script src="/lab/assets/js/scripts.js?v=1798676311"></script>
+    <script src="/lab/assets/js/scripts.js?v=1798689855"></script>
     <script>
         // Home page: header items are anchors. The active item is the last section whose top
         // has passed 40% of the screen; the last item wins at the bottom of the page.
