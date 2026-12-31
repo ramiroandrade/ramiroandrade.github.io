@@ -204,6 +204,7 @@ function render() {
     }, key === sortOrder()])))]),
   );
 
+  $("items").classList.toggle("lists", showLists);
   if (showLists) return $("items").replaceChildren(...(state.lists.length ? state.lists.map(listCard) : [empty(false, null)]));
   const shown = shownItems();
   $("items").replaceChildren(...(shown.length ? shown.map(card) : [empty(searching, current)]));
@@ -214,18 +215,18 @@ const listOptions = (list) => iconButton("more_wide", "List options", (e) => ope
   ["delete", "Delete list", () => confirmDeleteList(list)],
 ]));
 
-/** A list, with the pictures of up to four of its articles as its cover. */
+/** A list, with a look at the last few articles saved in it. */
 function listCard(list) {
   const items = state.items.filter((item) => item.lists.includes(list.id));
-  // Real pictures first, so site icons only fill the gaps.
-  const cover = items.toSorted((a, b) => hasPicture(b) - hasPicture(a)).slice(0, 4);
-  return h("article", { className: "item card" },
-    h("div", { className: `cover cover-${cover.length}`, "aria-hidden": "true" }, ...(cover.length ? cover.map(picture) : [icon("folder")])),
-    h("div", { className: "info" },
-      h("a", { className: "title", href: listLink(list.id) }, list.name),
-      h("div", { className: "row" },
-        h("p", { className: "muted" }, items.length === 1 ? "1 article" : `${items.length} articles`),
-        listOptions(list))));
+  const last = items.toSorted((a, b) => b.saved_at.localeCompare(a.saved_at)).slice(0, 3);
+  const count = items.length === 0 ? "No articles yet" : items.length === 1 ? "1 article" : `${items.length} articles`;
+  return h("article", { className: "item card list" },
+    h("div", { className: "row" },
+      h("div", {}, h("a", { className: "title", href: listLink(list.id) }, list.name), h("p", { className: "muted" }, count)),
+      listOptions(list)),
+    ...last.map((item) => h("div", { className: "line" },
+      picture(item),
+      h("div", {}, h("p", { className: "line-title" }, item.title), h("p", { className: "muted" }, `${site(item.url)}  ·  ${statusOf(item)}`)))));
 }
 
 const newList = () => askText("New list", "Name", "Create", "", async (name) => {
@@ -266,7 +267,6 @@ function empty(searching, list) {
 
 /** The phone adds this to a picture's address when it's the site's icon, not a picture from the page. */
 const ICON_MARK = "#icon";
-const hasPicture = (item) => isPicture(item.image);
 /** Pictures whose address would expire arrive as a small copy instead of an address. */
 const canShow = (src) => /^(https:\/\/|data:image\/jpeg;base64,)/.test(src ?? "");
 const isPicture = (src) => canShow(src) && !src.endsWith(ICON_MARK);
@@ -290,14 +290,15 @@ function picture(item) {
   return box;
 }
 
+const statusOf = (item) => item.minutes ? `${item.minutes} min` : item.processed ? "web only" : "waiting for phone";
+
 function card(item) {
-  const status = item.minutes ? `${item.minutes} min` : item.processed ? "web only" : "waiting for phone";
   return h("article", { className: "item card" },
     h("div", { className: "cover", "aria-hidden": "true" }, picture(item)),
     h("div", { className: "info" },
       h("a", { className: "title", href: `#read=${encodeURIComponent(item.url)}` }, item.title),
       h("div", { className: "row" },
-        h("p", { className: "muted" }, site(item.url), h("br"), status),
+        h("p", { className: "muted" }, site(item.url), h("br"), statusOf(item)),
         iconButton("more_wide", "More actions", (e) => openMenu(e.currentTarget, [
           ["list_add", "Add to list", () => pickLists(item)],
           ["open", "Open original", () => openOriginal(item.url)],
