@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <!-- Prototype to share for feedback: a self-contained copy, not linked from the site. Safe to delete the whole /lab/ folder. -->
+    <title>Home ideas | Ramiro Andrade · Senior Product Designer</title>
+    <meta name="description" content="Ramiro is a senior product designer who enjoys creating solutions that simplify the complex">
+    <link rel="canonical" href="https://ramiroandrade.com/lab/">
+    <meta name="robots" content="noindex">
+
+    <!-- Link previews (LinkedIn, Slack, WhatsApp, X) -->
+    <meta property="og:site_name" content="Ramiro Andrade - Senior Product Designer" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Home ideas | Ramiro Andrade · Senior Product Designer" />
+    <meta property="og:description" content="Ramiro is a senior product designer who enjoys creating solutions that simplify the complex" />
+    <meta property="og:url" content="https://ramiroandrade.com/lab/" />
+    <meta property="og:image" content="https://ramiroandrade.com/assets/img/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,301,400,500,700,900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300..700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="/lab/assets/css/styles.css?v=1798676311">
+    <link rel="stylesheet" type="text/css" href="/lab/assets/css/refresh.css?v=1798676311">
+    <link rel="apple-touch-icon" sizes="180x180" href="/lab/assets/img/apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="/lab/assets/img/favicon-32x32.png" sizes="32x32">
+    <link rel="icon" type="image/png" href="/lab/assets/img/favicon-16x16.png" sizes="16x16">
+    <meta name="theme-color" content="#131313" />
+    <script>
+        // Page transitions: project images morph only from a list (Home, Work, Playground) into the project's page.
+        // Going to a list, the leaving page drops its names, so nothing morphs: coming back from a project its
+        // cover is usually far above the screen, and between two lists the same project would jump around.
+        (function () {
+            function isList(url) {
+                var p = new URL(url, location.href).pathname.replace(/index\.html$/, '');
+                return p === '/' || p === '/work/' || p === '/playground/';
+            }
+            window.addEventListener('pageswap', function (e) {
+                var to = e.activation && e.activation.entry;
+                document.documentElement.classList.toggle('vt-no-morph',
+                    !!(e.viewTransition && to && isList(to.url)));
+            });
+            // Resolves when the transition into this page has ended (pages can wait for it before heavy work)
+            window.addEventListener('pagereveal', function (e) {
+                window.pageArrived = e.viewTransition ? e.viewTransition.finished.catch(function () {}) : null;
+            });
+            // Coming back to this page from the cache: names on again
+            window.addEventListener('pageshow', function () {
+                document.documentElement.classList.remove('vt-no-morph');
+            });
+        })();
+    </script>
+</head>
+
+
+<body id="home" class="dark-mode">
+<header class="site-header is-plain">
+        <nav class="site-header__nav" aria-label="Main">
+            <a href="/"><span data-label="Home">Home</span></a>
+            <a href="/work/"><span data-label="Work">Work</span></a>
+            <a href="/playground/"><span data-label="Playground">Playground</span></a>
+            <a href="/about/"><span data-label="About">About</span></a>
+            <span class="site-header__indicator" aria-hidden="true"></span>
+        </nav>
+        <button class="site-header__mode" type="button" onclick="myFunction()" aria-label="Toggle light and dark mode" tabindex="-1" aria-hidden="true"></button>
+    </header>
+    <script>
+        // Active-item underline: sits at the bottom of the header, as wide as the active label.
+        // Positioned before first paint so page transitions can move it from page to page.
+        (function () {
+            var nav = document.querySelector('.site-header__nav');
+            var line = nav.querySelector('.site-header__indicator');
+            function place(animate) {
+                var active = nav.querySelector('a[aria-current]');
+                line.classList.toggle('is-static', !animate);
+                if (!active || !active.offsetWidth) { line.style.opacity = '0'; return; }
+                var label = active.querySelector('span');
+                line.style.opacity = '1';
+                line.style.width = label.offsetWidth + 'px';
+                line.style.transform = 'translateX(' + (active.offsetLeft + label.offsetLeft) + 'px)';
+            }
+            window.siteNavPlace = place;
+
+            // Light/dark toggle between pages: start with the previous page's header (so the page
+            // transition hands over the same shape), then grow or shrink to this page's once it ends
+            var header = nav.parentNode;
+            var plain = header.classList.contains('is-plain');
+            var prev = sessionStorage.getItem('headerPlain');
+            sessionStorage.setItem('headerPlain', plain ? '1' : '0');
+            if (prev !== null && (prev === '1') !== plain) {
+                header.classList.add('is-static');
+                header.classList.toggle('is-plain', prev === '1');
+                var settled = false;
+                var settle = function () {
+                    if (settled) return;
+                    settled = true;
+                    header.offsetWidth; // commit the starting width so the change animates
+                    header.classList.remove('is-static');
+                    header.classList.toggle('is-plain', plain);
+                    // keep the underline on its item while the pill resizes
+                    var t0 = performance.now();
+                    (function follow() {
+                        place(false);
+                        if (performance.now() - t0 < 500) requestAnimationFrame(follow);
+                    })();
+                };
+                var revealed = false;
+                window.addEventListener('pagereveal', function (e) {
+                    revealed = true;
+                    if (e.viewTransition) {
+                        e.viewTransition.finished.then(settle, settle);
+                        setTimeout(settle, 700); // the page transition lasts .45s; don't wait on it forever
+                    } else settle();
+                }, { once: true });
+                // Browsers without pagereveal
+                setTimeout(function () { if (!revealed) settle(); }, 60);
+            }
+            place(false);
+            if (document.fonts) document.fonts.ready.then(function () { place(false); });
+            window.addEventListener('resize', function () { place(false); });
+        })();
+    </script>
+
+
+<link rel="stylesheet" href="/lab/lab.css">
+<script>(function (d) { d.hero = (/hero=([1-3])/.exec(location.search) || [0, 1])[1]; d.cards = (/cards=([bc])/.exec(location.search) || [0, 'b'])[1]; })(document.documentElement.dataset);</script>
+    <main>
+        <section id="hero" class="lab-hero"><div class="lab-pin">
+            <div class="light-box"><canvas class="hero-light" aria-hidden="true"></canvas></div>
+            <div class="wrapper">
+                <div class="lab-text">
+                    <p class="name">Hi. I'm Ramiro Andrade</p>
+                    <h1>A product designer who enjoys creating solutions that simplify the complex</h1>
+                    <a class="now-line" href="https://www.immfly.com/" target="_blank" rel="noopener noreferrer" data-aos="fade-in" data-aos-delay="1200" data-aos-duration="1500">
+    <span class="now-line__dot" aria-hidden="true"></span>
+    <span>Currently working on the onboard sales app for cabin crews at <strong>Immfly</strong></span>
+</a>
+
+                </div>
+                <div class="parts" aria-hidden="true"><img src="/lab/assets/img/lab/dial-1.webp" width="1100" height="990" alt="" draggable="false"><img src="/lab/assets/img/lab/dial-2.webp" width="1100" height="990" alt="" draggable="false"><img src="/lab/assets/img/lab/dial-3.webp" width="1100" height="990" alt="" draggable="false"><img src="/lab/assets/img/lab/dial-4.webp" width="1100" height="990" alt="" draggable="false"><img src="/lab/assets/img/lab/dial-5.webp" width="1100" height="990" alt="" draggable="false"><img src="/lab/assets/img/lab/dial-6.webp" width="1100" height="990" alt="" draggable="false"><img src="/lab/assets/img/lab/dial-7.webp" width="1100" height="990" alt="" draggable="false"><img src="/lab/assets/img/lab/dial-8.webp" width="1100" height="990" alt="" draggable="false"></div>
+            </div>
+        </div></section>
+
+        <section id="last-projects" class="lab-work">
+            <div class="wrapper">
+                <div class="section-header">
+                    <h2>Work</h2>
+                    <a class="btn-outline btn-outline--s" href="/work/">View all</a>
+                </div>
+                <div class="carousel" role="group" aria-label="Projects">
+                    <div class="carousel__stage">
+                        <a href="/work/immfly-onboard/" class="ccard ccard--phone" draggable="false">
+                            <span class="label-caps">In-flight portals</span>
+                            <span class="ccard__title">The whole flight on your own phone</span>
+                            <img class="flat" src="/lab/assets/img/immfly/portal-ba-card-2.webp" width="1400" height="1320" alt="" draggable="false">
+                            <i class="ccard__shade"></i>
+                        </a>
+                        <a href="/work/immfly-seatback/" class="ccard ccard--seat" draggable="false">
+                            <span class="label-caps">In-flight entertainment platform</span>
+                            <span class="ccard__title">Entertainment on the screen in front of you</span>
+                            <img class="flat" src="/lab/assets/img/immfly-seatback/seatback-soft-2.webp" width="1280" height="909" alt="" draggable="false">
+                            <i class="ccard__shade"></i>
+                        </a>
+                        <a href="/work/gubuy/" class="ccard ccard--laptop" draggable="false">
+                            <span class="label-caps">Design system</span>
+                            <span class="ccard__title">A design system for a whole country</span>
+                            <img class="flat" src="/lab/assets/img/lab/gubuy-page.webp" width="1397" height="1620" alt="" draggable="false">
+                            <i class="ccard__shade"></i>
+                        </a>
+                    </div>
+                    <button type="button" class="side side--prev" data-go="-1" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+                    <button type="button" class="side side--next" data-go="1" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+                </div>
+            </div>
+            <div class="world">
+                <div class="world__stage">
+                    <div class="world__view">
+                        <canvas aria-hidden="true"></canvas>
+                        <div class="world__dev" data-size="663x1229" data-scale=".82"><img class="" src="/lab/assets/img/lab/device-phone.webp" width="663" height="1229" alt=""></div>
+                        <div class="world__dev" data-size="1261x943"><img class="" src="/lab/assets/img/lab/device-seat-2.webp" width="1261" height="943" alt=""></div>
+                        <div class="world__dev" data-size="1598x1433"><img class="" src="/lab/assets/img/lab/device-laptop.webp" width="1598" height="1433" alt=""></div>
+                    </div>
+                    <h2 class="world__heading">Work</h2>
+                    <a class="world__text" href="/work/immfly-onboard/">
+                        <span class="label-caps">In-flight portals</span>
+                        <span class="world__title">The whole flight on your own phone</span>
+                        <span class="world__desc">Designing the in-flight portals passengers open on their own devices, for British Airways, Iberia and TUI.</span>
+                        <span class="btn-outline btn-outline--s">View project</span>
+                    </a>
+                    <a class="world__text" href="/work/immfly-seatback/">
+                        <span class="label-caps">In-flight entertainment platform</span>
+                        <span class="world__title">Entertainment on the screen in front of you</span>
+                        <span class="world__desc">Designing the in-flight entertainment passengers use on the screens built into the back of each seat.</span>
+                        <span class="btn-outline btn-outline--s">View project</span>
+                    </a>
+                    <a class="world__text" href="/work/gubuy/">
+                        <span class="label-caps">Design system</span>
+                        <span class="world__title">A design system for a whole country</span>
+                        <span class="world__desc">A consistent and unified language for the online interactions between Uruguayan citizens and the state dependencies.</span>
+                        <span class="btn-outline btn-outline--s">View project</span>
+                    </a>
+                    <a class="world__text world__text--all" href="/work/">
+                        <span class="world__title">There is more where that came from</span>
+                        <span class="btn-outline btn-outline--s">View all projects</span>
+                    </a>
+                    <button type="button" class="side side--prev" data-step="-1" aria-label="Previous project"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+                    <button type="button" class="side side--next" data-step="1" aria-label="Next project"><svg viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+                </div>
+            </div>
+        </section>
+
+        <section id="playground">
+            <div class="wrapper">
+                <div class="section-header" data-aos="fade-in" data-aos-delay="600" data-aos-duration="1500">
+                    <h2>Playground</h2>
+                    <a class="btn-outline btn-outline--s" href="/playground/">View all</a>
+                </div>
+                <div class="grid">
+                    <a href="/playground/art-crush/" class="grid-item large tile vt-art-crush" data-aos="fade-up" data-aos-duration="1500">
+                        <div class="tile__media card">
+                            <div class="ac-mockup">   
+                                <img class="ac-mockup__shadow" loading="lazy" decoding="async" src="/lab/assets/img/playground/art-crush-phone-shadow.webp" width="345" height="587" alt="">
+                                <div class="ac-mockup__phone"><img loading="lazy" decoding="async" src="/lab/assets/img/playground/art-crush-phone-3d.webp" width="740" height="1667" alt=""></div>
+                            </div>
+                        </div>
+                        <p class="tile__caption">Art Crush <span class="label-caps">Date game</span></p>
+                    </a>
+                    <a href="/playground/emochi/" class="grid-item small tile vt-emochi" data-aos="fade-up" data-aos-duration="600">
+                        <div class="tile__media card tile__media--fill">
+                            <img loading="lazy" decoding="async" src="/lab/assets/img/playground/emochi-phone.webp" alt="">
+                        </div>
+                        <p class="tile__caption">Emochi <span class="label-caps">Emotionally intelligent tamagotchi</span></p>
+                    </a>
+                    
+                    <a href="/playground/banking/" class="grid-item small tile vt-banking" data-aos="fade-up" data-aos-duration="600">
+                        <div class="tile__media card tile__media--fill">
+                            <img loading="lazy" decoding="async" src="/lab/assets/img/playground/payme-phone.webp" alt="">
+                        </div>
+                        <p class="tile__caption">PayMe <span class="label-caps">Banking app</span></p>
+                    </a>
+                    
+                </div>
+            </div>
+        </section>
+    </main>
+    <nav class="lab-switch" aria-label="Ideas">
+        <b>Hero</b><a data-set="hero=1">Headline</a><a data-set="hero=2">Headline 2</a><a data-set="hero=3">Parts</a>
+        <b>Cards</b><a data-set="cards=b">Carousel</a><a data-set="cards=c">World</a>
+    </nav>
+    <script src="/lab/lab.js" defer></script>
+
+    <footer class="site-footer">
+        <div class="wrapper site-footer__row">
+            <p class="site-footer__place">Based in Barcelona</p>
+            <ul class="site-footer__links">
+                <li><a href="mailto:hola@ramiroandrade.com">Email</a></li>
+                <li><a href="https://www.linkedin.com/in/ramiroandradeguenzatti/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                <li><a class="site-footer__resume" href="/assets/Ramiro-Andrade-Resume.pdf" download="Ramiro_Andrade-CV">Resume<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10.25"/><path d="M12 7v10M7.75 12.75 12 17l4.25-4.25"/></svg></a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <div class="menu__wrapper">
+        <span class='menu'>
+            <span class='hamburger'></span>
+        </span>
+        <div class="menu__content">
+            <ul>
+                <li> <a href='/' class="menu__item">Home</a> </li>
+                <li> <a href='/work/' class="menu__item">Work</a> </li>
+                <li> <a href='/playground/' class="menu__item">Playground</a> </li>
+                <li> <a href='/about/' class="menu__item">About</a> </li>
+                <!-- <li> <a href='/blog/' class="menu__item">Blog</a> </li> -->
+            </ul>
+            <div class="menu__contact">
+                <a class="btn-outline btn-outline--s" href="mailto:hola@ramiroandrade.com">Email me</a>
+                <a class="btn-outline btn-outline--s" href="https://www.linkedin.com/in/ramiroandradeguenzatti/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+    <script src="/lab/assets/js/scripts.js?v=1798676311"></script>
+    <script>
+        // Home page: header items are anchors. The active item is the last section whose top
+        // has passed 40% of the screen; the last item wins at the bottom of the page.
+        (function () {
+            var links = [].slice.call(document.querySelectorAll('.site-header__nav a[data-section]'));
+            if (!links.length) return;
+            var sections = links.map(function (a) { return document.getElementById(a.dataset.section); });
+            var lockUntil = 0;
+            function activate(link) {
+                if (link.hasAttribute('aria-current')) return;
+                links.forEach(function (a) { a.toggleAttribute('aria-current', a === link); });
+                window.siteNavPlace(true);
+            }
+            function update() {
+                if (Date.now() < lockUntil) return;
+                var i = 0;
+                if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+                    i = links.length - 1;
+                } else {
+                    sections.forEach(function (sec, n) {
+                        if (sec && sec.getBoundingClientRect().top <= window.innerHeight * 0.4) i = n;
+                    });
+                }
+                activate(links[i]);
+            }
+            links.forEach(function (a) {
+                // Clicked item highlights right away; ignore scroll updates while smooth-scrolling
+                a.addEventListener('click', function () { lockUntil = Date.now() + 900; activate(a); });
+            });
+            window.addEventListener('scroll', update, { passive: true });
+            update();
+        })();
+    </script>
+    <script>
+        // The floating menu reads what is behind it and switches between white and dark text:
+        // data-tone="dark" (dark behind, white text) or "light" (light behind, dark text). Colours in refresh.css.
+        // Behind it can be an image or video (its real pixels are sampled), a gradient or a plain colour.
+        (function () {
+            var parts = [].slice.call(document.querySelectorAll('.site-header, .menu__wrapper .menu'));
+            var small = new Map();   // image -> tiny copy of its pixels, made once
+
+            function luminance(r, g, b) {
+                var c = [r, g, b].map(function (v) {
+                    v /= 255;
+                    return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4);
+                });
+                return .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
+            }
+            function pixels(el) {
+                var video = el.tagName === 'VIDEO';
+                var w = video ? el.videoWidth : el.naturalWidth, h = video ? el.videoHeight : el.naturalHeight;
+                if (!w || !h || (video ? el.readyState < 2 : !el.complete)) return null;
+                var key = el.currentSrc;
+                var hit = small.get(el);
+                if (hit && hit.key === key) return hit;
+                var cw = 64, ch = Math.max(1, Math.round(64 * h / w)), data = null;
+                try {
+                    var c = document.createElement('canvas');
+                    c.width = cw; c.height = ch;
+                    var x = c.getContext('2d', { willReadFrequently: true });
+                    x.drawImage(el, 0, 0, cw, ch);
+                    data = x.getImageData(0, 0, cw, ch).data;
+                } catch (e) {}
+                hit = { key: key, w: w, h: h, cw: cw, ch: ch, data: data };
+                small.set(el, hit);
+                return hit;
+            }
+            // Brightness of an image at a point of the screen, or null where it is transparent or empty
+            function imageAt(el, style, px, py) {
+                var p = pixels(el);
+                if (!p || !p.data) return null;
+                var box = el.getBoundingClientRect();
+                var l = parseFloat(style.paddingLeft), t = parseFloat(style.paddingTop);
+                var bw = box.width - l - parseFloat(style.paddingRight), bh = box.height - t - parseFloat(style.paddingBottom);
+                var sx = bw / p.w, sy = bh / p.h;
+                if (style.objectFit === 'cover') sx = sy = Math.max(sx, sy);
+                if (style.objectFit === 'contain') sx = sy = Math.min(sx, sy);
+                var pos = style.objectPosition.split(' ').map(function (v) { return v.indexOf('%') > 0 ? parseFloat(v) / 100 : .5; });
+                var u = (px - box.left - l - (bw - p.w * sx) * pos[0]) / (p.w * sx);
+                var v = (py - box.top - t - (bh - p.h * sy) * pos[1]) / (p.h * sy);
+                if (u < 0 || u >= 1 || v < 0 || v >= 1) return null;
+                var i = (Math.floor(v * p.ch) * p.cw + Math.floor(u * p.cw)) * 4;
+                return p.data[i + 3] < 128 ? null : luminance(p.data[i], p.data[i + 1], p.data[i + 2]);
+            }
+            function colours(text) {
+                return (text.match(/rgba?\([^)]+\)/g) || []).map(function (c) {
+                    return c.match(/[\d.]+/g).map(Number);
+                }).filter(function (c) { return c.length < 4 || c[3] > .5; });
+            }
+            function behind(px, py) {
+                var stack = document.elementsFromPoint(px, py);
+                for (var n = 0; n < stack.length; n++) {
+                    var el = stack[n];
+                    if (el.closest('.site-header, .menu__wrapper, .case-study__header')) continue;
+                    if (el.matches('.case-hero--work')) return 0;   // its text is always white: match it
+                    var style = getComputedStyle(el);
+                    if (el.tagName === 'IMG' || el.tagName === 'VIDEO') {
+                        var value = imageAt(el, style, px, py);
+                        if (value !== null) return value;
+                    }
+                    var found = colours(style.backgroundImage);
+                    if (!found.length) found = colours(style.backgroundColor);
+                    if (found.length) {
+                        return found.reduce(function (sum, c) { return sum + luminance(c[0], c[1], c[2]); }, 0) / found.length;
+                    }
+                }
+                return document.body.classList.contains('dark-mode') ? 0 : 1;
+            }
+            function update() {
+                parts.forEach(function (part) {
+                    var r = part.getBoundingClientRect();
+                    if (!r.width) return;
+                    var sum = 0, points = r.width > 100 ? 7 : 3;
+                    for (var i = 0; i < points; i++) sum += behind(r.left + r.width * (i + .5) / points, r.top + r.height / 2);
+                    var value = sum / points;
+                    // The gap between both limits stops it flickering on in-between backgrounds
+                    var tone = part.dataset.tone;
+                    if (value > .34) tone = 'light';
+                    else if (value < .27 || !tone) tone = 'dark';
+                    if (part.dataset.tone !== tone) part.dataset.tone = tone;
+                });
+            }
+            var waiting = false;
+            function queue() {
+                if (waiting) return;
+                waiting = true;
+                requestAnimationFrame(function () { waiting = false; update(); });
+            }
+            window.addEventListener('scroll', queue, { passive: true });
+            window.addEventListener('resize', queue);
+            window.addEventListener('load', queue);
+            document.addEventListener('load', queue, true);   // lazy images as they arrive
+            document.body.addEventListener('transitionend', function (e) {   // the light/dark fade has ended
+                if (e.target === document.body) queue();
+            });
+            new MutationObserver(queue).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+            update();
+        })();
+    </script>
+
+    <script>
+        // Scroll reveal: replaces AOS. Content already on screen shows immediately;
+        // anything below the fold fades in quickly once it scrolls into view.
+        (function () {
+            var els = document.querySelectorAll('[data-aos]');
+            if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            var io = new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+                });
+            }, { rootMargin: '0px 0px -8% 0px' });
+            els.forEach(function (el) {
+                if (el.getBoundingClientRect().top < window.innerHeight) return;
+                el.classList.add('reveal');
+                io.observe(el);
+            });
+        })();
+    </script>
+    <script>
+        // Home hero: silky folds of green and blue light, drawn with WebGL on the .hero-light canvas.
+        // They flow on their own and bend towards the cursor. Without WebGL, or with reduced motion, the plain
+        // gradient of #hero (--hero-bg) stays.
+        (function () {
+            var canvas = document.querySelector('.hero-light');
+            var still = matchMedia('(prefers-reduced-motion: reduce)');
+            var gl = canvas && canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
+            if (!gl) return;
+
+            var SPEED = .22;        // higher = faster flow
+            var LIGHT = 1.0;        // higher = brighter folds (a limit below keeps white text readable)
+
+            var vertex = 'attribute vec2 a; void main() { gl_Position = vec4(a, 0., 1.); }';
+            var fragment = [
+                'precision highp float;',
+                'uniform vec2 size; uniform float time; uniform vec2 mouse; uniform float near; uniform float light;',
+                'void main() {',
+                '  vec2 uv = gl_FragCoord.xy / size;',
+                '  float wide = max(size.x / size.y, 1.);',
+                '  vec2 p = (uv - .5) * vec2(size.x / size.y, 1.) * 1.5;',
+                '  vec2 m = (mouse - .5) * vec2(size.x / size.y, 1.) * 1.5;',
+                '  float pull = near * exp(-dot(p - m, p - m) * 2.2);',
+                '  vec2 q = p + (p - m) * pull * -.55;',
+                '  for (float i = 1.; i < 5.; i++) {',          // each pass folds the space a little more
+                '    q.x += .55 / i * sin(i * 1.6 * q.y + time * 1.1 + i * 1.7);',
+                '    q.y += .45 / i * cos(i * 1.3 * q.x + time * .8 + i * 2.3);',
+                '  }',
+                '  float fold = .5 + .5 * sin(q.x * 2.4 + q.y * 1.6);',
+                '  float edge = pow(.5 + .5 * sin(q.x * 3.1 - q.y * 2.2 + time * .6), 5.);',
+                '  float hue = smoothstep(-.75, .75, p.x / wide * 1.3 + .55 * sin(q.y * 1.3 + time * .5));',
+                '  vec3 green = vec3(.13, .47, .30), blue = vec3(.06, .33, .52), lime = vec3(.45, .66, .33), cyan = vec3(.20, .60, .72);',
+                '  vec3 c = mix(green, blue, hue) * (.22 + .78 * fold * fold);',
+                '  c += mix(lime, cyan, hue) * edge * (.34 + .3 * pull);',
+                '  c += mix(green, blue, hue) * pull * .3;',
+                // Soft brightness limit, so white text always reads: strict behind the title and menu, looser at the sides
+                '  c *= light;',
+                '  float text = size.x < 384. ? 1. : 1. - smoothstep(.34, .5, abs(uv.x - .5));',
+                '  float most = mix(.27, .135, text);',
+                '  float lum = dot(c * c, vec3(.2126, .7152, .0722)) + .0001;',
+                '  c *= sqrt(most * (1. - exp(-lum / most)) / lum);',
+                '  float fade = smoothstep(.0, .72, uv.y);',     // into the page background
+                '  c = mix(vec3(.0549), c, fade);',
+                '  float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);',
+                '  gl_FragColor = vec4(c + (grain - .5) / 90., 1.);',   // a touch of grain, no banding
+                '}'
+            ].join('\n');
+
+            function shader(type, source) {
+                var s = gl.createShader(type);
+                gl.shaderSource(s, source);
+                gl.compileShader(s);
+                return s;
+            }
+            var program = gl.createProgram();
+            gl.attachShader(program, shader(gl.VERTEX_SHADER, vertex));
+            gl.attachShader(program, shader(gl.FRAGMENT_SHADER, fragment));
+            gl.linkProgram(program);
+            if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+            gl.useProgram(program);
+            gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+            gl.enableVertexAttribArray(0);
+            gl.bindAttribLocation(program, 0, 'a');
+            gl.vertexAttribPointer(gl.getAttribLocation(program, 'a'), 2, gl.FLOAT, false, 0, 0);
+            var at = {};
+            ['size', 'time', 'mouse', 'near', 'light'].forEach(function (n) { at[n] = gl.getUniformLocation(program, n); });
+
+            // Light on the computer: drawn at half size (soft shapes, it doesn't show) and about 30 times a second
+            function resize() {
+                canvas.width = Math.ceil(canvas.clientWidth / 2);
+                canvas.height = Math.ceil(canvas.clientHeight / 2);
+                gl.viewport(0, 0, canvas.width, canvas.height);
+            }
+            var mouse = { x: .5, y: .6 }, target = { x: .5, y: .6 }, near = 0, inside = 0;
+            var visible = true, frame = 0, last = 0, clock = 6;
+            function draw(now) {
+                frame = 0;
+                if (now - last < 30) return run();
+                var step = Math.min((now - last) / 1000, .05);
+                last = now;
+                clock += step * SPEED * 1.6;
+                var ease = 1 - Math.exp(-step * 3);
+                mouse.x += (target.x - mouse.x) * ease;
+                mouse.y += (target.y - mouse.y) * ease;
+                near += (inside - near) * ease;
+                gl.uniform2f(at.size, canvas.width, canvas.height);
+                gl.uniform1f(at.time, clock);
+                gl.uniform2f(at.mouse, mouse.x, mouse.y);
+                gl.uniform1f(at.near, near);
+                gl.uniform1f(at.light, LIGHT);
+                gl.drawArrays(gl.TRIANGLES, 0, 3);
+                canvas.classList.add('is-on');
+                run();
+            }
+            function run() {
+                if (!frame && visible && !still.matches) frame = requestAnimationFrame(draw);
+            }
+            var hero = canvas.parentElement;
+            hero.addEventListener('pointermove', function (e) {
+                if (e.pointerType !== 'mouse') return;
+                var box = canvas.getBoundingClientRect();
+                target.x = (e.clientX - box.left) / box.width;
+                target.y = 1 - (e.clientY - box.top) / box.height;
+                inside = 1;
+            });
+            hero.addEventListener('pointerleave', function () { inside = 0; });
+            canvas.addEventListener('webglcontextlost', function () { canvas.classList.remove('is-on'); visible = false; });
+            still.addEventListener('change', function () {
+                canvas.classList.toggle('is-on', !still.matches);
+                run();
+            });
+            new ResizeObserver(resize).observe(canvas);
+            new IntersectionObserver(function (e) {   // stops while the hero is off screen
+                visible = e[0].isIntersecting;
+                run();
+            }).observe(canvas);
+            resize();
+            run();
+        })();
+    </script>
+
+    <div class="lab-note" role="status"></div>
+    <style>.lab-note { position: fixed; z-index: 1000; left: 50%; bottom: 84px; transform: translate(-50%, 8px); padding: 12px 20px; border-radius: 8px; background: #fff; color: #131313; font: 500 .9375rem/1.4 var(--font); text-align: center; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; } .lab-note.is-on { opacity: 1; transform: translate(-50%, 0); }</style>
+    <script>
+        // Only this page is shared: links to the rest of the site don't open
+        (function () {
+            var note = document.querySelector('.lab-note'), timer;
+            document.addEventListener('click', function (e) {
+                var a = e.target.closest('a[href]'); if (!a || a.origin !== location.origin || a.closest('.lab-switch')) return;
+                if (e.defaultPrevented) return;
+                e.preventDefault(); note.textContent = 'This is a prototype: only this page works'; note.classList.add('is-on');
+                clearTimeout(timer); timer = setTimeout(function () { note.classList.remove('is-on'); }, 2200);
+            });
+        })();
+    </script>
+</body>
+
+</html>

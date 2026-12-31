@@ -1,0 +1,140 @@
+/* Prototype styles for /lab/ (ideas for the home) */
+.lab-switch { position: fixed; z-index: 90; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; padding: 5px;
+    border-radius: 999px; background: rgba(20, 20, 20, .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border: 1px solid #3A3D49; font: 500 .8125rem var(--font); white-space: nowrap; }
+.lab-switch b { padding: 0 6px 0 14px; font-weight: 400; color: #9a9da6; }
+.lab-switch a { padding: 8px 13px; border-radius: 999px; color: #E3E3E3; text-decoration: none; }
+.lab-switch a[aria-current] { background: #E3E3E3; color: #131313; }
+
+/* Hero ----------------------------------------------------------------- */
+#hero.lab-hero { position: relative; height: auto; padding: 0; margin: 0 0 40px; display: block; overflow: visible; overflow: clip; background: var(--hero-bg); }
+.lab-pin { position: relative; height: 100vh; height: 100svh; min-height: 620px; display: flex; align-items: center; justify-content: center; }
+.light-box { position: absolute; inset: 0; pointer-events: none; }      /* the current background, without its reaction to the cursor */
+#hero.lab-hero .wrapper { position: relative; z-index: 2; width: 100%; max-width: 1320px; box-sizing: border-box; }
+@media (min-width: 768px) { #hero.lab-hero .wrapper { padding-inline: 40px; } }
+
+/* 1 and 2 · Headline: small live things between the words */
+:is([data-hero="1"], [data-hero="2"]) #hero .lab-text { text-align: center; }
+:is([data-hero="1"], [data-hero="2"]) #hero.lab-hero h1 { font-size: clamp(2.6rem, 6vw, 5.75rem); line-height: 1.14; letter-spacing: -.035em; font-weight: 400; margin-bottom: 34px; }
+[data-hero="1"] #hero.lab-hero h1 { text-wrap: balance; }
+:is([data-hero="1"], [data-hero="2"]) #hero .lab-text .name { margin-bottom: 22px; }
+.bit { display: inline-block; position: relative; vertical-align: -.09em; height: .8em; border-radius: .4em; margin: 0 .06em; overflow: hidden; cursor: pointer; transition: transform .5s cubic-bezier(.3, 1.6, .5, 1); }
+.bit:hover { transform: scale(1.1) rotate(-3deg); }
+.bit svg { display: block; height: 100%; width: 100%; overflow: visible; }
+.bit--draw { width: 1.75em; background: #7BD88F; }
+.bit--face { width: .8em; background: #D8F26B; }
+.bit--mess { width: 1.9em; background: #4C7DFF; }
+/* 2 · the word "designer" is an object on a canvas that gets aligned; "simplify" turns many shapes into one */
+.sel { position: relative; display: inline-block; cursor: pointer; }
+.sel__box { position: relative; display: inline-block; padding: 0 .1em; margin: 0 -.02em; transform-origin: 0 82%; will-change: transform; }
+.sel__box::before { content: ""; position: absolute; inset: .1em 0 .02em; border: 2px solid #6C9DFF; }
+.sel__box b { position: absolute; width: 10px; height: 10px; margin: -5px; box-sizing: border-box; background: #fff; border: 2px solid #6C9DFF; }
+.sel__box b:nth-of-type(1) { left: 1px; top: calc(.1em + 1px); } .sel__box b:nth-of-type(2) { right: 1px; top: calc(.1em + 1px); }
+.sel__box b:nth-of-type(3) { left: 1px; bottom: calc(.02em + 1px); } .sel__box b:nth-of-type(4) { right: 1px; bottom: calc(.02em + 1px); }
+.sel__guide { position: absolute; left: -3em; right: -3em; bottom: .02em; height: 1.5px; background: #FF6B8B; opacity: 0; transform: scaleX(0); }
+.sel__cursor { position: absolute; z-index: 3; left: 100%; top: 0; will-change: transform; pointer-events: none; display: block; line-height: 1; letter-spacing: 0; }
+.sel__cursor svg { display: block; width: 24px; height: 26px; overflow: visible; }
+.sel__cursor em { position: absolute; left: 18px; top: 22px; padding: 6px 10px; border-radius: 4px; background: #6C9DFF; color: #0b1a33; font: 500 13px/1 var(--font); white-space: nowrap; }
+.bit--many { width: 1.9em; background: #7BD88F; }
+
+/* 3 · Parts: a real product, taken apart. It goes together as you scroll down */
+#hero.lab-hero .parts { display: none; }
+[data-hero="3"] #hero.lab-hero { height: 200vh; height: 200svh; }
+[data-hero="3"] .lab-pin { position: sticky; top: 0; align-items: flex-start; overflow: hidden; }
+[data-hero="3"] #hero.lab-hero .wrapper { display: block; height: 100%; margin-top: 0; padding-top: 0; }
+[data-hero="3"] #hero .lab-text { position: relative; z-index: 2; max-width: min(800px, 57vw); padding-top: clamp(110px, 19vh, 190px); text-align: left; }
+[data-hero="3"] #hero .lab-text .now-line { justify-content: flex-start; text-align: left; }
+[data-hero="3"] #hero.lab-hero h1 { font-size: clamp(2.75rem, 4.7vw, 4.25rem); line-height: 1.1; letter-spacing: -.03em; }
+[data-hero="3"] #hero.lab-hero .parts { --s: min(48vw, 68vh, 720px); display: block; position: absolute; left: 75%; top: 53%; }
+.parts img { position: absolute; left: 0; top: 0; width: var(--s); height: auto; max-width: none; margin: calc(var(--s) * -.45) 0 0 calc(var(--s) * -.5); pointer-events: none; will-change: transform; }
+
+/* Cards, carousel: the look of the current cards, upright ------------------- */
+.carousel, .world { display: none; }
+[data-cards="b"] .carousel { display: block; }
+.lab-work { overflow-x: clip; }
+.carousel { --h: clamp(580px, calc(100svh - 200px), 690px); position: relative; margin-bottom: 120px; }
+.carousel__stage { position: relative; height: calc(var(--h) + 50px); perspective: 1800px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.ccard { --w: 590px; --dark: #131313; position: absolute; left: 50%; top: 14px; width: var(--w); height: var(--h); margin-left: calc(var(--w) / -2); padding: 38px 42px; box-sizing: border-box; border-radius: var(--card-radius); overflow: hidden;
+    color: #fff; text-decoration: none; will-change: transform; backface-visibility: hidden; border: 1px solid #222; background-color: var(--dark);
+    background-image: linear-gradient(0deg in oklab, var(--tone) 0%, color-mix(in oklab, var(--tone) 90%, var(--dark)) 14%, color-mix(in oklab, var(--tone) 72%, var(--dark)) 28%, color-mix(in oklab, var(--tone) 50%, var(--dark)) 43%, color-mix(in oklab, var(--tone) 28%, var(--dark)) 58%, color-mix(in oklab, var(--tone) 11%, var(--dark)) 74%, color-mix(in oklab, var(--tone) 3%, var(--dark)) 88%, var(--dark) 100%);
+    transition: translate var(--medium) var(--ease-out), border-color var(--fast) ease, box-shadow var(--medium) var(--ease-out); }
+.ccard__shade { position: absolute; inset: -1px; background: #0e0e0e; opacity: 0; will-change: opacity; pointer-events: none; }
+.ccard .label-caps { display: block; }
+.ccard__title { position: relative; z-index: 1; display: block; margin-top: 14px; font: 300 3.5rem/1.08 var(--font); letter-spacing: -.03em; text-wrap: balance; }
+.ccard .flat { position: absolute; max-width: none; height: auto; pointer-events: none; transform-origin: 50% 70%; transition: transform .8s var(--ease-out); }
+.ccard--phone { --tone: #F07A2E; } .ccard--seat { --tone: #71369F; } .ccard--laptop { --tone: #243E8F; }
+.ccard--phone .flat { width: 562px; left: 34px; top: 206px; }
+.ccard--seat .flat { width: 660px; left: 44px; top: 266px; }
+.ccard--laptop .flat { width: 610px; left: 4px; top: 196px; }
+@media (hover: hover) {   /* the hover of the current cards, with more zoom */
+    .ccard.is-front:hover { translate: 0 -4px; border-color: #5a5e6e; box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .45); }
+    .ccard.is-front:hover .flat { transform: scale(1.08); }
+}
+.side { position: absolute; z-index: 400; top: 50%; width: 56px; height: 56px; margin-top: -28px; padding: 0; border-radius: 999px; border: 1px solid #3A3D49; background: rgba(20, 20, 20, .8); color: #E3E3E3; cursor: pointer; display: grid; place-items: center; transition: background .2s ease, border-color .2s ease, opacity .2s ease; }
+.side:hover { background: #2a2a2d; border-color: #5a5e6e; }
+.side svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.carousel .side--prev { left: calc(50% - min(50vw - 24px, 680px)); }
+.carousel .side--next { right: calc(50% - min(50vw - 24px, 680px)); }
+
+/* Cards, world: inside the center column; scrolling turns the floor to the next project */
+[data-cards="c"] .lab-work > .wrapper { display: none; }
+[data-cards="c"] .world { display: block; }
+[data-cards="c"] #last-projects.lab-work { padding: 0; }
+.world { position: relative; width: min(1020px, 100% - 40px); height: 340vh; height: 340svh; margin: 0 auto; }
+.world__stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; color: #fff; }
+.world__view { position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; margin-left: -50vw; }       /* the floor and the turns use the whole screen; still, everything fits the column */
+.world__view canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#last-projects .world__heading { position: absolute; z-index: 3; top: 96px; left: 0; margin: 0; font-size: 1.3125rem; text-transform: none; }
+.world__dev { position: absolute; left: 0; top: 0; will-change: transform; pointer-events: none; }
+#last-projects .world__dev img { display: block; width: 100%; height: auto; max-width: none; transition: none; transform: none; }
+/* the text of the current project cards */
+.world__text { position: absolute; z-index: 2; left: 0; top: 50%; width: 580px; transform: translateY(-50%); color: #fff; text-decoration: none; visibility: hidden; transition: visibility 0s .35s; }
+.world__text.is-on { visibility: visible; transition-delay: 0s; }
+.world__text .label-caps { display: block; margin-bottom: 1rem; line-height: 1.5; }
+.world__title { display: block; margin-bottom: 1.8rem; font-family: var(--font); font-weight: 300; font-size: 4rem; line-height: 3.75rem; letter-spacing: -3px; }
+.world__title span { display: inline-block; white-space: nowrap; }
+.world__title i { display: inline-block; font-style: normal; opacity: 0; transform: translateX(-.22em); transition: opacity .16s ease, transform .16s ease; transition-delay: calc(var(--i) * 5ms); }
+.world__desc { display: block; max-width: 500px; margin-bottom: 32px; font-size: 18px; line-height: 1.6rem; font-weight: var(--body-weight); }
+.world__text--all { width: 100%; text-align: center; }
+.world__text--all .world__title { max-width: 560px; margin-inline: auto; }
+.world__text :is(.label-caps, .world__desc, .btn-outline) { opacity: 0; transition: opacity .25s ease, transform .25s ease, border-color .25s ease; }
+.world__text.is-on .label-caps { opacity: .6; transition: opacity .5s ease .45s; }
+.world__text.is-on .world__title i { opacity: 1; transform: none; transition-duration: .45s, .6s; transition-timing-function: ease, cubic-bezier(.2, .8, .2, 1); transition-delay: calc(500ms + var(--i) * 18ms); }
+.world__text.is-on .world__desc { opacity: 1; transition: opacity .6s ease .95s; }
+.world__text.is-on .btn-outline { opacity: 1; transition: opacity .5s ease 1.15s, transform .25s ease, border-color .25s ease; }
+.world__text:hover .btn-outline { transform: translateY(-4px); border-color: #5a5e6e; }
+.world .side { top: auto; bottom: 84px; z-index: 3; }
+.world .side[disabled] { opacity: .3; pointer-events: none; }
+.world .side--prev { right: 64px; } .world .side--next { right: 0; }
+
+@media (min-width: 768px) and (max-width: 1199px) {      /* like the current cards */
+    .world__text:not(.world__text--all) { width: 400px; }
+    .world__title { font-size: 2rem; line-height: 2.2rem; letter-spacing: -1px; }
+}
+@media (max-width: 767px) {
+    .lab-switch { left: auto; right: 8px; top: 18px; bottom: auto; transform: none; font-size: .75rem; max-width: calc(100vw - 86px); overflow-x: auto; scrollbar-width: none; }
+    .lab-switch b { display: none; }
+    .lab-switch a { padding: 8px 8px; }
+    :is([data-hero="1"], [data-hero="2"]) #hero .lab-text { text-align: left; }
+    :is([data-hero="1"], [data-hero="2"]) #hero.lab-hero h1 { font-size: 2.875rem; line-height: 1.2; }
+    .sel__box b { width: 8px; height: 8px; margin: -4px; }
+    [data-hero="3"] #hero .lab-text { max-width: none; padding-top: 96px; }
+    [data-hero="3"] #hero.lab-hero h1 { font-size: 2.5rem; }
+    [data-hero="3"] #hero.lab-hero .parts { --s: min(62vw, 34vh); left: 56%; top: 72%; }
+    .carousel { --h: 500px; margin-bottom: 80px; margin-inline: calc(50% - 50vw); overflow: hidden; overflow: clip; }
+    .carousel .side { width: 44px; height: 44px; margin-top: -22px; } .carousel .side--prev { left: 8px; } .carousel .side--next { right: 8px; }
+    .ccard { --w: 292px; padding: 24px; }
+    .ccard__title { font-size: 2.25rem; }
+    .ccard--phone .flat { width: 336px; left: -8px; top: 188px; }
+    .ccard--seat .flat { width: 370px; left: 14px; top: 246px; }
+    .ccard--laptop .flat { width: 308px; left: 0; top: 200px; }
+    #last-projects .world__heading { top: 84px; }
+    .world__text { top: auto; bottom: 88px; width: 100%; transform: none; }
+    .world__text .label-caps { margin-bottom: .75rem; }
+    .world__title { font-size: 2rem; line-height: 2.2rem; letter-spacing: -1px; margin-bottom: 10px; }
+    .world__desc { margin-bottom: 20px; }
+    .world__text--all { top: 50%; bottom: auto; transform: translateY(-50%); }
+    .world__text--all .world__title { margin-bottom: 24px; }
+    .world .side { width: 48px; height: 48px; bottom: 24px; } .world .side--prev { right: 56px; }
+}
+@media (prefers-reduced-motion: reduce) { .world__text *, .world__text.is-on * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { [data-hero="3"] #hero.lab-hero { height: 100vh; height: 100svh; } }

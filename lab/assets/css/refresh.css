@@ -1,0 +1,3498 @@
+/* ==========================================================================
+   Refresh prototype (branch: refresh-prototype)
+   Loaded after styles.css. Covers: typography, motion, header navigation,
+   page transitions and reduced motion. Delete this file and its <link> in
+   _includes/head.html to go back to the previous look.
+   ========================================================================== */
+
+:root {
+    --header-h: 60px;
+    --ease-out: cubic-bezier(.2, .7, .2, 1);
+    --fast: .2s;
+    --medium: .4s;
+}
+
+/* --------------------------------------------------------------------------
+   1. Typography: Satoshi (set as --font in styles.css), original sizes and weights
+   -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   2. Motion: fast, subtle, purposeful
+   -------------------------------------------------------------------------- */
+
+/* Scroll reveal (replaces AOS; see _includes/scripts.html) */
+.reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity var(--medium) var(--ease-out), transform var(--medium) var(--ease-out);
+}
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Project cards: a gentle lift and image zoom instead of the 3D tilt + glare */
+.card {
+    transition: transform var(--medium) var(--ease-out), border-color var(--fast) ease, box-shadow var(--medium) var(--ease-out);
+    will-change: transform;
+}
+.card:hover,
+.tile:hover > .card {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .45);
+}
+.dark-mode .card:hover,
+.dark-mode .tile:hover > .card {
+    border-color: #5a5e6e;
+}
+.card .project__img {
+    overflow: hidden;
+}
+.card img,
+.project__img img {
+    transition: transform .6s var(--ease-out);
+}
+.card:hover img,
+.tile:hover > .card img {
+    transform: scale(1.03);
+}
+/* Project cards on desktop use a background image on .project__img instead of <img>:
+   zoom that box instead, clipped by the card's rounded corners */
+@media screen and (min-width: 768px) {
+    .card.gubuy, .card.dgi, .card.devoto, .card.emochi, .card.immfly, .card.nextbus {
+        overflow: hidden;
+    }
+    .card .project__img {
+        transition: transform .6s var(--ease-out);
+        transform-origin: right center;
+    }
+    .card:hover .project__img {
+        transform: scale(1.03);
+    }
+    .card:hover .project__img img {
+        transform: none; /* avoid double zoom where an <img> is also shown */
+    }
+}
+.card-overlay {
+    transition: opacity var(--fast) ease !important;
+}
+
+/* Quicker menu overlay */
+.menu__wrapper .menu,
+.menu__wrapper .hamburger,
+.menu__wrapper .hamburger:before,
+.menu__wrapper .hamburger:after {
+    transition-duration: .3s !important;
+}
+.menu-open .menu__content {
+    transition: opacity .25s .15s ease-in !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Header navigation
+   One floating glass style everywhere (.float-glass look below).
+   Mobile: round hamburger button top left; on case studies, the light/dark toggle top right.
+   Desktop: floating pill with an underline under the active item.
+   -------------------------------------------------------------------------- */
+.site-header,
+.menu__wrapper .menu {
+    background: rgba(255, 255, 255, .08);
+    -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+    border: 1px solid rgba(0, 0, 0, .08);
+}
+.menu__wrapper .menu {
+    box-shadow: 0 8px 24px -16px rgba(0, 0, 0, .35);
+}
+.dark-mode .site-header,
+.dark-mode .menu__wrapper .menu {
+    background: rgba(255, 255, 255, .04);
+    border-color: rgba(255, 255, 255, .12);
+}
+/* The header is clipped to its rounded shape, so its blur can never show as a square while the
+   pill resizes between pages. (The blur has to stay on the header itself: its view-transition-name
+   stops anything inside it from blurring the page behind.) The clip hides a drop shadow, so it has none. */
+.site-header {
+    clip-path: inset(0 round 999px);
+}
+/* While pages cross-fade, Chrome draws the header's blur as a plain rectangle (ignoring the
+   rounded clip): drop the blur for that half second. It comes back as soon as the fade ends. */
+:active-view-transition .site-header {
+    -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+}
+.site-header {
+    position: fixed;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    view-transition-name: site-header;
+}
+/* Mobile: no bar. Pages without the toggle have nothing to show in the header */
+@media screen and (max-width: 767px) {
+    .site-header {
+        top: 12px;
+        right: 12px;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+    }
+    .site-header.is-plain {
+        display: none;
+    }
+}
+.site-header__nav {
+    display: none;
+}
+.site-header__nav a,
+.menu__content {
+    font-family: var(--font); /* menus use Satoshi; body text is Open Sans */
+}
+
+/* No square outline on mouse clicks in the header; keyboard focus gets a rounded ring */
+.site-header a:focus:not(:focus-visible),
+.site-header__mode:focus:not(:focus-visible),
+.menu:focus:not(:focus-visible) {
+    outline: none;
+}
+.site-header a:focus-visible,
+.site-header__mode:focus-visible {
+    outline: 2px solid #6C9DFF;
+    outline-offset: 2px;
+    border-radius: 999px;
+}
+/* Light/dark toggle (case studies only), reusing the existing icons */
+.site-header__mode {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: url(../img/dark.svg) center / 20px no-repeat;
+    cursor: pointer;
+    flex: none;
+}
+.dark-mode .site-header__mode {
+    background-image: url(../img/light.svg);
+}
+
+/* Text colour by what's behind the menu, not by the page's theme (data-tone is set by
+   _includes/scripts/header-tone.html; without it the theme colours above apply) */
+.site-header {
+    transition: background-color .25s ease, border-color .25s ease;
+}
+.site-header[data-tone="light"],
+.menu__wrapper .menu[data-tone="light"] {
+    --tone: #131313;
+    background-color: rgba(255, 255, 255, .45);
+    border-color: rgba(0, 0, 0, .1);
+}
+.site-header[data-tone="dark"],
+.menu__wrapper .menu[data-tone="dark"] {
+    --tone: #fff;
+    background-color: rgba(255, 255, 255, .04);
+    border-color: rgba(255, 255, 255, .12);
+}
+body .site-header[data-tone] .site-header__nav a {
+    color: var(--tone);
+}
+body .site-header[data-tone] .site-header__indicator,
+body .menu__wrapper .menu[data-tone] .hamburger,
+body .menu__wrapper .menu[data-tone] .hamburger:before,
+body .menu__wrapper .menu[data-tone] .hamburger:after {
+    background: var(--tone);
+}
+/* The sun and moon icons are drawn for one theme each: as a mask they take the menu's colour */
+.site-header[data-tone] .site-header__mode {
+    background: var(--tone);
+    -webkit-mask: url(../img/dark.svg) center / 20px no-repeat;
+            mask: url(../img/dark.svg) center / 20px no-repeat;
+}
+.dark-mode .site-header[data-tone] .site-header__mode {
+    -webkit-mask-image: url(../img/light.svg);
+            mask-image: url(../img/light.svg);
+}
+/* The open mobile menu is always dark */
+body.menu-open .menu__wrapper .menu {
+    --tone: #fff;
+    background-color: #131313;
+}
+
+/* Mobile: round floating hamburger button, top left, same glass as the toggle */
+.menu__wrapper .menu,
+.menu__wrapper .menu.case-study {
+    left: 12px;
+    right: auto;
+    top: 12px;
+    width: 48px;
+    height: 48px;
+}
+.menu__wrapper .hamburger {
+    top: 22px;
+    left: 12px;
+    right: auto;
+    width: 22px;
+}
+.menu__wrapper .hamburger:before { top: -7px; }
+.menu__wrapper .hamburger:after { bottom: -7px; }
+/* Open: the button grows into the dark full-screen menu, so the glass goes away */
+.menu-open .menu__wrapper .menu {
+    background: #131313;
+    box-shadow: 0 0 0 100vw #131313, 0 0 0 100vh #131313;
+    border-radius: 0;
+    border-color: transparent;
+    -webkit-backdrop-filter: none;
+            backdrop-filter: none;
+}
+/* Menu items and contact buttons, aligned to the left */
+.menu__content {
+    text-align: left;
+}
+.menu__content ul {
+    margin-bottom: 2rem;
+}
+.menu__content .menu__item {
+    margin-bottom: 1.5rem;
+    overflow: visible;   /* styles.css clips it for an old underline effect, which cut off the y and g of Playground */
+}
+.menu__contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+/* The menu is always dark: use the outline button's dark look */
+.menu__content .btn-outline,
+.menu__content .btn-outline:hover {
+    color: #fff;
+    border-color: #3A3D49;
+}
+.menu__content .btn-outline:hover {
+    border-color: #5a5e6e;
+}
+body:not(.dark-mode) .menu__wrapper .hamburger,
+body:not(.dark-mode) .menu__wrapper .hamburger:before,
+body:not(.dark-mode) .menu__wrapper .hamburger:after {
+    background: #131313;
+}
+body:not(.dark-mode).menu-open .menu__wrapper .hamburger:before,
+body:not(.dark-mode).menu-open .menu__wrapper .hamburger:after {
+    background: #fff;
+}
+
+/* Case studies: keep only the original reading progress bar, at the very top on every width */
+.case-study__header,
+.dark-mode .case-study__header {
+    top: 0;
+    height: 4px;
+    background: none;          /* only the filled part shows */
+}
+#progress-bar {
+    background: #1C1C1C;
+}
+.dark-mode #progress-bar {
+    background: #E3E3E3;
+}
+.case-study__header .wrapper,
+.case-study__header .mode-toggle {
+    display: none !important;
+}
+
+/* Keep content clear of the fixed header; anchors land below it */
+#hero-case-study,
+#subhero {
+    padding-top: calc(var(--header-h) + 40px);
+}
+/* Same gap below every section subhero (Work, Playground, About), on all widths */
+#subhero,
+#subhero.about {
+    margin-bottom: 80px !important;
+}
+html {
+    scroll-behavior: smooth;
+}
+#last-projects,
+#uishots,
+#playground,
+#about-me {
+    scroll-margin-top: 90px;
+}
+
+@media screen and (min-width: 768px) {
+    /* Floating pill: as wide as its content + 24px each side, centered */
+    .site-header {
+        inset: 16px auto auto 50%;
+        transform: translateX(-50%);
+        width: max-content;
+        height: 48px;
+        padding: 0 10px 0 24px;
+        border-radius: 999px;
+        transition: padding .4s var(--ease-out) .1s, background-color .25s ease, border-color .25s ease;
+    }
+    /* The toggle folds away on pages without it: the pill narrows instead of jumping */
+    /* Appearing: the gap opens first, then the icon fades and grows in */
+    .site-header__mode {
+        width: 36px;
+        margin-left: 16px;
+        transition: width .4s var(--ease-out), margin .4s var(--ease-out),
+                    opacity .2s ease .25s, transform .25s var(--ease-out) .25s;
+    }
+    .site-header.is-plain {
+        padding-right: 24px;
+    }
+    /* Disappearing: the icon fades and shrinks first, then the gap closes.
+       (Closing the gap with the icon still visible cropped it into a grey bar.) */
+    .site-header.is-plain .site-header__mode {
+        width: 0;
+        margin-left: 0;
+        opacity: 0;
+        transform: scale(.4);
+        pointer-events: none;
+        transition: opacity .12s ease, transform .15s ease,
+                    width .4s var(--ease-out) .1s, margin .4s var(--ease-out) .1s;
+    }
+    .site-header.is-static,
+    .site-header.is-static .site-header__mode {
+        transition: none;
+    }
+    .site-header__nav {
+        display: flex;
+        position: relative;
+        align-self: stretch;
+        align-items: center;
+        gap: 4px;
+    }
+    .site-header__nav a {
+        position: relative; /* the label's offset is measured from its link */
+        padding: 6px 12px;
+        text-decoration: none;
+        font-size: .95rem;
+        color: #333;
+        transition: color var(--fast) ease;
+    }
+    .dark-mode .site-header__nav a {
+        color: rgba(255, 255, 255, .85);
+    }
+    .site-header__nav a:hover,
+    .site-header__nav a[aria-current] {
+        color: #131313;
+    }
+    .dark-mode .site-header__nav a:hover,
+    .dark-mode .site-header__nav a[aria-current] {
+        color: #fff;
+    }
+    .site-header__nav a[aria-current] {
+        font-weight: 700;
+    }
+
+    /* Active-item underline: bottom edge of the pill, as wide as the label */
+    .site-header__indicator {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        height: 2px;
+        border-radius: 2px;
+        background: #131313;
+        opacity: 0;
+        transition: transform .45s var(--ease-out), width .45s var(--ease-out), opacity var(--fast) ease;
+        view-transition-name: nav-indicator;
+        pointer-events: none;
+    }
+    .dark-mode .site-header__indicator {
+        background: #fff;
+    }
+    .site-header__indicator.is-static {
+        transition: none;
+    }
+
+    .menu__wrapper {
+        display: none;
+    }
+    .case-study__header {
+        top: 0;
+    }
+    #hero-case-study {
+        padding-top: 200px;
+    }
+    #subhero {
+        padding-top: 120px;
+    }
+}
+
+/* "Currently working on..." line in the home hero (text in _config.yml) */
+.now-line {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-top: 28px;
+    color: #131313;
+    font-family: var(--font);
+    font-size: 1rem;
+    line-height: 1.4;
+    text-align: left;
+    text-decoration: none;
+}
+.dark-mode .now-line {
+    color: #E3E3E3;
+}
+.now-line strong {
+    font-weight: 700;
+}
+.now-line:hover strong {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+.now-line__dot {
+    position: relative;
+    top: -1px;                  /* on the middle of the letters of the first line */
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #2FD17A;
+}
+.now-line__dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: inherit;
+    animation: now-pulse 2.4s ease-out infinite;
+}
+@keyframes now-pulse {
+    0%   { transform: scale(1);   opacity: .6; }
+    70%  { transform: scale(2.8); opacity: 0; }
+    100% { transform: scale(2.8); opacity: 0; }
+}
+/* Small uppercase label, for example in the Playground tile captions */
+.label-caps,
+.project__role span {
+    font-family: var(--font);
+    font-size: .75rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: .6;
+}
+@media screen and (min-width: 768px) {
+    .now-line {
+        align-self: center;
+        margin-top: 36px;
+        font-size: 1.125rem;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .now-line__dot::after {
+        animation: none;
+    }
+}
+
+/* Work card colours: Nextbus uses DGI's green, Seatback uses Emochi's purple (gub.uy has Devoto's blue, in styles.css) */
+.card.nextbus {
+    background-image: linear-gradient(0deg, #131313 50%, #409376 100%);
+}
+.card.immfly.seatback {
+    background-image: linear-gradient(0deg, #131313 50%, #71369F 100%);
+}
+.card.immfly.onboard {          /* the orange of its case hero */
+    background-image: linear-gradient(0deg, #131313 50%, #F07A2E 100%);
+}
+@media screen and (min-width: 768px) {
+    .card.nextbus {
+        background-image: linear-gradient(90deg, #131313 50%, #409376 100%);
+    }
+    .card.immfly.seatback {
+        background-image: linear-gradient(90deg, #131313 50%, #71369F 100%);
+    }
+    .card.immfly.onboard {
+        background-image: linear-gradient(90deg, #131313 50%, #F07A2E 100%);
+    }
+}
+/* Case hero images stop at 720px tall on wide screens (they used to keep growing with the window) */
+#hero-case-study img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    max-height: 720px;
+}
+/* Card category label ("Web app", "Design system"...): a plain .label-caps, not a pill.
+   Fully round shapes are only for things you can press. */
+.project__role span {
+    margin: 1.5rem 0 .75rem;
+    line-height: 1.5;
+    color: inherit;
+}
+@media screen and (min-width: 768px) {
+    .project__role span { margin: 0 0 1rem; }
+}
+/* Ground card: the laptop mockup (transparent background) instead of the old Immfly background image */
+.card.immfly.ground .project__img {
+    background: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.card.immfly.ground .project__img picture {
+    width: 100%;
+    height: 100%;
+}
+.card.immfly.ground .project__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+@media screen and (max-width: 767px) {
+    /* The laptop bleeds off the image's right and bottom edges: keep its top-left corner in view */
+    .card.immfly.ground .project__img img {
+        object-fit: cover;
+        object-position: left top;
+    }
+}
+/* gub.uy card: the page from the cover, cut out, on the card's blue. It bleeds off the right and bottom */
+#last-projects .card.gubuy .project__img,
+#work .card.gubuy .project__img {
+    background: url(../img/gubuy/card-stage.webp) left top / cover no-repeat;
+}
+/* Seatback card: the seat from the cover, cut out, on the card's purple. It bleeds off the bottom and right */
+.card.immfly.seatback .project__img { background: none; }
+.card.immfly.seatback .project__img picture {
+    display: block;
+    height: 100%;
+}
+.card.immfly.seatback .project__img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 28px 0 0 20px;
+    box-sizing: border-box;
+    object-fit: cover;
+    object-position: left top;
+}
+@media screen and (min-width: 768px) {
+    /* Sized by the box's width, standing on the card's bottom edge, so most of the screen stays in view */
+    .card.immfly.seatback .project__img picture {
+        display: flex;
+        align-items: flex-end;
+    }
+    .card.immfly.seatback .project__img img {
+        flex: none;
+        width: 118%;
+        max-width: none;
+        height: auto;
+        padding: 0;
+    }
+}
+@media screen and (min-width: 1200px) {
+    .card.immfly.seatback .project__img img { width: 135%; }
+}
+/* Case heroes that match their Work card: Seatback in the card's purple (#71369F),
+   Ground in Immfly's pink (#E12B56), with the same multi-colour mesh as the other heroes */
+.case-hero.immfly.seatback {
+    background-color: #131313;
+    background-image:
+    radial-gradient(at 88% 12%, hsla(274, 49%, 42%, 1) 0, transparent 55%),
+    radial-gradient(at 28% 28%, hsla(262, 42%, 32%, 1) 0, transparent 60%),
+    radial-gradient(at 86% 86%, hsla(286, 45%, 36%, 1) 0, transparent 78%),
+    radial-gradient(at 0% 96%, hsla(274, 49%, 42%, 1) 0, transparent 68%);
+}
+/* Onboard: the card's orange (#F07A2E) stays top right; it's deeper behind the text, so white reads well on it */
+.case-hero.immfly.onboard {
+    background-color: #131313;
+    background-image:
+    radial-gradient(at 92% 8%, hsla(24, 87%, 50%, 1) 0, transparent 45%),
+    radial-gradient(at 28% 28%, hsla(20, 85%, 37%, 1) 0, transparent 70%),
+    radial-gradient(at 86% 86%, hsla(16, 80%, 38%, 1) 0, transparent 78%),
+    radial-gradient(at 0% 96%, hsla(350, 50%, 28%, 1) 0, transparent 68%);
+}
+.case-hero.immfly.ground {
+    background-color: #131313;
+    background-image:
+    radial-gradient(at 88% 12%, hsla(345, 75%, 53%, 1) 0, transparent 55%),
+    radial-gradient(at 28% 28%, hsla(328, 55%, 40%, 1) 0, transparent 60%),
+    radial-gradient(at 86% 86%, hsla(8, 80%, 56%, 1) 0, transparent 78%),
+    radial-gradient(at 0% 96%, hsla(352, 50%, 32%, 1) 0, transparent 68%);
+}
+
+/* Case hero, shared by the Work cases and the Playground pages: client label, title, text and an
+   optional facts strip on a band, then a large cover that overlaps the band and the page.
+   Playground bands are grey. Work cases add .case-hero--work plus their own class for the gradient.
+   Markup: section.case-hero > .wrapper > span.client + h1 + p (+ dl.facts), then the cover:
+   <picture><img class="shot__cover ..."></picture> (or .game-stage on the Art Crush page) */
+.case-hero {
+    --overlap: 120px;
+    padding: 110px 0 calc(var(--overlap) + 40px);
+    background-color: #F2F2F2;
+}
+.dark-mode .case-hero:not(.case-hero--work) {
+    background-color: #1C1C1C;
+    color: #E3E3E3;
+}
+.case-hero--work {
+    color: #FFF;
+    /* One dark layer over every case gradient (an inset shadow is painted above the background and
+       below the text). --dim is how dark: raise or lower it here, or per case below */
+    --dim: .42;
+    box-shadow: inset 0 0 0 100vmax rgba(10, 10, 12, var(--dim));
+}
+.case-hero--work.dgi { --dim: .56; }      /* the brightest greens */
+.case-hero--work.devoto { --dim: .52; }
+.case-hero--work.onboard { --dim: .2; }   /* already darker than the rest */
+.case-hero .wrapper {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+.case-hero .client {
+    display: block;
+    margin-bottom: 8px;
+    font-family: var(--font);
+    font-weight: 300;
+    font-size: 1rem;
+    text-transform: uppercase;
+}
+.case-hero h1 {
+    margin-bottom: 24px;
+    font-family: var(--font);
+    font-weight: 300;
+    font-size: 2.2rem;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    text-wrap: pretty;   /* only avoids a lone last word */
+    color: inherit;
+}
+.case-hero p {
+    max-width: 640px;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: inherit;
+}
+/* Facts strip under the hero text, as wide as the text block: 2 x 2 on mobile, 4 in a row on desktop.
+   Markup: <dl class="facts"><div><dt>Role</dt><dd>...</dd></div> x 4</dl>
+   The four: Role, Tasks, Duration, Key figure (any strong number, a result or not) */
+.facts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 24px;
+    margin: 32px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, .35);
+}
+.case-hero:not(.case-hero--work) .facts { border-color: rgba(128, 128, 128, .4); }
+.facts dt {
+    margin-bottom: 6px;
+    font-size: .75rem;
+    line-height: 1.4;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+.facts dd {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+.facts .todo {   /* a value still missing: fill it in and remove the class before publishing */
+    display: inline-block;
+    padding: 0 8px;
+    border: 1px dashed #F5A25D;
+    border-radius: 4px;
+    background: rgba(19, 19, 19, .55);
+    color: #F5A25D;
+}
+.shot__cover {
+    display: block;
+    width: calc(100% - 40px);
+    max-width: 1060px;
+    height: auto;
+    margin: -120px auto 60px;
+    border-radius: var(--img-radius);
+}
+.case-hero--work + picture .shot__cover {
+    box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .5);
+}
+/* Work covers made from a cut-out image (transparent background): it fills the same neutral box as the
+   images inside the cases (.img-wrapper), light or dark with the theme.
+   --focus is the side the image bleeds off, so its cropped edge always meets the box's edge */
+.shot__cover--art {
+    aspect-ratio: 1060 / 660;
+    object-fit: cover;
+    object-position: var(--focus, center bottom);
+    background: #F0F2F5;
+}
+.dark-mode .shot__cover--art { background: var(--card-dark); }
+.shot__cover--art.gubuy,
+.shot__cover--art.dgi      { --focus: left top; }
+.shot__cover--art.nextbus  { padding-top: 4%; }
+.shot__cover--art.devoto   { padding-top: 5%; object-fit: contain; }
+/* Emochi: the whole phone, on Emochi's own gradient (styles.css) */
+.shot__cover.emochi {
+    aspect-ratio: 2120 / 1400;
+    object-fit: contain;
+    padding: 3% 6%;
+}
+@media screen and (min-width: 768px) {
+    .case-hero {
+        --overlap: 280px;
+        padding: 150px 0 calc(var(--overlap) + 64px);
+    }
+    .case-hero .client {
+        margin-bottom: 15px;
+        font-size: 1.4rem;
+    }
+    .case-hero h1 {
+        font-size: 3.5rem;
+        letter-spacing: -2px;
+    }
+    .case-hero p {
+        font-size: 1.2rem;
+    }
+    .facts {
+        grid-template-columns: repeat(4, 1fr);
+        padding-top: 24px;
+    }
+    .shot__cover {
+        margin: -280px auto 80px;
+    }
+}
+
+/* Playground page: entries use the Work list and card layout (the home page keeps the bento grid),
+   on a solid fill instead of a colour gradient so they read as secondary to client work.
+   Art Crush and PayMe show a phone screen rising from the bottom of the image area. */
+#work .card.playground {
+    background: var(--card-dark);
+}
+.project__img--screen {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+.card .project__img--screen img {
+    width: 52%;
+    max-width: 220px;
+    margin: 32px auto 0;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .7);
+}
+/* A phone image (with transparent background) in the image area, cut off by the card's bottom edge */
+.card.playground .project__img--phone {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: none;              /* Emochi's old card drew its image as a background */
+}
+.card.playground .project__img--phone img {
+    margin: 0;
+}
+.card.payme .project__img--phone img,    /* landscape shots: crop around the phone */
+.card.emochi .project__img--phone img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 48% 0;
+}
+.card.emochi .project__img--phone img {
+    object-position: 50% 0;      /* the phone sits in the middle of this image */
+}
+@media screen and (max-width: 767px) {
+    .card.playground .project__img--phone { overflow: hidden; }
+    .card.payme .project__img--phone img,
+    .card.emochi .project__img--phone img {
+        flex: none;
+        width: auto;
+        max-width: none;
+        height: 131%;            /* same crop as the home tiles */
+    }
+}
+@media screen and (min-width: 768px) {
+    .card.playground {
+        overflow: hidden;
+    }
+    .card .project__img--screen {
+        flex: none;
+    }
+    .card .project__img--screen img {
+        width: 230px;
+        max-width: none;
+        margin: 70px 60px 0 0;
+        border-radius: 28px 28px 0 0;
+    }
+    .card:hover .project__img--screen {
+        transform: none;           /* zoom the screen, not its box */
+    }
+    .card:hover .project__img--screen img {
+        transform: translateY(-6px);
+    }
+}
+
+/* Onboard work card: the angled phone of its cover, bleeding off the right and bottom (no old store screenshot behind) */
+.card.immfly.onboard .project__img { background: none; }
+.card.immfly.onboard .project__img picture { display: block; height: 100%; }
+.card.immfly.onboard .project__img img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+
+/* Nextbus work card: its old desktop image is missing; use the hero image without its red glow */
+.card.nextbus .project__img {
+    background: url(../img/nextbus/nextbus-card.png) 40% center / cover no-repeat;
+}
+
+/* Link card: a left-aligned card with a label, a title and an arrow.
+   Used by "Next project" at the end of each case and by the resume download on About. */
+.case-study__navigator {
+    text-align: left;
+}
+.case-study__navigator a.next-project,
+a.next-project {
+    border-radius: var(--card-radius);
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin: 0;
+    padding: 24px 28px;
+    letter-spacing: 0;
+    color: inherit;
+}
+.dark-mode .case-study__navigator a.next-project,
+.dark-mode a.next-project {
+    color: #E3E3E3;
+    border-color: rgba(255, 255, 255, .08);
+    background-color: var(--card-dark);   /* same fill as the Playground tiles and results cards */
+}
+.next-project .next-project__text {
+    flex: 1;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.next-project .label-caps {
+    margin: 0;
+    font-size: .75rem;
+}
+.next-project .next-project__title {
+    margin: 0;
+    font-family: var(--font);
+    font-weight: 300;
+    font-size: 1.375rem;
+    line-height: 1.3;
+    letter-spacing: -.5px;
+    text-transform: none;
+}
+.next-project .next-project__arrow {
+    flex: none;
+    margin: 0;
+    font-size: 1.5rem;
+    line-height: 1;
+    text-transform: none;
+    transition: transform var(--fast) ease;
+}
+.next-project:hover .next-project__arrow {
+    transform: translateX(4px);
+}
+@media screen and (min-width: 768px) {
+    .case-study__navigator a.next-project,
+    a.next-project {
+        padding: 28px 36px;
+    }
+    .next-project .next-project__title {
+        font-size: 1.625rem;
+    }
+}
+
+/* Keyboard focus: one visible outline for every clickable card, tile and button */
+.card:focus-visible,
+.tile:focus-visible,
+.btn-outline:focus-visible,
+.now-line:focus-visible {
+    outline: 2px solid #6C9DFF;
+    outline-offset: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   3b. Playground: cards, Art Crush page, phone frame
+   -------------------------------------------------------------------------- */
+#playground {
+    margin-bottom: 80px;
+}
+/* The Playground section took over from #uishots: same width and grid tiles */
+@media screen and (min-width: 1000px) {
+    #playground .wrapper {
+        max-width: 1020px;
+        padding: 0;
+    }
+}
+/* Playground grid: small tiles are 300px tall; the large tile spans two of them.
+   Mobile stacks everything: small tiles 300px, the large tile 420px. */
+#playground .grid {
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    height: auto;
+}
+#playground .grid-item.small {
+    grid-row: auto;
+    height: 300px;
+}
+#playground .grid-item.large {
+    grid-row: auto;
+    height: 420px;
+}
+@media screen and (min-width: 768px) {
+    #playground .grid {
+        grid-auto-rows: 300px;
+    }
+    #playground .grid-item.small {
+        grid-row: span 1;
+        height: auto;
+    }
+    #playground .grid-item.large {
+        grid-row: span 2;
+        height: auto;
+    }
+}
+/* Playground tile: an image box (styled as a card) with a caption below. The caption names the link. */
+.grid-item.tile {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    text-decoration: none;
+    color: inherit;
+}
+.tile__media.card {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+}
+.dark-mode .tile__media {
+    background-color: var(--card-dark);
+    border-color: rgba(255, 255, 255, .08);   /* same fill and border as the results cards */
+}
+
+/* Home hero background, drawn in CSS: green on the left,
+   deep blue at the top right, both fading down into the page background */
+:root {
+    --hero-bg:
+        linear-gradient(180deg, rgba(14, 14, 14, 0) 0%, rgba(14, 14, 14, .18) 25%, rgba(14, 14, 14, .42) 50%, rgba(14, 14, 14, .66) 70%, rgba(14, 14, 14, .85) 85%, rgba(14, 14, 14, .96) 95%, #0e0e0e 100%),
+        radial-gradient(ellipse 60% 55% at 75% 78%, rgba(42, 48, 30, .55) 0%, rgba(42, 48, 30, 0) 100%),
+        radial-gradient(ellipse 45% 85% at 88% 0%, #122D37 0%, rgba(18, 45, 55, .9) 40%, rgba(18, 45, 55, 0) 100%),
+        linear-gradient(90deg, #29513B 0%, #29513B 45%, #23473C 58%, #1A3A3A 72%, #173337 100%);
+}
+/* Moving light over it (_includes/scripts/home-hero.html). --hero-bg is what shows without it */
+#hero {
+    position: relative;
+    isolation: isolate;
+}
+.hero-light {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+.hero-light.is-on {
+    opacity: 1;
+}
+.tile__caption {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0;
+    font-family: var(--font);
+    font-size: 1rem;
+    line-height: 1.3;
+}
+.dark-mode .tile__caption {
+    color: #E3E3E3;
+}
+/* Cover crop: the image fills the box, keeping the top of the phone */
+.tile__media--fill img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+/* Emochi and PayMe: size the phone by the box height, so the robots and the amount always show */
+.grid-item.vt-emochi img,
+.grid-item.vt-banking img {
+    position: absolute;          /* out of the flow, so it can't widen the grid */
+    top: 0;
+    left: 50%;
+    width: auto;
+    max-width: none;
+    height: 131%;
+    margin: 0;
+    translate: -50% 0;
+}
+.grid-item.vt-emochi .tile__media,
+.grid-item.vt-banking .tile__media {
+    position: relative;
+}
+/* Art Crush card and home tile: the tilted 3D phone and its shadow, two images placed in millimetres of the
+   real phone (--mm). The phone's box is cut where the card ends; it's what travels to the game page. */
+.card.art-crush .project__img,
+.grid-item.vt-art-crush .tile__media {
+    position: relative;
+}
+.ac-mockup {
+    position: absolute;
+    inset: 0;
+    container-type: size;
+    transition: transform .6s var(--ease-out);
+}
+.ac-mockup > * {
+    --mm: max(100cqh / 120.6, 100cqw / 100.5);
+    --x: 50%;
+    position: absolute;
+}
+.card.art-crush .ac-mockup > * {
+    --mm: calc(100cqh / 104);
+    --x: calc(58% - 13.7 * var(--mm));
+}
+.ac-mockup__phone {
+    top: calc(8.2 * var(--mm));
+    bottom: 0;
+    left: calc(var(--x) - 33 * var(--mm));
+    width: calc(66.6 * var(--mm));
+    overflow: hidden;
+}
+.ac-mockup .ac-mockup__shadow {
+    top: calc(5.7 * var(--mm));
+    left: calc(var(--x) - 51 * var(--mm));
+    width: calc(112.8 * var(--mm));
+    max-width: none;
+    height: auto;
+    margin: 0;
+}
+.ac-mockup .ac-mockup__phone img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    margin: 0;
+}
+.card:hover .ac-mockup img,
+.tile:hover > .card .ac-mockup img {
+    transform: none;             /* the whole mockup zooms, not each image */
+}
+.tile:hover > .card .ac-mockup {
+    transform: scale(1.03);
+}
+/* Phone screenshot: centred and bleeding off the bottom of the box */
+.tile__media--phone {
+    align-items: flex-start;
+    justify-content: center;
+}
+.tile__media--phone img {
+    width: 62%;
+    margin-top: 60px;
+    border-radius: 28px 28px 0 0;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7);
+}
+@media screen and (max-width: 767px) {
+    .tile__media--phone img {
+        margin-top: 40px;
+    }
+}
+
+/* Art Crush page: hero and cover use the standard UI shots styles; the playable phone sits in the body */
+.dark-mode #shot-page .case-study__chapter {
+    color: #E3E3E3;
+}
+/* Outlined pill button, shared by "More about me" (home) and the Art Crush CTAs */
+.btn-outline {
+    display: inline-block;
+    padding: 14px 28px;
+    border: 1px solid rgba(0, 0, 0, .25);
+    border-radius: 999px;
+    color: #131313;
+    font-family: var(--font);
+    font-weight: 400;
+    font-size: 1rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform var(--medium) var(--ease-out), border-color var(--fast) ease, box-shadow var(--medium) var(--ease-out);
+}
+.btn-outline:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 0, 0, .5);
+    box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .45);
+}
+.dark-mode .btn-outline {
+    color: #fff;
+    border-color: #3A3D49;
+}
+.dark-mode .btn-outline:hover {
+    border-color: #5a5e6e;
+}
+/* Small size (S): the default above is M */
+.btn-outline--s {
+    padding: 8px 18px;
+    font-size: .875rem;
+}
+.section-header {
+    align-items: center;
+}
+#shot-page .case-study__paragraph {
+    color: inherit;
+}
+.dark-mode #shot-page {
+    color: #fff;
+}
+.dark-mode #shot-page .case-study__paragraph {
+    color: #e3e3e3;
+}
+/* Numbered lists: the number sits in a small square with the fill and border of the next-project box */
+.case-study__ol li::before {
+    box-sizing: border-box;
+    width: 32px;
+    height: 32px;
+    min-width: 0;
+    padding: 0;
+    border: 1px solid #DFDFDF;
+    border-radius: 4px;
+    background: #F6F6F6;
+    color: #333;
+    line-height: 30px;
+}
+.dark-mode .case-study__ol li::before {
+    border-color: rgba(255, 255, 255, .08);
+    background: var(--card-dark);
+    color: #E3E3E3;
+}
+/* Art Crush "How to play" list uses the case-study numbered list; space it like a paragraph */
+#shot-page .case-study__ol {
+    margin-bottom: 2rem;
+}
+/* Art Crush page: in place of the cover image, a stage with the game in a phone (left)
+   and how to play + buttons (right). Stacks on mobile, where the phone shows the start screen. */
+.game-stage {
+    width: calc(100% - 40px);
+    margin: -120px auto 60px;
+    padding: 40px 24px;
+    border-radius: var(--img-radius);
+    background: #F0F2F5;
+    color: #1c1b19;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+}
+.dark-mode .game-stage {
+    background: var(--card-dark);
+    color: #f1ede4;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);   /* thin edge, like the quote and results cards */
+}
+.game-stage__info {
+    width: 100%;
+    max-width: 420px;
+}
+.game-stage__info .game-stage__title {
+    margin: 0 0 12px;
+    color: inherit;
+    font-family: var(--font);
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: 0;
+}
+.game-stage__steps {
+    list-style: none;
+    margin: 0 0 28px;
+    padding: 0;
+    font-family: var(--font);
+    font-size: 1.125rem;
+    line-height: 1.45;
+}
+.game-stage__steps li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 14px;
+}
+.game-stage__steps li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: .6em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+.game-stage__note {
+    margin: 0 0 24px;
+    color: inherit;
+    font-size: .9375rem;
+    line-height: 1.6;
+    opacity: .7;
+}
+.game-stage__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.game-stage .btn-outline {
+    color: inherit;
+}
+.game-stage__device {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+.game-stage__reset {
+    display: none;               /* mobile has no game inside the phone */
+    background: none;
+    cursor: pointer;
+}
+
+/* Realistic phone: dark body with a metal edge, side buttons, a Dynamic Island and a rounded screen */
+.device {
+    --phone: .6667;              /* size against a real phone (375 x 780): 250px wide */
+    position: relative;
+    width: calc(375px * var(--phone));
+    aspect-ratio: 375 / 780;
+    padding: calc(12px * var(--phone));
+    border-radius: calc(56px * var(--phone));
+    background: #0d0d0e;
+    box-shadow:
+        inset 0 0 0 2px #3a3a3d,
+        inset 0 0 0 5px #0d0d0e,
+        0 0 0 1px #8b8b90,
+        0 0 0 3px #1c1c1f,
+        0 50px 80px -40px rgba(0, 0, 0, .55),
+        0 20px 30px -20px rgba(0, 0, 0, .35);
+}
+/* Side buttons: volume on the left, power on the right */
+.device::before,
+.device::after {
+    content: "";
+    position: absolute;
+    width: 3px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #2a2a2d, #6b6b70, #2a2a2d);
+}
+.device::before {
+    left: -6px;
+    top: 22%;
+    height: 12%;
+    box-shadow: 0 70px 0 #4a4a4e; /* second volume button */
+}
+.device::after {
+    right: -6px;
+    top: 28%;
+    height: 16%;
+}
+.device__island {
+    position: absolute;
+    z-index: 2;
+    top: calc(24px * var(--phone));
+    left: 50%;
+    width: 30%;
+    height: calc(30px * var(--phone));
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: #000;
+}
+.device__screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: calc(44px * var(--phone));
+    background: #f1ede4;
+}
+.device__poster,
+.device__frame {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+.device__poster {
+    position: absolute;          /* over the game until it has loaded */
+    inset: 0;
+    object-fit: cover;
+    object-position: top;
+}
+.device__poster.is-leaving {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s ease;
+}
+
+@media screen and (min-width: 768px) {
+    /* Same box as a UI shot cover: 1060px wide, pulled up into the hero */
+    .game-stage {
+        max-width: 1060px;
+        margin: -280px auto 80px;
+        padding: 64px 72px;
+        flex-direction: row;
+        justify-content: center;
+        gap: 80px;
+    }
+    /* 600px tall: a real phone (375 x 780) at 77%. The game inside is scaled with it, so it still
+       lays out at a real phone's width */
+    .device {
+        --phone: .769;
+    }
+    .game-stage__reset {
+        display: inline-block;
+    }
+    .device__frame {
+        width: calc(100% / var(--phone));
+        height: calc(100% / var(--phone));
+        transform: scale(var(--phone));
+        transform-origin: 0 0;
+    }
+    .game-stage__info {
+        flex: 1;
+    }
+    .game-stage__steps {
+        font-size: 1.25rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   3c. Home closing section (About)
+   -------------------------------------------------------------------------- */
+#about-me {
+    padding: 60px 0;
+    margin-bottom: 0;
+    border-top: 1px solid rgba(127, 127, 127, .2);
+}
+#about-me .wrapper {
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 32px;
+}
+.about-me__statement {
+    margin: 0 0 24px;
+    font-family: var(--font);
+    font-weight: 300;
+    font-size: 2.5rem;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    text-transform: none;
+    color: #131313;
+}
+.dark-mode .about-me__statement {
+    color: #fff;
+}
+.about-me__text p {
+    max-width: 560px;
+    margin: 0 0 32px;
+    font-size: 18px;
+    font-weight: var(--body-weight);
+    line-height: 1.6rem;
+}
+.dark-mode .about-me__text p {
+    color: #E3E3E3;
+}
+.about-me__actions {
+    display: flex;
+}
+/* Outlined, all-caps CTA with the same lift as the cards */
+.about-me__photo {
+    aspect-ratio: 1 / 1;
+    border-radius: var(--card-radius);
+    overflow: hidden;
+}
+.about-me__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+@media screen and (min-width: 768px) {
+    #about-me {
+        padding: 100px 0 80px;
+    }
+    /* Square photo, as tall as the text next to it */
+    #about-me .wrapper {
+        flex-direction: row;
+        align-items: stretch;
+        justify-content: space-between;
+        gap: 60px;
+    }
+    .about-me__text {
+        flex: 1;
+        align-self: center;
+    }
+    .about-me__statement {
+        font-size: 4rem;
+        line-height: 3.75rem;
+        letter-spacing: -3px;
+        max-width: 680px;
+    }
+    .about-me__photo {
+        position: relative;
+        flex: none;
+        height: auto;
+    }
+    .about-me__photo img {
+        position: absolute;
+        inset: 0;
+    }
+}
+/* Site footer: one quiet row. City on the left, small links on the right; stacks on mobile.
+   (#mini-footer in styles.css is the old footer, still used by the pages on the old design.) */
+.site-footer {
+    margin-top: 120px;
+    border-top: 1px solid rgba(0, 0, 0, .1);
+    font-family: var(--font);
+    font-size: .875rem;
+}
+.dark-mode .site-footer {
+    border-top-color: rgba(255, 255, 255, .1);
+}
+.site-footer__row {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-top: 28px;
+    padding-bottom: 32px;
+}
+.site-footer p.site-footer__place {
+    margin: 0;
+    font-size: inherit;
+    line-height: 1.5;
+    color: inherit;
+    opacity: .6;
+}
+.site-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.site-footer__links a {
+    color: inherit;
+    text-decoration: none;
+    opacity: .6;
+    transition: opacity var(--fast) ease;
+}
+/* Same download icon as the resume card in About */
+.site-footer__links a.site-footer__resume {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.site-footer__links a:hover,
+.site-footer__links a:focus-visible {
+    opacity: 1;
+}
+.dark-mode .site-footer {
+    color: #fff;
+}
+@media screen and (min-width: 768px) {
+    .site-footer {
+        margin-top: 160px;
+    }
+    .site-footer__row {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+/* Home ends with the About section: bring the footer closer */
+main:has(#about-me) ~ .site-footer {
+    margin-top: 40px;
+}
+@media screen and (min-width: 1000px) {
+    #about-me .wrapper {
+        max-width: 1020px;
+        padding: 0;
+    }
+}
+
+/* Stats: big numbers or short facts in a row, each with a line on top.
+   Used by the Results section of the cases. */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 24px;
+}
+.stats > div {
+    border-top: 1px solid rgba(127, 127, 127, .3);
+    padding-top: 16px;
+}
+.stats strong {
+    display: block;
+    font-family: var(--font);
+    font-weight: 300;
+    font-size: 2rem;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 6px;
+}
+.stats span {
+    font-size: 1rem;
+    font-weight: var(--body-weight);
+    line-height: 1.4;
+    opacity: .8;
+}
+.dark-mode .stats {
+    color: #E3E3E3;
+}
+/* Captions that aren't a <p> (the compare component's figcaption) get the same colour as the others */
+.dark-mode #case-study .caption,
+.dark-mode .about__photo .caption {
+    color: #E3E3E3;
+}
+/* Case studies: results as a 2×2 grid of equal cards, followed by a caption with the source */
+#case-study .stats {
+    max-width: 650px;           /* same column as the paragraphs */
+    margin: 40px auto 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;        /* every card as tall as the tallest */
+    gap: 16px;
+}
+#case-study .stats > div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border: 1px solid rgba(0, 0, 0, .08);
+    border-top-color: rgba(0, 0, 0, .08);
+    border-radius: 8px;
+    background: #F7F7F8;
+}
+/* An odd number of cards: the last one fills the row, with its text centred */
+#case-study .stats > div:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+#case-study .stats strong {
+    margin: 0;
+    font-size: 3rem;
+    line-height: 1;
+}
+#case-study .stats span {
+    font-size: .875rem;
+}
+.dark-mode #case-study .stats > div {
+    border-color: rgba(255, 255, 255, .08);
+    background: var(--card-dark);
+}
+@media (min-width: 768px) {
+    #case-study .stats > div { padding: 24px; }
+    #case-study .stats span { font-size: 1rem; }
+}
+
+/* Quotes: same quiet card as the results, with a small quotation mark and who said it above the text */
+#case-study .case-study__quote {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 24px;
+    border: 1px solid rgba(0, 0, 0, .08);
+    border-radius: 8px;
+    background: #F7F7F8;
+}
+#case-study .case-study__quote.u-mt0 {
+    margin-top: 0;
+}
+#case-study .case-study__quote::before {
+    content: none;             /* the old blue badge */
+}
+#case-study .case-study__quote .label-caps {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    color: #5F6368;
+    opacity: 1;
+}
+#case-study .case-study__quote .label-caps::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background: #3B6FE0;
+    -webkit-mask: var(--quote-mark) center / contain no-repeat;
+            mask: var(--quote-mark) center / contain no-repeat;
+    --quote-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 5.5c-4 1.2-7 4.3-7 9v4h7v-7H5.2M21 5.5c-4 1.2-7 4.3-7 9v4h7v-7h-4.8'/%3E%3C/svg%3E");
+}
+#case-study .case-study__quote blockquote {
+    margin: 0;
+}
+#case-study .case-study__quote p {
+    color: #333;
+    font-family: var(--font);
+    font-size: 1.125rem !important;  /* same as the paragraphs; beats the old !important in styles.css */
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.7;
+}
+.dark-mode #case-study .case-study__quote {
+    border-color: rgba(255, 255, 255, .08);
+    background: var(--card-dark);
+}
+.dark-mode #case-study .case-study__quote .label-caps {
+    color: #A3A7AD;
+}
+.dark-mode #case-study .case-study__quote .label-caps::before {
+    background: #6C9DFF;
+}
+@media (min-width: 768px) {
+    #case-study .case-study__quote { padding: 32px; }
+}
+
+/* Lists in the cases (Emochi) keep their bullets; the About page hides them */
+#case-study .about__list li::before {
+    display: block;
+    flex: none;
+    width: 7px;
+    height: 7px;
+    margin: .7rem 14px 0 2px;
+    border-radius: 50%;
+    background: currentColor;
+}
+.dark-mode #case-study .about__list li::before {
+    background: #E3E3E3;
+}
+
+/* Light theme: small faded text needs a bit more strength on white (4.5:1) */
+body:not(.dark-mode) :is(.label-caps, .site-footer p.site-footer__place, .site-footer__links a) {
+    opacity: .75;
+}
+body:not(.dark-mode) .site-footer__links a:is(:hover, :focus-visible) {
+    opacity: 1;
+}
+/* Light theme: a thin edge for images whose own background is white */
+body:not(.dark-mode) .has-line img {
+    border: 1px solid rgba(0, 0, 0, .12);
+    border-radius: var(--img-radius);
+}
+
+/* Highlights: an outlined card with a small sparkle, a title and one line of text (the title is optional) */
+#case-study .case-study__highlight {
+    position: relative;
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 24px 24px 24px 56px;
+    border: 1px solid rgba(0, 0, 0, .1);
+    border-radius: 8px;
+    background: none;
+    text-align: left;
+}
+#case-study .case-study__highlight + .case-study__highlight {
+    margin-top: -24px;         /* two in a row sit 16px apart */
+}
+#case-study .case-study__highlight::before {
+    content: "";
+    position: absolute;
+    left: 24px;
+    top: 27px;
+    width: 20px;
+    height: 20px;
+    background: #3B6FE0;
+    -webkit-mask: var(--sparkle) center / contain no-repeat;
+            mask: var(--sparkle) center / contain no-repeat;
+    --sparkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M10 2.5c.7 4.6 2.4 6.3 7 7-4.600.7-6.300 2.400-7 7-.7-4.600-2.400-6.300-7-7 4.600-.7 6.300-2.400 7-7z'/%3E%3Cpath d='M19 15c.3 2 1 2.700 3 3-2 .3-2.700 1-3 3-.3-2-1-2.700-3-3 2-.3 2.700-1 3-3z' fill='%23000' stroke-width='.8'/%3E%3C/svg%3E");
+}
+#case-study .case-study__highlight p {
+    margin: 0;
+    color: #4A4D52;
+    font-size: 1.125rem;
+    font-weight: var(--body-weight);
+    line-height: 1.6;
+}
+#case-study .case-study__highlight .case-study__highlight-title {
+    margin-bottom: 4px;
+    color: #1C1C1C;
+    font-family: var(--font);
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.45;
+}
+.dark-mode #case-study .case-study__highlight {
+    border-color: rgba(255, 255, 255, .14);
+}
+.dark-mode #case-study .case-study__highlight::before {
+    background: #6C9DFF;
+}
+.dark-mode #case-study .case-study__highlight p {
+    color: #C4C7CC;
+}
+.dark-mode #case-study .case-study__highlight .case-study__highlight-title {
+    color: #F2F2F2;
+}
+@media (min-width: 768px) {
+    #case-study .case-study__highlight { padding: 28px 32px 28px 68px; }
+    #case-study .case-study__highlight::before { left: 32px; top: 31px; }
+}
+
+/* Reserve the bold width so labels don't shift when they become active (header menu, before/after toggle).
+   Markup: <span data-label="Same text">Same text</span> */
+.site-header__nav a span,
+.compare__btn span {
+    display: inline-flex;
+    flex-direction: column;
+}
+.site-header__nav a span::after,
+.compare__btn span::after {
+    content: attr(data-label);
+    font-weight: 700;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    user-select: none;
+}
+
+/* Phone screens in a grey box, one or several side by side.
+   Markup: <div class="img-wrapper screens"><picture><img ...></picture> ...</div> */
+.img-wrapper.screens {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 32px 20px;
+}
+
+/* UI shot pages set .img-wrapper to a light grey with an ID selector, which beats the
+   dark-mode rule in styles.css: give them the same dark box as every other image */
+.dark-mode #shot-page .img-wrapper {
+    background-color: var(--card-dark);
+}
+/* Same box as in the case studies (styles.css .img-wrapper): 780px wide.
+   The old UI shots rule made it 1060px on playground pages. */
+#shot-page .img-wrapper {
+    max-width: 780px;
+}
+#shot-page .img-wrapper.screens {
+    padding: 32px 20px;
+}
+@media (min-width: 768px) {
+    #shot-page .img-wrapper.screens { padding: 56px; }
+}
+.screens picture {
+    flex: 0 1 280px;
+    min-width: 0;
+}
+.screens img {
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .12);   /* square corners: these are plain screenshots, not device mockups */
+}
+@media (min-width: 768px) {
+    .img-wrapper.screens {
+        gap: 40px;
+        padding: 56px;
+    }
+}
+/* A desktop screenshot instead of phone screens: one per box, filling it inside its padding */
+.screens--desktop picture {
+    flex: 1 1 auto;
+}
+
+/* One interface component (a control, a widget) instead of a whole screen: small, centred in the box */
+.screens--component picture { flex-basis: 400px; }
+/* A wall of interface cards in a grey box: div.img-wrapper.card-wall > div (a column) > picture.
+   Three columns; on mobile the first two stay side by side and the third goes below them. --pair: two columns, centred */
+.img-wrapper.card-wall {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    gap: 20px;
+    padding: 40px;
+}
+.card-wall > div { display: grid; gap: 20px; min-width: 0; }
+.card-wall img { display: block; width: 100%; height: auto; }
+.img-wrapper.card-wall--pair {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 56px;
+}
+@media (max-width: 767px) {
+    .img-wrapper.card-wall { grid-template-columns: 1fr 1fr; gap: 12px; padding: 20px; }
+    .card-wall > div { gap: 12px; }
+    .card-wall:not(.card-wall--pair) > div:nth-child(3) { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; align-items: start; }
+    .img-wrapper.card-wall--pair { grid-template-columns: minmax(0, 280px); justify-content: center; gap: 24px; padding: 32px 20px; }
+}
+/* A single interface component with its own background, straight on the page */
+.component-shot {
+    max-width: 534px;
+    margin: 32px auto 0;
+}
+.component-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+.component-shot .is-compact { width: 49.6%; }    /* same scale as the full version */
+.component-shot + .caption { margin-top: 16px; }
+/* Two color palettes side by side: figure.palettes > .palettes__set (label + list), color in --color */
+.palettes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
+    max-width: 534px;
+    margin: 32px auto 0;
+}
+.palettes .label-caps { margin: 0 0 12px; text-align: center; }
+.palettes ul {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border-radius: var(--img-radius);
+    list-style: none;
+}
+.palettes li {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-end;
+    gap: 2px 16px;
+    min-height: 96px;
+    padding: 16px;
+    background: var(--color);
+    color: #fff;
+    font-size: .875rem;
+    line-height: 1.4;
+}
+.palettes li:first-child { min-height: 160px; }
+.palettes li strong { flex: 1 0 100%; font-size: 1rem; font-weight: 600; }
+.palettes li span:last-child { margin-left: auto; }
+.palettes .caption { grid-column: 1 / -1; }
+@media (min-width: 768px) {
+    .palettes { gap: 0 24px; }
+    .palettes li { padding: 16px 20px; }
+}
+/* A long, thin crop of a screen (a header): as wide as the other images, and swiped sideways on mobile */
+.thin-strip {
+    max-width: 780px;
+    margin: 32px auto 0;
+    overflow-x: auto;
+    border-radius: var(--img-radius);
+}
+.thin-strip img { display: block; width: 100%; min-width: 760px; height: auto; }
+/* A flow diagram: an a.thin-strip that opens the image full size; on mobile it's swiped at a readable size */
+.thin-strip--flow { display: block; cursor: zoom-in; }
+.thin-strip--flow:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+body:not(.dark-mode) .thin-strip--flow { box-shadow: 0 0 0 1px rgba(0, 0, 0, .1); }
+@media (max-width: 767px) { .thin-strip--flow img { min-width: 1300px; } }
+
+/* A browser window around a page screenshot: div.browser > {% include browser-bar.html url="" %} + the image, or a
+   .compare__frame when it sits in a switch (figure.compare.compare--bare, no grey box). There, an image's data-url
+   changes the address when it is shown (compare.html) */
+.browser {
+    --bar: #D3D6DC;
+    --address: #fff;
+    --ink: #3C4043;
+    max-width: 780px;
+    margin: 32px auto 0;
+    overflow: hidden;
+    border-radius: var(--img-radius);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .14), 0 24px 48px -24px rgba(0, 0, 0, .35);
+}
+.dark-mode .browser {
+    --bar: #1D1E20;
+    --address: #303134;
+    --ink: #DADCE0;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .12), 0 24px 48px -24px rgba(0, 0, 0, .6);
+}
+.browser > img { display: block; width: 100%; height: auto; }
+.browser + .caption { margin-top: 16px; }
+.browser__bar {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 420px) 1fr;    /* the address stays centred in the window */
+    align-items: center;
+    gap: 16px;
+    height: 36px;
+    padding: 0 16px;
+    background: var(--bar);
+    color: var(--ink);
+}
+.browser__lights { display: flex; gap: 8px; }
+.browser__lights i { width: 12px; height: 12px; border-radius: 50%; background: #FF5F57; }
+.browser__lights i:nth-child(2) { background: #FEBC2E; }
+.browser__lights i:nth-child(3) { background: #28C840; }
+.browser__url {
+    display: block;
+    overflow: hidden;
+    height: 26px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: var(--address);
+    font-family: "Open Sans", sans-serif;
+    font-size: .6875rem;
+    line-height: 26px;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+@media (max-width: 767px) {
+    .browser__bar { grid-template-columns: auto minmax(0, 1fr); gap: 12px; padding: 0 8px 0 12px; }
+    .browser__lights { gap: 6px; }
+    .browser__lights i { width: 9px; height: 9px; }
+    .browser__url { padding: 0 8px; }
+}
+/* The switch sits below the window, on the same line as the caption (stacked on mobile) */
+.compare.compare--bare {
+    display: grid;
+    justify-items: center;
+    gap: 16px 24px;
+    max-width: 780px;
+    margin: 32px auto 48px;
+}
+.compare--bare .compare__box { display: contents; }
+.compare--bare .browser { width: 100%; margin: 0; }
+.compare--bare .compare__bar { padding: 0; border: 0; }
+.compare--bare .caption { margin: 0; }
+@media (min-width: 768px) {
+    .compare--bare { grid-template-columns: 1fr auto; align-items: center; }
+    .compare--bare :is(.browser, .phone-box) { grid-column: 1 / -1; }
+    .compare--bare .compare__bar { grid-area: 2 / 2; }
+    .compare--bare .caption { grid-area: 2 / 1; justify-self: start; text-align: left; }
+}
+@media (max-width: 479px) {
+    .compare--bare .compare__toggle--many { gap: 2px; padding: 4px; }
+    .compare--bare .compare__toggle--many .compare__btn { padding: 8px 10px; }
+    .compare--bare .compare__toggle--many .compare__thumb { top: 4px; bottom: 4px; }
+}
+
+/* As wide as the other images (780px), for groups of components */
+.component-shot--full { max-width: 780px; }
+/* An image as wide as the text column: picture.text-width */
+.text-width { display: block; max-width: 650px; margin: 0 auto; }
+
+/* A design system's palette: more colors, in a grid of swatches */
+.palettes--grid { grid-template-columns: minmax(0, 1fr); gap: 24px 0; max-width: 780px; }
+.palettes--grid .label-caps { text-align: left; }
+.palettes--grid ul { display: grid; grid-template-columns: 1fr 1fr; }
+.palettes--grid li,
+.palettes--grid li:first-child { min-height: 128px; }
+.palettes li.is-light { color: #131313; }
+@media (min-width: 768px) {
+    .palettes--grid ul { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Play button over a video that hasn't been played (video[data-play], script in video-play.html).
+   It covers the whole video; once pressed it goes away and the browser's own controls take over */
+.video-play {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--img-radius);
+    background: rgba(0, 0, 0, .35);
+    cursor: pointer;
+    transition: background-color var(--fast) ease, opacity var(--fast) ease, visibility var(--fast);
+}
+.video-play__icon {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 999px;
+    background: #fff;
+    color: #131313;
+    transition: transform var(--medium) var(--ease-out);
+}
+.video-play__icon svg {
+    width: 28px;
+    height: 28px;
+    fill: currentColor;         /* rounded corners; the drawing is centred by the triangle's weight, not its box */
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+}
+@media (hover: hover) {
+    .video-play:hover { background: rgba(0, 0, 0, .2); }
+    .video-play:hover .video-play__icon { transform: scale(1.08); }
+}
+.video-play:focus-visible {
+    outline: 3px solid #6C9DFF;
+    outline-offset: 3px;
+}
+.video-play.is-done {
+    opacity: 0;
+    visibility: hidden;
+}
+@media (max-width: 479px) {
+    .video-play__icon { width: 48px; height: 48px; }
+    .video-play__icon svg { width: 22px; height: 22px; }
+}
+.vid-wrapper__full:has(> .video-play),
+.vid-wrapper:has(> .video-play) { position: relative; }
+.vid-wrapper > .video-play {     /* phone recordings: only over the video, centred in its box */
+    width: 100%;
+    max-width: 308px;
+    margin: 0 auto;
+    border-radius: 0;
+}
+
+/* Videos of the seatback platform play inside a rendered seatback screen (seatback-device-slim.webp, transparent
+   around it), as wide as the case images. Its screen is a flat 16:9 area placed in % of the image (34.1 x 22.54) */
+.seatback-frame {
+    position: relative;
+    max-width: 780px;
+    margin: 0 auto;
+    aspect-ratio: 34.1 / 22.54;
+    background: url(../img/immfly-seatback/seatback-device-slim.webp) center / 100% 100% no-repeat;
+}
+.seatback-frame > video,
+.seatback-frame > .video-play {
+    position: absolute;
+    left: 6.012%;
+    top: 10.037%;
+    width: 87.977%;
+    height: 74.867%;
+}
+.seatback-frame > video {
+    display: block;
+    object-fit: cover;
+    clip-path: none;
+    background: #000;
+}
+.seatback-frame > .video-play { border-radius: 0; }
+
+/* A single app screen, square corners (plain screenshot, not a device mockup).
+   Used by the banking prototype and loan story. */
+.screen {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 720 / 1600;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .12);
+    overflow: hidden;
+    background: #F5F5F5;
+    container-type: inline-size;     /* layers size their corners in cqw */
+}
+.screen img:not(.screen__layer) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+/* A phone around a screen: div.phone > .screen (or .proto__stage). The frame is a 3D render with a hole for the
+   screen (phone-frame.webp, 713×1443), the same phone as the PayMe cover and card. Set the width; the height follows. */
+.phone {
+    position: relative;
+    width: min(100%, var(--phone-w, 330px));
+    aspect-ratio: 713 / 1443;
+}
+.phone::before {                /* soft shadow behind the body */
+    content: "";
+    position: absolute;
+    inset: 1% 2%;
+    border-radius: 15% / 7.4%;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .28);
+}
+.phone::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: url(../img/uishots/banking/phone-frame.webp) center / 100% 100% no-repeat;
+    pointer-events: none;
+}
+.phone > * {                    /* a hair larger than the hole, so no gap shows */
+    position: absolute;
+    inset: 2.77% 6.9%;
+    width: auto;
+    overflow: hidden;
+    border-radius: 9.5% / 4.3%;
+}
+.phone .screen { box-shadow: none; }
+/* The phone of the Emochi cover, seen from the front: a 3D render with a hole (emochi/pixel-phone-front.webp, 932×1699).
+   A 360×640 screen or recording fits the hole:
+   div.phone.phone--pixel > div > img|video */
+.phone--pixel { aspect-ratio: 932 / 1699; }
+.phone--pixel::before { background: #060607; border-radius: 13% / 7.1%; box-shadow: 0 4px 10px rgba(0, 0, 0, .35), 0 24px 48px rgba(0, 0, 0, .35); }
+.phone--pixel::after { background-image: url(../img/emochi/pixel-phone-front.webp); }
+.phone--pixel > * { inset: 7.475% 6.87% 7.475% 5.9%; border-radius: 0; }
+.phone--pixel :is(img, video) { display: block; width: 100%; height: 100%; object-fit: fill; }   /* all of the screen shows, up to the frame */
+.phone--pixel .compare__frame { width: auto; background: #F5F5F5; }
+.phone--pixel .video-play { border-radius: 0; }
+/* The box behind those phones, in the same grey as the other case images. In a switch (.compare--bare) it takes the
+   place of .browser */
+.phone-box {
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 780px;
+    margin: 32px auto 0;
+    padding: 40px 20px;
+    overflow: hidden;           /* keeps the phone's shadow inside */
+    border-radius: var(--img-radius);
+    background: #F0F2F5;
+}
+.dark-mode .phone-box { background: var(--card-dark); }
+.phone-box .phone { --phone-w: 290px; }
+/* The PayMe phone (no modifier) with a switch inside: 375×832 screens fill it */
+.phone-box .phone:not(.phone--pixel) .compare__frame { width: auto; background: #F5F5F5; }
+.phone-box .phone:not(.phone--pixel) .compare__frame img { width: 100%; height: 100%; object-fit: cover; }
+/* A long page that scrolls inside the phone: div.phone__page[tabindex="0"] around each image of the .compare__frame.
+   Its image is 750px wide, with 60px of the header's colour on top for the notch. --bar is that colour and --end the
+   one at the bottom of the page: they fill the gap when the scroll bounces past either end. The "more" button comes from compare.html. */
+.phone-box .phone:not(.phone--pixel) .compare__frame:has(.phone__page) { cursor: default; background: #111; }
+.phone__page {
+    position: absolute;
+    inset: 0;
+    overflow: hidden auto;
+    scrollbar-width: none;
+    background: linear-gradient(var(--bar) 50%, var(--end, var(--bar)) 50%);
+    transition: opacity var(--medium) ease, visibility 0s;
+}
+.phone__page::-webkit-scrollbar { display: none; }
+.phone__page[aria-hidden="true"] {
+    opacity: 0;
+    visibility: hidden;         /* out of the tab order too */
+    transition: opacity var(--medium) ease, visibility 0s var(--medium);
+}
+.phone__page:focus-visible { outline: 3px solid #4C9AFF; outline-offset: -3px; }
+.phone-box .phone:not(.phone--pixel) .compare__frame .phone__page img { display: block; height: auto; min-height: 100%; }
+.phone__more {
+    position: absolute;
+    z-index: 2;
+    bottom: 18px;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    margin-left: -22px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, .72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M6 13l6 6 6-6'/%3E%3C/svg%3E") center / 20px no-repeat;
+    cursor: pointer;
+    transition: opacity var(--medium) ease, visibility 0s;
+}
+.phone__more:hover { background-color: #000; }
+.phone__more:focus-visible { outline: 3px solid #4C9AFF; outline-offset: 2px; }
+.phone__more.is-hidden { opacity: 0; visibility: hidden; transition: opacity var(--medium) ease, visibility 0s var(--medium); }
+.compare--bare .phone-box { margin: 0; }
+/* A phone on its own (a video, not a switch): straight on the page, no box */
+.phone-box--bare, .dark-mode .phone-box--bare { padding: 0; overflow: visible; background: none; }
+.phone-box--bare + .caption { margin-top: 36px; }   /* clear of the phone's shadow */
+@media (max-width: 767px) {
+    .phone-box .phone { --phone-w: 240px; }
+}
+.phone > .screen { aspect-ratio: auto; }
+
+/* Layers over a screen, placed in % of the 360×800 Figma frame. They play when a parent
+   .is-active appears (the prototype's current screen, the story's current step) and rest
+   on their final look otherwise, so a screen fading out never jumps. */
+.screen__layer,
+.screen__scrim {
+    position: absolute;
+    pointer-events: none;
+}
+/* Bottom sheet: dim and blur the screen below, then slide the sheet up */
+.screen__scrim {
+    inset: 0;
+    background: rgba(0, 0, 0, .34);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+}
+.screen__sheet {
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    border-radius: 5.6cqw 5.6cqw 0 0;     /* 20px in the 360px frame */
+    box-shadow: 0 -4px 24px rgba(0, 0, 0, .12);
+}
+.is-active .screen__scrim { animation: layer-fade .35s var(--ease-out) .1s backwards; }
+.is-active .screen__sheet { animation: sheet-up .5s var(--ease-out) .1s backwards; }
+@keyframes layer-fade { from { opacity: 0; } }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+/* Transfer sent: the thumbs-up pops in */
+.screen__thumb {
+    left: 34.414%;
+    top: 13.25%;
+    width: 31.111%;
+    transform-origin: 50% 80%;
+}
+.screen__thumb--loan { top: 16.25%; }      /* the loan card sits 24px lower */
+.is-active .screen__thumb { animation: thumb-pop .7s cubic-bezier(.34, 1.56, .64, 1) .3s backwards; }
+@keyframes thumb-pop {
+    from { opacity: 0; transform: scale(.3) rotate(-25deg); }
+    60%  { opacity: 1; }
+}
+/* Loan validating: the progress ring turns around the still hourglass */
+.screen__ring {
+    left: 20%;
+    top: 37.625%;
+    width: 60%;
+    fill: none;
+    stroke-width: 4;
+    stroke: #E6E6E6;
+    animation: ring-spin 1.4s linear infinite;
+}
+.screen__arc {
+    stroke: #0055FF;
+    stroke-linecap: round;
+    stroke-dasharray: 25 75;
+}
+.screen__hourglass {
+    left: 24.722%;
+    top: 37.625%;
+    width: 52.778%;
+}
+@keyframes ring-spin { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) {
+    .screen__ring { animation: none !important; }
+}
+
+/* Playable flow: screens stacked in a phone, straight on the page (no box), buttons over the tappable areas.
+   Markup: div.proto[data-proto] > .proto__stage > .proto__screen.screen[data-screen][data-hint] (img + button.proto__hot[data-go]),
+   with p.proto__hint above the stage and ol.proto__dots below it. Script: _includes/scripts/banking-proto.html */
+.proto {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    max-width: 780px;
+    margin: 32px auto 0;
+}
+.proto__stage {
+    display: grid;
+}
+.proto__screen {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity var(--medium) var(--ease-out), transform var(--medium) var(--ease-out), visibility 0s var(--medium);
+}
+.proto__screen.from-right { transform: translateX(24px); }
+.proto__screen.from-left  { transform: translateX(-24px); }
+.proto__screen.is-active {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity var(--medium) var(--ease-out), transform var(--medium) var(--ease-out), visibility 0s;
+}
+.proto__screen.from-right:not(.is-active), .proto__screen.from-left:not(.is-active) { transition: none; }
+.proto__screen img { cursor: pointer; }
+.proto__screen--sheet.from-right,
+.proto__screen--sheet.from-left { transform: none; }
+.proto__hot {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    height: var(--h);
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    cursor: pointer;
+}
+.proto__hot:focus-visible {
+    outline: 2px solid #6C9DFF;
+    outline-offset: 2px;
+}
+/* The tap to make: a soft pulse, and a stronger one after a tap elsewhere */
+.proto__hot--primary::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 12px;
+    border: 2px solid rgba(0, 85, 255, .55);
+    opacity: 0;
+    animation: proto-pulse 2.4s var(--ease-out) 1.2s infinite;
+}
+.proto__hot--primary.is-hinting::after {
+    animation: proto-pulse .6s var(--ease-out) 2;
+}
+@keyframes proto-pulse {
+    0%   { opacity: 0;  transform: scale(.96); }
+    30%  { opacity: 1; }
+    100% { opacity: 0;  transform: scale(1.04); }
+}
+#shot-page .proto__hint {
+    color: inherit;
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: center;
+    min-height: 1.5em;
+}
+.proto__dots {
+    display: flex;
+    gap: 6px;
+    margin: 12px 0 0;           /* clear of the phone's shadow */
+    padding: 0;
+    list-style: none;
+}
+.proto__dots li {
+    width: 24px;
+    height: 3px;
+    margin: 0;
+    border-radius: 2px;
+    background: rgba(127, 127, 127, .35);
+    transition: background-color var(--medium) var(--ease-out);
+}
+.proto__dots li.is-on {
+    background: #0055FF;
+}
+
+/* 3D illustration set: a row of illustrations with labels */
+#shot-page .ill-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px 12px;
+    margin: 24px auto 0;
+    padding: 32px 20px;
+    list-style: none;
+}
+.ill-strip li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: .875rem;
+    text-align: center;
+}
+.ill-strip img {
+    width: auto;
+    height: 72px;
+    transition: transform var(--medium) cubic-bezier(.34, 1.56, .64, 1);
+}
+.ill-strip li:hover img {
+    transform: translateY(-6px) rotate(-6deg) scale(1.08);
+}
+@media (min-width: 768px) {
+    #shot-page .ill-strip {
+        grid-template-columns: repeat(6, 1fr);
+        padding: 48px 40px;
+    }
+}
+
+/* Scroll-driven story: on desktop a sticky screen changes as the steps scroll by;
+   on mobile each step shows its own screen. Markup: div.scrolly[data-scrolly] > .scrolly__stage + ol.scrolly__steps > li.scrolly__step[data-step] */
+.scrolly {
+    margin-top: 32px;
+}
+.scrolly__stage {
+    display: none;
+}
+.scrolly__steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.scrolly__step {
+    margin: 0 0 56px;
+    text-align: left;
+}
+.scrolly__step .case-study__h3 {
+    margin-top: 8px;
+}
+.scrolly__step .case-study__h3,
+.scrolly__step .case-study__paragraph {
+    margin-left: 0;             /* the case text column centres itself; here it sits in its own column */
+    margin-right: 0;
+    max-width: none;
+}
+/* Mobile: the steps become a row you swipe through, one card per step with its screen on top,
+   sized so a card fits on a phone screen. The next card peeks in to show there's more. */
+@media (max-width: 899px) {
+    .scrolly__steps {
+        display: flex;
+        gap: 16px;
+        margin: 0 -20px;             /* bleed to the screen edges */
+        padding: 4px 20px 16px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-padding: 0 20px;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+    }
+    .scrolly__steps::-webkit-scrollbar { display: none; }
+    .scrolly__steps:focus-visible { outline: 2px solid #6C9DFF; outline-offset: -2px; }
+    .scrolly__step {
+        flex: 0 0 min(78%, 300px);
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        scroll-snap-align: start;
+        opacity: .45;
+        transition: opacity var(--medium) var(--ease-out);
+    }
+    .scrolly__step.is-active { opacity: 1; }
+    .scrolly__step .case-study__paragraph { margin-bottom: 0; }
+    .scrolly__img.phone {
+        order: -1;                   /* screen first, so the screens line up across cards */
+        align-self: flex-start;      /* keep the screen's own proportions instead of stretching */
+        width: auto;
+        height: min(54svh, 460px);
+        margin: 0 0 24px;
+    }
+}
+@media (min-width: 900px) {
+    .scrolly {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 64px;
+        align-items: start;
+    }
+    .scrolly__stage {
+        display: flex;
+        justify-content: center;
+        position: sticky;
+        --phone-w: clamp(240px, calc((100vh - 168px) * .494), 330px);   /* the whole phone fits below the menu */
+        top: max(88px, calc(50vh - var(--phone-w) - 28px));             /* centred: the phone is about twice as tall as wide */
+        padding: 28px;
+    }
+    /* A plain crossfade: the new screen fades in on top while the old one waits underneath,
+       so they never mix. No slide, so screens that share a layout (sign → fingerprint) don't jump. */
+    .scrolly__frame {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        transition: opacity 0s .6s;
+    }
+    .scrolly__frame.is-active {
+        z-index: 1;
+        opacity: 1;
+        transition: opacity .6s cubic-bezier(.4, 0, .2, 1);
+    }
+    .scrolly__step {
+        min-height: 70vh;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        opacity: .3;
+        transition: opacity var(--medium) var(--ease-out);
+    }
+    .scrolly__step:first-child { min-height: 50vh; }
+    .scrolly__step:last-child  { min-height: 60vh; }
+    .scrolly__step.is-active {
+        opacity: 1;
+    }
+    .scrolly__img {
+        display: none;
+    }
+}
+
+/* Before / after: one box with a toggle bar on top and two images below, switched with the toggle
+   or by clicking the image. The box reuses .img-wrapper__no-padding (same width, background and
+   corners as the other case images). Script: _includes/scripts/compare.html */
+.compare {
+    margin: 0;
+}
+.compare__box {
+    width: 100%;
+}
+.compare__bar {
+    display: flex;
+    justify-content: center;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, .08);
+}
+.dark-mode .compare__bar {
+    border-bottom-color: #3A3D49;
+}
+.compare__toggle {
+    position: relative;
+    display: inline-flex;
+    gap: 4px;
+    margin-bottom: 16px;
+    padding: 6px;
+    border: 1px solid rgba(0, 0, 0, .25);
+    border-radius: 999px;
+}
+.compare__bar .compare__toggle {
+    margin: 0;
+}
+.dark-mode .compare__toggle {
+    border-color: #3A3D49;
+}
+.compare__btn {
+    position: relative;
+    z-index: 1;                 /* above the sliding pill */
+    padding: 8px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    font-family: var(--font);
+    font-size: .875rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: background-color var(--fast) ease, color var(--fast) ease;
+}
+.dark-mode .compare__btn {
+    color: #E3E3E3;
+}
+.compare__btn[aria-pressed="true"] {
+    font-weight: 700;
+    background: #131313;
+    color: #fff;
+}
+.dark-mode .compare__btn[aria-pressed="true"] {
+    background: #E3E3E3;
+    color: #131313;
+}
+/* With the script, the selected pill slides between options, like the header menu's underline */
+.compare__thumb {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 0;
+    border-radius: 999px;
+    background: #131313;
+    transition: transform .45s var(--ease-out), width .45s var(--ease-out);
+    pointer-events: none;
+}
+.dark-mode .compare__thumb {
+    background: #E3E3E3;
+}
+.compare__thumb.is-static {
+    transition: none;
+}
+.compare__toggle.has-thumb .compare__btn[aria-pressed="true"] {
+    background: none;
+}
+/* More than two options: tighter, so they fit on a phone */
+@media (max-width: 479px) {
+    .compare__toggle--many .compare__btn { padding: 8px 12px; }
+}
+.compare__btn:focus-visible {
+    outline: 2px solid #6C9DFF;
+    outline-offset: 2px;
+}
+.compare__frame {
+    display: grid;
+    width: 100%;
+    cursor: pointer;            /* clicking the image also switches; the toggle is the keyboard control */
+}
+.compare__frame img {
+    grid-area: 1 / 1;
+    width: 100%;
+    transition: opacity var(--medium) ease;
+}
+.compare__frame img[aria-hidden="true"] {
+    opacity: 0;
+}
+/* The images inside a phone (.compare__device > .phone > .compare__frame) */
+.compare__device {
+    display: flex;
+    justify-content: center;
+    padding: 32px 20px 40px;
+}
+#shot-page .compare__box:has(.compare__device) {
+    max-width: 780px;           /* same box as the playable flow */
+    margin-left: auto;
+    margin-right: auto;
+}
+.compare__device .compare__frame {
+    width: auto;                /* the phone sets it */
+    background: #F5F5F5;        /* so the phone's background doesn't show through the crossfade */
+}
+
+/* Text links: no hover animation. Turns off the old blue bar that slid in under links on desktop. */
+.menu__item::before,
+#contact p a::before,
+.menu__content p a::before,
+#about p a::before,
+.case-study__paragraph a::before,
+#mini-footer a::before,
+#hero p a::before,
+#hero h1 a::before {
+    content: none;
+}
+
+/* Links inside running text (cases, Playground pages, About): a soft blue highlight with rounded
+   corners instead of an underline */
+:root {
+    --link-bg: rgba(59, 111, 224, .1);
+    --link-bg-hover: rgba(59, 111, 224, .2);
+}
+.dark-mode {
+    --link-bg: rgba(108, 157, 255, .15);
+    --link-bg-hover: rgba(108, 157, 255, .28);
+}
+:is(#case-study, #shot-page, #about) :is(p, li) a {
+    display: inline;          /* lets a long link wrap (styles.css makes them inline-block on desktop) */
+    transform: none;
+    padding: 1px 4px;
+    margin: 0 1px;
+    border-radius: 4px;
+    -webkit-box-decoration-break: clone;
+            box-decoration-break: clone;
+    background: var(--link-bg);
+    text-decoration: none;
+    transition: background-color .2s ease;
+}
+:is(#case-study, #shot-page, #about) :is(p, li) a:hover {
+    background: var(--link-bg-hover);
+}
+
+/* About page: resume download, below the bio. A link card with a thumbnail of the PDF's first page */
+#about a.about__resume {
+    margin: 48px 0 0;
+    gap: 16px;
+    padding: 16px 20px;              /* compact: about 100px tall */
+}
+#about .about__resume .next-project__title {
+    font-size: 1.125rem;
+}
+.about__resume-icon {
+    width: 28px;
+    height: 28px;
+}
+.about__resume-icon * {
+    vector-effect: non-scaling-stroke;
+}
+#about .wrapper .about__resume-thumb {   /* beats the old "#about .wrapper img" centring and margin */
+    flex: none;
+    margin: 0;
+    width: 46px;
+    height: auto;
+    border: 1px solid rgba(0, 0, 0, .12);
+    border-radius: 4px;
+    box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .35);
+    transition: transform var(--medium) var(--ease-out);
+}
+.about__resume:hover .about__resume-thumb {
+    transform: rotate(-3deg) scale(1.04);
+}
+.about__resume:hover .next-project__arrow {
+    transform: translateY(3px);   /* points down: it downloads */
+}
+@media screen and (min-width: 768px) {
+    #about a.about__resume {
+        padding: 16px 24px;
+    }
+    #about .about__resume .next-project__title {
+        font-size: 1.375rem;
+    }
+}
+
+/* About page: the photo between the title and the text, as wide as the images in the cases */
+.about__photo {
+    width: calc(100% - 40px);
+    max-width: 780px;
+    margin: 0 auto 56px;
+}
+.about__photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--img-radius);
+}
+#about .about__photo .caption {
+    margin: 12px 0 0;
+}
+
+/* About page: title above the Spot the lie cards */
+.about__game-header {
+    margin: 0 0 -8px;
+}
+#about .about__game-header h2 {
+    margin: 0 0 8px;
+    font-family: var(--font);
+    font-weight: 300;
+    font-size: 1.75rem;
+    line-height: 1.25;
+    letter-spacing: -.5px;
+    text-transform: none;
+}
+.dark-mode #about .about__game-header h2 {
+    color: #fff;
+}
+#about .about__game-header p {
+    margin: 0;
+}
+@media screen and (min-width: 768px) {
+    #about .about__game-header h2 {
+        font-size: 2.25rem;
+    }
+}
+
+/* About page: the Spot the lie game */
+#about .lists .wrapper {
+    max-width: 1100px;           /* 1060px stage, as wide as the covers */
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    padding-bottom: 80px;
+}
+/* Each drawing fills its 24px box (tight viewBox); lines keep a fixed 1.5px weight at any size */
+.about__icon {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    color: #6C9DFF;               /* same accent as the project roles */
+}
+.about__icon * {
+    vector-effect: non-scaling-stroke;
+}
+.about__list {
+    padding: 0;
+    list-style: none;
+}
+.about__list li {
+    margin-bottom: 14px;
+}
+.about__list li::before {
+    display: none;
+}
+.about__list li span {
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+/* Spot the lie (About page): one stage, one round at a time, three playing cards that turn.
+   The lie's back is the blue of the crash screen (.lies --blue), a hint of what comes at the end. */
+.lies-stage {
+    padding: 28px 20px;
+    border-radius: var(--img-radius);
+    background: var(--card-dark);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+    color: #fff;
+    scroll-margin: 90px 0 24px;
+}
+.ttal[hidden],
+.ttal__next[hidden],
+.ttal__bonus[hidden] {
+    display: none;
+}
+.ttal__head {
+    display: grid;
+    align-items: center;
+    gap: 6px 16px;
+    margin-bottom: 24px;
+}
+#about .ttal__title {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 0;
+    font-family: var(--font);
+    font-weight: 300;
+    font-size: 2rem;
+    line-height: 1.2;
+    letter-spacing: -.5px;
+    color: #fff;
+    outline: none;               /* focused by the script when a round starts, only for screen readers */
+}
+#about .ttal .ttal__prompt {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+#about .lies-stage p {
+    color: inherit;
+}
+.ttal__progress {
+    order: -1;                   /* mobile: above the title */
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.ttal__score {
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.ttal__score li {
+    --ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff'%3E%3Ccircle cx='8' cy='8' r='7' stroke-opacity='.4' stroke-width='1.25'/%3E%3C/svg%3E");
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    background: var(--ring) center / contain no-repeat;
+}
+.ttal__score .is-right {        /* blue with a check */
+    --ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='8' cy='8' r='7.6' fill='%236C9DFF'/%3E%3Cpath d='M5 8.3l2 2 4-4.300' stroke='%23131313' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+.ttal__score .is-wrong {        /* ring with a cross */
+    --ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='7' stroke-opacity='.4' stroke-width='1.25'/%3E%3Cpath d='M5.600 5.600l4.800 4.800M10.400 5.600l-4.800 4.800' stroke-width='1.25'/%3E%3C/svg%3E");
+}
+.ttal__options {
+    display: grid;
+    gap: 12px;
+}
+.ttal__option {
+    --turn: rotateX(180deg);     /* wide cards turn top to bottom */
+    display: grid;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: inherit;
+    font-family: var(--font);
+    text-align: left;
+    cursor: pointer;
+    perspective: 1200px;
+    transition: rotate var(--medium) var(--ease-out), translate var(--medium) var(--ease-out);
+    animation: card-deal .6s var(--ease-out) backwards;
+}
+.ttal__option:nth-child(2) { animation-delay: .08s; }
+.ttal__option:nth-child(3) { animation-delay: .16s; }
+@keyframes card-deal {
+    from { opacity: 0; translate: 0 40px; rotate: 0deg; }
+}
+.ttal__option:focus-visible {
+    outline: 2px solid #6C9DFF;
+    outline-offset: 4px;
+}
+.ttal__option:disabled {
+    cursor: default;
+}
+.ttal__card {
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform .6s cubic-bezier(.4, 0, .2, 1) .18s;
+}
+.ttal__option.is-picked .ttal__card {
+    transition-delay: 0s;        /* your card turns first */
+}
+.ttal.is-revealed .ttal__card {
+    transform: var(--turn);
+}
+.ttal__face {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 76px;
+    padding: 12px 18px;
+    border-radius: 8px;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+.ttal__face--front {
+    background: #F4F4F2;
+    color: #131313;
+    box-shadow: 0 14px 30px -16px rgba(0, 0, 0, .8);
+}
+.ttal__face--front .about__icon {
+    color: #0000AA;
+}
+.ttal__face--back {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 4px;
+    transform: var(--turn);
+    background: #26282F;
+    color: #E3E3E3;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14);
+}
+.is-lie .ttal__face--back {
+    background: #0000AA;
+    color: #fff;
+}
+.is-picked .ttal__face--back {
+    box-shadow: inset 0 0 0 2px #6C9DFF;
+}
+.ttal__words {
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 1.35;
+}
+.ttal__verdict {
+    font-size: 1.5rem;
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: -.5px;
+}
+.ttal__face--back .ttal__words {
+    font-size: 1rem;
+}
+/* Results: a centred panel under the cards, with the answer as the big text */
+.ttal__foot {
+    display: none;
+    scroll-margin-bottom: 40px;
+}
+.ttal.is-revealed .ttal__foot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    margin-top: 20px;
+    padding: 24px 20px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .05);
+    text-align: center;
+    animation: foot-in .5s ease .7s backwards;
+}
+@keyframes foot-in {
+    from { opacity: 0; }
+}
+/* Title with a check (you found the lie) or a cross (you didn't), then the explanation */
+#about .ttal .ttal__result {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    max-width: 640px;
+    margin: 0;
+    line-height: 1.5;
+}
+.ttal__result-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font);
+    font-weight: 300;
+    font-size: 1.5rem;
+    line-height: 1.3;
+    letter-spacing: -.3px;
+}
+.ttal__result-text {
+    text-wrap: balance;
+}
+.ttal__result-icon {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    color: #6C9DFF;
+}
+.ttal__result-icon * {
+    vector-effect: non-scaling-stroke;
+}
+.ttal__bonus {
+    max-width: 560px;
+}
+#about .ttal .ttal__bonus-title {
+    margin: 0 0 6px;
+    font-family: var(--font);
+    font-weight: 500;
+    font-size: .75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: .7;
+}
+.ttal__bonus .about__list,
+.ttal__bonus .about__list li {
+    margin: 0;
+}
+.ttal__bonus .about__list li span {
+    font-size: 1rem;
+    text-wrap: balance;
+}
+.ttal__next {
+    flex: none;
+    background: none;
+    cursor: pointer;
+}
+@media screen and (min-width: 768px) {
+    .lies-stage {
+        padding: 36px 56px 40px;
+    }
+    #about .ttal__title {
+        font-size: 2.5rem;
+    }
+    .ttal__title .about__icon {
+        width: 36px;
+        height: 36px;
+    }
+    .ttal__head {
+        grid-template-columns: 1fr auto;
+        margin-bottom: 32px;
+    }
+    .ttal__progress {
+        order: 0;
+    }
+    .ttal__options {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 28px;
+    }
+    .ttal__option {
+        --turn: rotateY(180deg);
+        min-height: 224px;           /* short, so the results and their button fit on a laptop screen */
+        rotate: var(--tilt);
+    }
+    .ttal__option:nth-child(1) { --tilt: -2deg; }
+    .ttal__option:nth-child(2) { --tilt: .6deg; }
+    .ttal__option:nth-child(3) { --tilt: 2.2deg; }
+    .ttal__option:hover:not(:disabled) {
+        rotate: 0deg;
+        translate: 0 -10px;
+    }
+    .ttal__face {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 20px 22px;
+    }
+    .ttal__face--front .about__icon {
+        width: 28px;
+        height: 28px;
+    }
+    .ttal__words {
+        font-size: clamp(1.125rem, 2vw, 1.5rem);
+        line-height: 1.3;
+    }
+    .ttal__face--back .ttal__words {
+        font-size: 1.125rem;
+        line-height: 1.4;
+    }
+    .ttal__verdict {
+        font-size: clamp(2rem, 4vw, 3rem);
+    }
+    .ttal.is-revealed .ttal__foot {
+        margin-top: 32px;
+        padding: 24px 40px 28px;
+    }
+    .ttal__result-title {
+        font-size: 1.75rem;
+    }
+    /* Final score and its button in one row */
+    .ttal__foot .lies-end {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 24px;
+        padding-top: 20px;
+    }
+    #about .ttal__foot .lies-end .lies-end__text {
+        margin: 0;
+    }
+    .about__game-header {
+        text-align: center;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ttal__option,
+    .ttal.is-revealed .ttal__foot { animation: none; }
+    .ttal__card,
+    .ttal__option { transition: none; }
+}
+
+/* Spot the lie, after the third card: score line with a button, and the winner's full-page screens
+   (blue screen, "Just kidding", initials, Hall of Fame). Markup: _includes/lies-game.html */
+.lies-end {
+    align-self: stretch;
+    margin-top: 44px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255, 255, 255, .12);
+    scroll-margin-bottom: 60px;
+    text-align: center;
+}
+.ttal__foot .lies-end {
+    margin-top: 4px;
+}
+.lies-end[hidden],
+.ttal__foot .lies-end[hidden] {
+    display: none;
+}
+#about .lies-end .lies-end__text {
+    margin: 0 0 20px;
+    font-family: var(--font);
+    font-weight: 300;
+    font-size: 1.375rem;
+    line-height: 1.25;
+    text-wrap: balance;
+}
+.lies-end__button {
+    background: none;
+    cursor: pointer;
+}
+.lies-open {
+    overflow: hidden;
+}
+.lies {
+    --blue: #0000AA;
+    outline: none;
+    width: 100vw;
+    max-width: none;
+    height: 100vh;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow-y: auto;
+    background: #0B0B12;
+    color: #fff;
+}
+.lies[data-show="crash"],
+.lies[data-show="kidding"] {
+    background: var(--blue);
+    cursor: pointer;
+}
+.lies [data-stage] {
+    display: none;
+    min-height: 100%;
+    padding: 32px 24px;
+}
+.lies[data-show="crash"] [data-stage="crash"],
+.lies[data-show="kidding"] [data-stage="kidding"],
+.lies[data-show="name"] [data-stage="name"],
+.lies[data-show="hall"] [data-stage="hall"] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+#about .lies p,
+#about .lies li,
+#about .lies label {
+    margin: 0;
+    color: inherit;
+    font: inherit;
+    letter-spacing: 0;
+}
+.lies__crash {
+    font: 400 1.5rem/1.35 VT323, "Courier New", monospace;
+}
+.lies__crash-text {
+    display: grid;
+    gap: 1.35em;
+    max-width: 660px;
+}
+.lies__crash-title,
+.lies__crash-prompt {
+    text-align: center;
+}
+.lies__crash-title span {
+    padding: 0 .5em;
+    background: #AAAAAA;
+    color: var(--blue);
+}
+.lies__crash ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.lies__crash li {
+    padding-left: 1.2em;
+}
+.lies__crash li::before {
+    content: "*";
+    float: left;
+    margin-left: -1.2em;
+}
+.lies__nowrap {
+    white-space: nowrap;           /* the apple never drops to a line of its own */
+}
+.lies__apple {
+    width: 24px;                   /* 2px per pixel of the 12 x 13 drawing, so it stays sharp */
+    height: 26px;
+    margin-left: 4px;
+    vertical-align: -4px;
+}
+.lies__cursor {
+    animation: lies-blink 1.1s steps(1) infinite;
+}
+@keyframes lies-blink {
+    50% { opacity: 0; }
+}
+.lies__kidding {
+    font: 300 clamp(2.75rem, 9vw, 5.5rem)/1.05 var(--font);
+    letter-spacing: -.03em;
+}
+#about .lies .lies__kidding p {
+    letter-spacing: inherit;
+    animation: lies-in .4s var(--ease-out) both;
+}
+@keyframes lies-in {
+    from { opacity: 0; transform: translateY(12px); }
+}
+.lies__arcade {
+    font: 400 .875rem/1.6 "Press Start 2P", "Courier New", monospace;
+    text-align: center;
+    text-transform: uppercase;
+}
+#about .lies h2 {
+    margin: 0 0 20px;
+    color: #FFD54A;
+    font: inherit;
+    font-size: clamp(1.25rem, 5vw, 2.25rem);
+    line-height: 1.4;
+    letter-spacing: 0;
+}
+.lies__input {
+    box-sizing: content-box;
+    width: 3.75em;                 /* 3 letters of 1em + .25em between them */
+    margin: 28px 0 0;
+    padding: .25em .1em .25em .35em;
+    border: 0;
+    border-bottom: 4px solid #6C9DFF;
+    border-radius: 0;
+    outline: none;
+    background: rgba(108, 157, 255, .12);
+    color: #fff;
+    caret-color: #FFD54A;
+    font: inherit;
+    font-size: clamp(3rem, 14vw, 4.5rem);
+    line-height: 1.2;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+}
+.lies__input:focus {
+    border-color: #FFD54A;
+}
+#about .lies .lies__error {
+    min-height: 3.2em;
+    margin-top: 16px;
+    color: #FF8A8A;
+    font-size: .75rem;
+}
+.lies__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+}
+.lies__button {
+    padding: 16px 24px;
+    border: 2px solid #fff;
+    border-radius: 0;
+    background: none;
+    color: #fff;
+    font: inherit;
+    font-size: .75rem;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+.lies__button--quiet {
+    border-color: transparent;
+    color: #B9BCC4;
+}
+.lies__button:hover,
+.lies__button:focus-visible {
+    border-color: #FFD54A;
+    outline: none;
+    color: #FFD54A;
+}
+#about .lies .lies__sub {
+    color: #B9BCC4;
+    font-size: .75rem;
+}
+#about .lies .lies__list {
+    display: grid;
+    gap: 18px;
+    width: 100%;
+    max-width: 520px;
+    margin: 40px 0 0;
+    padding: 0;
+    list-style: none;
+}
+#about .lies .lies__list li {
+    display: grid;
+    grid-template-columns: 2.5em 4.5em 1fr;
+    padding: 0;
+    text-align: left;
+}
+.lies__list li::before {
+    content: none !important;      /* the About lists add their own bullet */
+}
+.lies__list li span:last-child {
+    text-align: right;
+}
+#about .lies .lies__list li:first-child { color: #FFD54A; }
+#about .lies .lies__list .is-you        { color: #6C9DFF; }
+#about .lies .lies__list .is-empty      { color: #7A7E8C; }
+#about .lies .lies__note {
+    min-height: 1.6em;
+    margin-top: 28px;
+    color: #B9BCC4;
+    font-size: .75rem;
+}
+@media screen and (max-width: 480px) {
+    .lies__crash  { font-size: 1.25rem; }
+    .lies__arcade { font-size: .75rem; }
+    #about .lies .lies__list li { grid-template-columns: 2.5em 4em 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .lies__cursor,
+    #about .lies .lies__kidding p { animation: none; }
+}
+
+/* --------------------------------------------------------------------------
+   4. Page transitions (cross-document View Transitions)
+   Nothing is shown twice: each part either swaps instantly or hands over
+   from old to new without overlapping. Browsers without support just navigate.
+   -------------------------------------------------------------------------- */
+@view-transition {
+    navigation: auto;
+}
+@keyframes vt-fade-out {
+    to { opacity: 0; }
+}
+@keyframes vt-fade-in {
+    from { opacity: 0; }
+}
+@keyframes vt-rise-in {
+    from { opacity: 0; transform: translateY(10px); }
+}
+
+/* Page content: old page fades out first, then the new one rises in */
+::view-transition-old(root) {
+    animation: vt-fade-out .15s ease-in both;
+}
+::view-transition-new(root) {
+    animation: vt-rise-in .3s var(--ease-out) .15s both;
+}
+
+/* Header: swaps to its new state instantly (no crossfade of the labels) */
+::view-transition-group(site-header) {
+    animation: none;
+}
+::view-transition-old(site-header) {
+    display: none;
+}
+::view-transition-new(site-header) {
+    animation: none;
+}
+
+/* Active underline: slides from the old item to the new one */
+::view-transition-group(nav-indicator) {
+    animation-duration: .45s;
+    animation-timing-function: var(--ease-out);
+}
+::view-transition-old(nav-indicator) {
+    display: none;
+}
+::view-transition-new(nav-indicator) {
+    animation: none;
+}
+
+/* Project card image <-> case-study cover: the box morphs, the image hands over quickly.
+   Every case card gets one: a unique name shared by its card box and its cover image */
+.card.gubuy .project__img,  .shot__cover.vt-gubuy { view-transition-name: project-gubuy; }
+.card.dgi .project__img,    .shot__cover.vt-dgi { view-transition-name: project-dgi; }
+.card.devoto .project__img, .shot__cover.vt-devoto { view-transition-name: project-devoto; }
+.card.emochi .project__img, .shot__cover.vt-emochi { view-transition-name: project-emochi; }
+.card.nextbus .project__img, .shot__cover.vt-nextbus { view-transition-name: project-nextbus; }
+.card.immfly.onboard .project__img, .shot__cover.vt-immfly-onboard { view-transition-name: project-immfly-onboard; }
+.card.immfly.ground .project__img, .shot__cover.vt-immfly-ground { view-transition-name: project-immfly-ground; }
+.card.immfly.seatback .project__img, .shot__cover.vt-immfly-seatback { view-transition-name: project-immfly-seatback; }
+/* Playground tiles <-> their page cover.
+   The name goes on the tile's clipped image box, not the <img>: a named element is drawn on its own
+   layer during the transition, so an <img> would spill outside the tile until it ends. */
+.grid-item.vt-emochi .tile__media                                       { view-transition-name: project-emochi; }
+.grid-item.vt-restaurant .tile__media, .shot__cover.vt-restaurant       { view-transition-name: shot-restaurant; }
+.grid-item.vt-banking .tile__media, .card.payme .project__img, .shot__cover.vt-banking          { view-transition-name: shot-banking; }
+.grid-item.vt-art-crush .tile__media, .card.art-crush .project__img, .game-stage.vt-art-crush      { view-transition-name: shot-art-crush; }
+.card .project__img,
+.tile__media,
+.shot__cover,
+.game-stage {
+    view-transition-class: project;
+}
+/* Between two list pages nothing morphs (set by the script in head.html) */
+.vt-no-morph .card .project__img,
+.vt-no-morph .grid-item .tile__media,
+.vt-no-morph .ac-mockup__phone,
+.vt-no-morph .shot__cover,
+.vt-no-morph .game-stage,
+.vt-no-morph #ac-phone {
+    view-transition-name: none;
+}
+::view-transition-group(.project) {
+    animation-duration: .5s;
+    animation-timing-function: cubic-bezier(.3, .8, .2, 1);
+}
+::view-transition-old(.project),
+::view-transition-new(.project) {
+    height: 100%;
+    object-fit: cover;          /* crop instead of stretching between shapes */
+    mix-blend-mode: normal;
+}
+::view-transition-old(.project) {
+    animation: vt-fade-out .12s ease-in both;
+}
+::view-transition-new(.project) {
+    animation: vt-fade-in .2s ease-out .05s both;
+}
+
+/* Art Crush: the phone travels on its own, over the box. It turns from tilted (card) to facing you
+   (game page) and back; the angles are the ones the 3D phone was drawn with. */
+.ac-mockup__phone,
+#ac-phone {
+    view-transition-name: art-crush-phone;
+}
+:root {
+    --phone-move: .65s cubic-bezier(.45, .05, .15, 1);   /* travel, turn and box: one movement, same start and end */
+}
+::view-transition-group(art-crush-phone),
+::view-transition-group(shot-art-crush) {
+    animation-duration: .65s;
+    animation-timing-function: cubic-bezier(.45, .05, .15, 1);
+}
+::view-transition-group(art-crush-phone) {
+    z-index: 1;
+}
+/* The card cuts the phone at the bottom: that cut opens on the way in and closes on the way back */
+::view-transition-image-pair(art-crush-phone) {
+    animation: vt-phone-cut var(--phone-move) both;
+}
+/* Only the game's phone turns. It swaps with the card's image while it is in the image's exact pose
+   (--tilted), so nothing shifts or changes size: at the start on the way in, at the end on the way back. */
+::view-transition-old(art-crush-phone),
+::view-transition-new(art-crush-phone) {
+    --tilted: translate(5.8%, 3.5%) perspective(2300px) rotateZ(1deg) rotateX(11deg) rotateY(29deg) scale(1.068, 1.054);
+    width: 100%;
+    height: auto;
+    aspect-ratio: 375 / 780;     /* same box for both, also when the card has cut the phone */
+    object-fit: contain;
+    object-position: top;
+    mix-blend-mode: normal;
+}
+/* Back to the card */
+::view-transition-old(art-crush-phone) {
+    animation: vt-phone-tilt var(--phone-move) both, vt-fade-out .06s linear .56s both;
+}
+::view-transition-new(art-crush-phone) {
+    animation: vt-fade-in .1s linear .46s both;
+}
+/* Into the game page */
+html:has(#ac-phone)::view-transition-image-pair(art-crush-phone) {
+    animation-name: vt-phone-uncut;
+}
+html:has(#ac-phone)::view-transition-old(art-crush-phone) {
+    animation: vt-fade-out .06s linear .08s both;
+}
+html:has(#ac-phone)::view-transition-new(art-crush-phone) {
+    animation: vt-phone-face var(--phone-move) both, vt-fade-in .08s linear both;
+}
+/* From or to any other page there is no pair: just fade */
+html:root::view-transition-old(art-crush-phone):only-child { animation: vt-fade-out .12s ease-in both; }
+html:root::view-transition-new(art-crush-phone):only-child { animation: vt-fade-in .2s ease-out .05s both; }
+@keyframes vt-phone-face { from { transform: var(--tilted); } }
+@keyframes vt-phone-tilt { to   { transform: var(--tilted); } }
+@keyframes vt-phone-cut {
+    from { clip-path: inset(-100px); }
+    25%, to { clip-path: inset(-100px -100px 0); }
+}
+@keyframes vt-phone-uncut {
+    from { clip-path: inset(-100px -100px 0); }
+    to   { clip-path: inset(-100px); }
+}
+
+/* --------------------------------------------------------------------------
+   5. Respect "reduce motion"
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+    .card:hover,
+    .card:hover img,
+    .tile:hover > .card,
+    .tile:hover > .card img {
+        transform: none;
+    }
+    ::view-transition-group(*),
+    ::view-transition-image-pair(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}
