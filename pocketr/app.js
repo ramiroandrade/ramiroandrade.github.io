@@ -378,13 +378,14 @@ function renderReader(stage) {
     iconButton("open", "Open original", () => openOriginal(url)),
     ...(item ? [iconButton("list_add", "Add to list", () => pickLists(item)), iconButton("delete", "Delete", () => attempt(() => deleteItem(item)))] : []));
 
-  const message = (title, text, retry) => h("div", { className: "empty" }, h("h2", {}, title), h("p", { className: "muted" }, text),
+  const message = (title, text, retry) => h("div", { className: "empty" },
+    item ? h("div", { className: "cover", "aria-hidden": "true" }, picture(item)) : null, h("h2", {}, title), h("p", { className: "muted" }, text),
     retry ? h("button", { className: "text", onclick: () => showArticle() }, "Try again") : null,
     h("button", { className: "primary", onclick: () => openOriginal(url) }, "Open original"));
   const content = stage === "loading" ? h("div", { className: "empty" }, h("p", { className: "muted" }, "Loading…"))
     : stage === "failed" ? message("Couldn't load this article", "Check your connection and try again.", true)
     : article.missing ? message("Not ready to read here yet", "Your phone prepares articles for reading. Open Pocketr there, then refresh.")
-    : !article.html ? message("No reader view for this page", "There's no article text to show. You can still open the page itself.")
+    : !article.html ? message("No reader view for this page", "There's no article text to show.")
     : articleFrame(item, dark);
   reader.replaceChildren(bar, content);
 }

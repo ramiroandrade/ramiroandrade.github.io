@@ -97,7 +97,9 @@ input { width: 100%; padding: 11px 13px; border: 1px solid var(--line); border-r
 .reader .bar .icon { color: var(--ink); }
 .reader .bar .back { margin-right: auto; }
 .reader iframe { flex: 1; width: 100%; border: 0; }
-.reader .empty { margin: auto; max-width: 380px; }
+.reader .empty { margin: auto; width: min(100%, 440px); padding: 24px; }
+.reader .empty .cover { width: 100%; border-radius: 16px; margin-bottom: 14px; }
+.reader .empty .primary { width: 100%; padding: 16px; font-size: 16px; margin-top: 10px; }
 
 dialog { border: 0; border-radius: 24px; padding: 24px; width: min(380px, calc(100vw - 32px)); background: var(--card); color: var(--ink); }
 dialog::backdrop { background: rgb(0 0 0 / .45); }
